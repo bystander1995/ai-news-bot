@@ -1,0 +1,77 @@
+{
+  "updated": "2026-12-15T09:00:00Z",
+  "items": [
+    {
+      "id": "2026-12-15-moe-open-model",
+      "category": "Models",
+      "title": "New open-weights model uses a mixture of experts to cut running costs",
+      "summary": "The model only switches on a small part of its network for each word it writes, so it runs faster and cheaper than a dense model of the same size. Early tests put it close to leading closed models on coding tasks.",
+      "source": "Example AI Weekly",
+      "date": "2026-12-15",
+      "url": "https://example.com/moe-open-model"
+    },
+    {
+      "id": "2026-12-14-context-window",
+      "category": "News",
+      "title": "Assistants race to offer a bigger context window",
+      "summary": "Several AI companies now let you paste in whole books or codebases at once. Researchers say longer memory helps, but models can still miss details buried in the middle of very long inputs.",
+      "source": "Example Tech News",
+      "date": "2026-12-14",
+      "url": "https://example.com/context-window-race"
+    },
+    {
+      "id": "2026-12-13-prompt-tips",
+      "category": "Tips",
+      "title": "Five prompt engineering habits that actually help",
+      "summary": "Give the model a role, show an example of the answer you want, and ask it to think step by step. Small changes to how you ask often matter more than which model you use.",
+      "source": "Example Learning Hub",
+      "date": "2026-12-13",
+      "url": "https://example.com/prompt-habits"
+    },
+    {
+      "id": "2026-12-12-rag-tool",
+      "category": "Tools",
+      "title": "Free tool lets you chat with your own documents using RAG",
+      "summary": "Drop in PDFs and notes, and the tool finds the most relevant passages before the AI answers. Because it uses retrieval, answers can point back to the exact page they came from.",
+      "source": "Example Dev Blog",
+      "date": "2026-12-12",
+      "url": "https://example.com/rag-docs-tool"
+    },
+    {
+      "id": "2026-12-11-hallucination-study",
+      "category": "News",
+      "title": "Study measures how often chatbots hallucinate citations",
+      "summary": "Researchers checked thousands of references produced by AI assistants and found that a noticeable share pointed to papers that do not exist. Tools that search the web first did much better.",
+      "source": "Example Science Daily",
+      "date": "2026-12-11",
+      "url": "https://example.com/hallucination-study"
+    },
+    {
+      "id": "2026-12-10-fine-tuning-guide",
+      "category": "Tips",
+      "title": "When fine-tuning is worth it (and when a good prompt is enough)",
+      "summary": "Fine-tuning teaches a model a style or format from your own examples, but it costs time and money. For most everyday tasks, clear instructions and a few examples get you most of the way.",
+      "source": "Example Learning Hub",
+      "date": "2026-12-10",
+      "url": "https://example.com/fine-tuning-guide"
+    },
+    {
+      "id": "2026-12-09-agent-meme",
+      "category": "Memes",
+      "title": "\"My AI agent booked a meeting with itself\" goes viral",
+      "summary": "A screenshot of an AI agent scheduling a call between two copies of itself has become this week's favourite joke. It is a fun reminder that agents still need a human checking their plans.",
+      "source": "Example Social",
+      "date": "2026-12-09",
+      "url": "https://example.com/agent-meme"
+    },
+    {
+      "id": "2026-12-08-small-model",
+      "category": "Models",
+      "title": "Small language model runs fully on a phone",
+      "summary": "A compact model with a few billion parameters now runs offline on recent Android phones. Quantization shrinks it enough to fit in memory while keeping most of its accuracy.",
+      "source": "Example Mobile AI",
+      "date": "2026-12-08",
+      "url": "https://example.com/on-device-model"
+    }
+  ]
+}
