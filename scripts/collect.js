@@ -19,6 +19,7 @@
 const fs = require('fs');
 const path = require('path');
 const { isAboutAI, pickCategory, pickSourceType, CATEGORIES } = require('./rules');
+const { enrich } = require('./enrich');
 
 const ROOT = path.resolve(__dirname, '..');
 const DATA_DIR = process.env.DATA_DIR || path.join(ROOT, 'data');
@@ -32,6 +33,7 @@ const USER_AGENT = `ai-news-reader-bot/1.0${REPO ? ` (+https://github.com/${REPO
 /* ---------------------------------------------------------------- helpers */
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const PACE_MS = Number(process.env.PACE_MS || 1500); // pause between requests to the same site
 
 async function request(url, { headers = {}, method = 'GET', body } = {}, retried = false) {
   const res = await fetch(url, {
@@ -43,7 +45,8 @@ async function request(url, { headers = {}, method = 'GET', body } = {}, retried
   });
   // "Too many requests": wait as long as the site asks (up to 30s), then try once more.
   if (res.status === 429 && !retried) {
-    const wait = Math.min(30, Number(res.headers.get('retry-after')) || 10);
+    const header = res.headers.get('retry-after');
+    const wait = Math.min(30, header != null && !isNaN(Number(header)) ? Number(header) : 10);
     await sleep(wait * 1000);
     return request(url, { headers, method, body }, true);
   }
@@ -145,7 +148,7 @@ const fetchers = {
     const seen = new Set();
     const out = [];
     for (const [n, tag] of (src.tags || ['ai']).entries()) {
-      if (n) await sleep(1500); // be gentle: DEV limits how fast we can ask
+      if (n) await sleep(PACE_MS); // be gentle: DEV limits how fast we can ask
       const list = await getJSON(`https://dev.to/api/articles?tag=${encodeURIComponent(tag)}&top=${src.days || 2}&per_page=${src.perTag || 15}`);
       for (const a of list) {
         const reactions = a.public_reactions_count || a.positive_reactions_count || 0;
@@ -566,9 +569,12 @@ function publicItem(item) {
     trending: item.trending,
     engagement: item.engagement,
     links: item.links,
-    // Optional AI-written fields, left empty until a free AI option is set up (Phase 2).
+    // AI-written notes (GitHub Models). Empty when AI is off or hasn't reached
+    // this story; the app then uses simple rules instead.
     ai_summary: item.ai_summary || null,
     why_it_matters: item.why_it_matters || null,
+    ai_verdict: item.ai_verdict || null,
+    ai_model: item.ai_model || null,
   };
 }
 
@@ -576,7 +582,7 @@ function archiveItem(item) {
   return {
     id: item.id,
     title: item.title,
-    summary: cleanText(item.summary, 200),
+    summary: cleanText(item.summary, 160),
     url: item.url,
     category: item.category,
     sourceType: item.sourceType,
@@ -586,6 +592,9 @@ function archiveItem(item) {
     peakHeat: Math.max(item.heat, item.peakHeat || 0),
     trending: item.trending || item.wasTrending || false,
     links: item.links.map((l) => ({ source: l.source, url: l.discussUrl || l.url, score: l.score, comments: l.comments })),
+    ...(item.ai_summary ? { ai_summary: item.ai_summary } : {}),
+    ...(item.why_it_matters ? { why_it_matters: item.why_it_matters } : {}),
+    ...(item.ai_verdict ? { ai_verdict: item.ai_verdict } : {}),
   };
 }
 
@@ -623,6 +632,89 @@ function updateArchive(items, settings) {
     return { date: f.slice(0, 10), count: (d.items || []).length };
   });
   writeJSON(path.join(archiveDir, 'index.json'), { updated: NOW.toISOString(), days: index });
+
+  const touchedDays = [...byDay.keys()];
+  updateSearchFiles(archiveDir, touchedDays);
+  updateDigests(archiveDir, touchedDays);
+}
+
+function readDay(archiveDir, day) {
+  return readJSON(path.join(archiveDir, `${day}.json`), { items: [] }).items || [];
+}
+
+function daysInArchive(archiveDir) {
+  return fs.readdirSync(archiveDir)
+    .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
+    .map((f) => f.slice(0, 10))
+    .sort();
+}
+
+/* One small search file per month: just enough to find a story
+   (id, date, title, category, peak heat, link). */
+function updateSearchFiles(archiveDir, touchedDays) {
+  const months = new Set(touchedDays.map((d) => d.slice(0, 7)));
+  const allDays = daysInArchive(archiveDir);
+  for (const month of months) {
+    const rows = [];
+    for (const day of allDays.filter((d) => d.startsWith(month))) {
+      for (const i of readDay(archiveDir, day)) rows.push([i.id, day, i.title, i.category, i.peakHeat || i.heat || 0, i.url]);
+    }
+    rows.sort((a, b) => b[1].localeCompare(a[1]) || b[4] - a[4]);
+    writeJSON(path.join(archiveDir, `search-${month}.json`), { month, fields: ['id', 'date', 'title', 'category', 'heat', 'url'], items: rows });
+  }
+}
+
+/* ISO week, e.g. 2026-W51 (weeks start on Monday). */
+function isoWeek(day) {
+  const d = new Date(`${day}T00:00:00Z`);
+  const weekday = (d.getUTCDay() + 6) % 7;
+  const monday = new Date(d - weekday * 24 * HOUR);
+  const thursday = new Date(+monday + 3 * 24 * HOUR);
+  const year = thursday.getUTCFullYear();
+  const jan4 = new Date(Date.UTC(year, 0, 4));
+  const week1Monday = new Date(jan4 - ((jan4.getUTCDay() + 6) % 7) * 24 * HOUR);
+  const week = Math.round((monday - week1Monday) / (7 * 24 * HOUR)) + 1;
+  const sunday = new Date(+monday + 6 * 24 * HOUR);
+  return { key: `${year}-W${String(week).padStart(2, '0')}`, from: DAY(monday.toISOString()), to: DAY(sunday.toISOString()) };
+}
+
+function monthInfo(day) {
+  const [y, m] = day.split('-').map(Number);
+  const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  return { key: day.slice(0, 7), from: `${day.slice(0, 7)}-01`, to: `${day.slice(0, 7)}-${String(last).padStart(2, '0')}` };
+}
+
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+/* "Top 10" for each week and month, by the highest heat a story reached. */
+function updateDigests(archiveDir, touchedDays) {
+  const digestDir = path.join(DATA_DIR, 'digests');
+  const allDays = daysInArchive(archiveDir);
+  const periods = new Map();
+  for (const day of touchedDays) {
+    const w = isoWeek(day);
+    const m = monthInfo(day);
+    periods.set(w.key, { ...w, type: 'week', label: `Week of ${Number(w.from.slice(8))} ${MONTH_NAMES[Number(w.from.slice(5, 7)) - 1]} ${w.from.slice(0, 4)}` });
+    periods.set(m.key, { ...m, type: 'month', label: `${MONTH_NAMES[Number(m.key.slice(5)) - 1]} ${m.key.slice(0, 4)}` });
+  }
+  for (const p of periods.values()) {
+    const seen = new Set();
+    const items = allDays
+      .filter((d) => d >= p.from && d <= p.to)
+      .flatMap((d) => readDay(archiveDir, d))
+      .sort((a, b) => (b.peakHeat || 0) - (a.peakHeat || 0))
+      .filter((i) => !seen.has(i.id) && seen.add(i.id))
+      .slice(0, 10);
+    writeJSON(path.join(digestDir, `${p.key}.json`), { key: p.key, type: p.type, label: p.label, from: p.from, to: p.to, items });
+  }
+  const index = fs.readdirSync(digestDir)
+    .filter((f) => /^\d{4}-(W\d{2}|\d{2})\.json$/.test(f))
+    .map((f) => {
+      const d = readJSON(path.join(digestDir, f), {});
+      return { key: d.key, type: d.type, label: d.label, from: d.from, to: d.to };
+    })
+    .sort((a, b) => b.from.localeCompare(a.from) || a.type.localeCompare(b.type));
+  writeJSON(path.join(digestDir, 'index.json'), { updated: NOW.toISOString(), digests: index });
 }
 
 function writeSummary(log) {
@@ -632,6 +724,8 @@ function writeSummary(log) {
     '| Source | Result | Items |',
     '| --- | --- | --- |',
     ...log.sources.map((s) => `| ${s.name} | ${s.status === 'ok' ? '✅ ok' : s.status === 'off' ? '⚪ off' : `⚠️ ${s.status}: ${s.reason}`} | ${s.count ?? ''} |`),
+    '',
+    `AI notes: ${log.ai ? `${log.ai.status}${log.ai.written != null ? ` (${log.ai.written} stories)` : ''}${log.ai.reason ? `: ${log.ai.reason}` : ''}` : 'not run'}`,
   ];
   if (process.env.GITHUB_STEP_SUMMARY) {
     fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n');
@@ -644,6 +738,9 @@ function writeSummary(log) {
     for (const s of log.sources) {
       if (s.status === 'ok' || s.status === 'off') continue;
       console.log(`::warning title=${s.name} ${s.status}::${String(s.reason).replace(/\r?\n/g, ' ')}`);
+    }
+    if (log.ai && (log.ai.status === 'failed' || log.ai.status === 'partial')) {
+      console.log(`::warning title=AI notes ${log.ai.status}::${String(log.ai.reason).replace(/\r?\n/g, ' ')} (the app uses simple rules instead)`);
     }
   }
 }
@@ -721,6 +818,14 @@ async function main() {
   }
 
   const feedItems = items.slice(0, settings.feedMax);
+
+  // AI notes for new popular stories (free GitHub Models). Never stops the run.
+  try {
+    log.ai = await enrich(feedItems, config.ai, { request, now: NOW });
+  } catch (err) {
+    log.ai = { status: 'failed', reason: err.message };
+  }
+  console.log(`AI notes: ${log.ai.status}${log.ai.written != null ? `, ${log.ai.written} written in ${log.ai.requests} requests` : ''}${log.ai.reason ? ` (${log.ai.reason})` : ''}`);
   writeJSON(path.join(DATA_DIR, 'feed.json'), {
     updated: NOW.toISOString(),
     items: feedItems.map((i) => ({ ...publicItem(i), peakHeat: i.peakHeat, wasTrending: i.wasTrending })),

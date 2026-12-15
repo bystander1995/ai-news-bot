@@ -1,6 +1,12 @@
 /* AI News Reader: all the app logic lives in this one file.
-   It reads data/feed.json and data/glossary.json, and keeps your saved
-   items and settings on this device only (in localStorage). */
+
+   It reads files from the data/ folder (made by the collector on GitHub)
+   and keeps everything personal ON THIS DEVICE ONLY, in localStorage:
+   saved stories, read marks, settings and the time of your last visit.
+
+   Sections: settings · state · data · glossary terms · story helpers · cards ·
+   feed · catch up · read marks · history · saved · learn · pop-ups · views ·
+   events · start */
 
 'use strict';
 
@@ -11,9 +17,69 @@ const catClass = (c) => c.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 const KEYS = {
   saved: 'ainews.saved',
-  layout: 'ainews.layout',
-  theme: 'ainews.theme',
+  read: 'ainews.read',
+  settings: 'ainews.settings',
+  lastVisit: 'ainews.lastVisit',
+  prevVisit: 'ainews.prevVisit', // kept in sessionStorage for this visit
+  // Old keys from the first version, read once to keep your choices.
+  oldLayout: 'ainews.layout',
+  oldTheme: 'ainews.theme',
 };
+
+const $ = (sel) => document.querySelector(sel);
+
+function readStore(key, fallback) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key));
+    return value && typeof value === 'object' ? value : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+/* ================================================================ settings */
+
+const DEFAULT_SETTINGS = { textSize: 'normal', layout: 'cards', level: 'beginner', theme: 'auto', sort: 'hot' };
+
+function loadSettings() {
+  const saved = readStore(KEYS.settings, {});
+  const settings = { ...DEFAULT_SETTINGS, ...saved };
+  if (!saved.layout && localStorage.getItem(KEYS.oldLayout)) settings.layout = localStorage.getItem(KEYS.oldLayout);
+  if (!saved.theme && localStorage.getItem(KEYS.oldTheme)) settings.theme = localStorage.getItem(KEYS.oldTheme);
+  return settings;
+}
+
+const LEVEL_HELP = {
+  beginner: 'Every technical term is underlined, and each story shows a TL;DR and why it matters.',
+  intermediate: 'Only harder terms are underlined. Stories show a TL;DR and why it matters.',
+  advanced: 'No underlines and no "why it matters". Stories show the full summary.',
+};
+
+function applySettings() {
+  const s = state.settings;
+  const root = document.documentElement;
+  root.dataset.text = s.textSize;
+  if (s.theme === 'light' || s.theme === 'dark') root.dataset.theme = s.theme;
+  else delete root.dataset.theme;
+
+  for (const group of document.querySelectorAll('[data-setting]')) {
+    for (const btn of group.querySelectorAll('button')) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.value === s[group.dataset.setting]));
+    }
+  }
+  $('#level-help').textContent = LEVEL_HELP[s.level] || '';
+  $('#sort').value = s.sort;
+}
+
+function changeSetting(name, value) {
+  state.settings[name] = value;
+  localStorage.setItem(KEYS.settings, JSON.stringify(state.settings));
+  applySettings();
+  if (name === 'level') buildTermMatcher();
+  if (name !== 'theme' && name !== 'textSize') renderAll();
+}
+
+/* ================================================================ state */
 
 const state = {
   items: [],
@@ -23,55 +89,19 @@ const state = {
   termRegex: null,
   category: 'All',
   query: '',
-  layout: localStorage.getItem(KEYS.layout) || 'cards',
-  saved: loadSaved(),
+  catchup: false,
+  settings: loadSettings(),
+  saved: readStore(KEYS.saved, {}),
+  read: readStore(KEYS.read, {}),
+  known: new Map(), // every story shown so far, by id (feed, history, saved)
   view: 'feed',
   loaded: false,
+  loadFailed: false,
+  prevVisit: null,
+  history: { index: null, digests: null, search: null, mode: 'days' },
 };
 
-const $ = (sel) => document.querySelector(sel);
-
-/* ---------- Storage helpers ---------- */
-
-function loadSaved() {
-  try {
-    const data = JSON.parse(localStorage.getItem(KEYS.saved));
-    return data && typeof data === 'object' ? data : {};
-  } catch {
-    return {};
-  }
-}
-
-function persistSaved() {
-  localStorage.setItem(KEYS.saved, JSON.stringify(state.saved));
-}
-
-/* ---------- Theme (auto / light / dark) ---------- */
-
-const THEME_ICONS = { auto: '◐', light: '☀', dark: '☾' };
-
-function applyTheme(theme) {
-  if (theme === 'light' || theme === 'dark') {
-    document.documentElement.dataset.theme = theme;
-  } else {
-    delete document.documentElement.dataset.theme;
-    theme = 'auto';
-  }
-  const btn = $('#theme-toggle');
-  btn.textContent = THEME_ICONS[theme];
-  btn.setAttribute('aria-label', `Theme: ${theme}. Tap to change.`);
-  btn.title = `Theme: ${theme}`;
-}
-
-function cycleTheme() {
-  const order = ['auto', 'light', 'dark'];
-  const current = localStorage.getItem(KEYS.theme) || 'auto';
-  const next = order[(order.indexOf(current) + 1) % order.length];
-  localStorage.setItem(KEYS.theme, next);
-  applyTheme(next);
-}
-
-/* ---------- Loading data ---------- */
+/* ================================================================ data */
 
 async function loadJSON(path) {
   const res = await fetch(path, { cache: 'no-cache' });
@@ -92,27 +122,35 @@ async function loadData() {
     buildTermMatcher();
   }
 
-  if (feed.status === 'fulfilled') {
-    state.items = (feed.value.items || [])
-      .filter((i) => i && i.id && i.title)
-      // Hottest first when the collector has scored items, otherwise newest first.
-      .sort((a, b) => (b.heat || 0) - (a.heat || 0) || String(b.date).localeCompare(String(a.date)));
-    state.updated = feed.value.updated || null;
-  } else {
-    return false;
-  }
+  if (feed.status !== 'fulfilled') return false;
+  state.items = (feed.value.items || []).filter((i) => i && i.id && i.title);
+  state.updated = feed.value.updated || null;
+  remember(state.items);
   return true;
 }
 
-/* ---------- Glossary matching ---------- */
+function remember(items) {
+  for (const item of items) state.known.set(item.id, item);
+}
+
+/* ================================================================ glossary terms */
 
 function escapeRegex(s) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+// Which glossary levels get underlined for each "My level" setting.
+const UNDERLINED_LEVELS = {
+  beginner: ['basic', 'intermediate', 'advanced'],
+  intermediate: ['intermediate', 'advanced'],
+  advanced: [],
+};
+
 function buildTermMatcher() {
   state.termIndex.clear();
+  const levels = UNDERLINED_LEVELS[state.settings.level] || UNDERLINED_LEVELS.beginner;
   for (const entry of state.glossary) {
+    if (!levels.includes(entry.level || 'basic')) continue;
     for (const word of [entry.term, ...(entry.aliases || [])]) {
       state.termIndex.set(word.toLowerCase(), entry);
     }
@@ -125,7 +163,7 @@ function buildTermMatcher() {
 }
 
 /* Turns plain text into text + tappable term buttons.
-   Each glossary entry is only underlined once per item, to keep it tidy. */
+   Each glossary entry is only underlined once per story, to keep it tidy. */
 function withTerms(text, seen) {
   const frag = document.createDocumentFragment();
   if (!state.termRegex) {
@@ -151,17 +189,18 @@ function withTerms(text, seen) {
   return frag;
 }
 
-/* ---------- Rendering helpers ---------- */
+/* ================================================================ story helpers */
 
 function el(tag, props = {}, ...children) {
   const node = document.createElement(tag);
   for (const [k, v] of Object.entries(props)) {
+    if (v == null) continue;
     if (k === 'class') node.className = v;
     else if (k === 'dataset') Object.assign(node.dataset, v);
     else if (k.startsWith('aria-') || k === 'role') node.setAttribute(k, v);
     else node[k] = v;
   }
-  node.append(...children.filter((c) => c != null));
+  node.append(...children.filter((c) => c != null && c !== false));
   return node;
 }
 
@@ -178,41 +217,146 @@ function safeUrl(url) {
   }
 }
 
-function formatDate(value) {
+function formatDate(value, withTime = false) {
   if (!value) return '';
   const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T12:00:00` : value);
   if (isNaN(d)) return String(value);
-  return d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
-}
-
-function saveButton(item, compact) {
-  const isSaved = Boolean(state.saved[item.id]);
-  const btn = el('button', {
-    type: 'button',
-    class: 'save-btn',
-    'aria-pressed': String(isSaved),
-    'aria-label': isSaved ? `Remove "${item.title}" from saved` : `Save "${item.title}"`,
-    dataset: { save: item.id },
-  });
-  btn.textContent = compact ? (isSaved ? '★' : '☆') : (isSaved ? '★ Saved' : '☆ Save');
-  return btn;
+  const date = d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+  return withTime ? `${date}, ${d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}` : date;
 }
 
 function formatCount(n) {
   return n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}k` : String(n);
 }
 
-// "No summary" fallback, built from the popularity numbers.
+// Points and comments, leaving out GitHub (stars and issues aren't discussion).
+function totals(item) {
+  let score = 0;
+  let comments = 0;
+  for (const l of item.links || []) {
+    if (/github/i.test(l.source || l.sourceId || '')) continue;
+    score += l.score || 0;
+    comments += l.comments || 0;
+  }
+  return { score, comments };
+}
+
+function firstSentence(text) {
+  const t = String(text || '').trim();
+  const m = t.match(/^.{20,220}?[.!?](?=\s|$)/);
+  if (m) return m[0];
+  return t.length > 220 ? `${t.slice(0, 220).replace(/\s+\S*$/, '')}…` : t;
+}
+
+// Shown when there's no summary at all.
 function fallbackSummary(item) {
   const links = item.links || [];
-  const score = links.reduce((t, l) => t + (l.score || 0), 0);
-  const comments = links.reduce((t, l) => t + (l.comments || 0), 0);
   if (!links.length) return '';
+  const { score, comments } = totals(item);
   const where = links.length > 1 ? `${links.length} places` : links[0].source;
   return `No summary yet. Discussed on ${where}: ${formatCount(score)} points and ${formatCount(comments)} comments.`;
 }
 
-// "Also on" row: one link per source, with its points and comments.
+/* Each note comes from the AI when available, otherwise from simple rules.
+   Returns { text, ai } so the card can show the little "AI" marker. */
+
+function tldrOf(item) {
+  if (item.ai_summary) return { text: item.ai_summary, ai: true };
+  const text = firstSentence(item.summary) || fallbackSummary(item);
+  return text ? { text, ai: false } : null;
+}
+
+function whyOf(item) {
+  if (item.why_it_matters) return { text: item.why_it_matters, ai: true };
+  const source = (item.source || '').split(' · ')[0];
+  const byType = {
+    'official announcement': `Official news${source ? ` from ${source}` : ''}. Check whether it's available to you yet.`,
+    'unverified claim': 'Not confirmed. Treat it as a rumour until an official source agrees.',
+    'independent test': 'Someone actually tested it. That often tells you more than launch claims.',
+  };
+  const byCategory = {
+    Models: 'A new or updated AI model. Models decide what your AI tools can do.',
+    Tools: 'A tool you could try. Check the price and whether it fits what you do.',
+    Tips: 'A practical tip you can use straight away.',
+    'How people use it': 'A real example of someone using AI. Good for ideas.',
+    Memes: 'Just for fun.',
+    News: 'Worth knowing about if you follow AI.',
+  };
+  const text = byType[item.sourceType] || byCategory[item.category];
+  return text ? { text, ai: false } : null;
+}
+
+function verdictOf(item) {
+  if (item.ai_verdict) return { text: item.ai_verdict, ai: true };
+  const { score, comments } = totals(item);
+  if (comments < 10) return null;
+  const ratio = comments / Math.max(score, 1);
+  let text;
+  if (ratio >= 1) text = 'Heated debate: more comments than upvotes.';
+  else if (score >= 300) text = comments >= 100 ? 'Very popular and widely discussed.' : 'Very popular with readers.';
+  else if (ratio >= 0.5) text = 'Lots of discussion.';
+  else text = 'Some interest from readers.';
+  return { text, ai: false };
+}
+
+/* Hype meter: how much to trust a story, from its source-type label. */
+const HYPE = {
+  confirmed: { icon: '✅', label: 'Confirmed', explain: 'Confirmed: this comes from the company or lab itself, in an official announcement. It may still be marketing, but it really happened.' },
+  tested: { icon: '🔬', label: 'Tested', explain: 'Tested: someone independent tried it out or measured it, for example with benchmarks or hands-on testing.' },
+  chatter: { icon: '💬', label: 'Chatter', explain: 'Chatter: people discussing it online. Useful for opinions, but not proof of anything.' },
+  unverified: { icon: '⚠️', label: 'Unverified', explain: 'Unverified: a rumour, leak or "reportedly" story. It might be true, but nobody official has confirmed it.' },
+  hype: { icon: '🎈', label: 'Hype alert', explain: 'Hype alert: an unconfirmed story that lots of people are excited about. Be careful: popular rumours are often wrong or exaggerated.' },
+};
+
+function hypeOf(item) {
+  switch (item.sourceType) {
+    case 'official announcement': return 'confirmed';
+    case 'independent test': return 'tested';
+    case 'unverified claim': return (item.peakHeat || item.heat || 0) >= 50 ? 'hype' : 'unverified';
+    case 'community reaction': return 'chatter';
+    default: return null;
+  }
+}
+
+/* ================================================================ cards */
+
+const aiMark = () => el('span', { class: 'ai-mark', title: 'Written by AI (GitHub Models)' }, 'AI');
+
+function isRead(item) {
+  return Boolean(state.read[item.id]);
+}
+
+function saveButton(item, compact) {
+  const isSaved = Boolean(state.saved[item.id]);
+  return el('button', {
+    type: 'button',
+    class: 'save-btn',
+    'aria-pressed': String(isSaved),
+    'aria-label': isSaved ? `Remove "${item.title}" from saved` : `Save "${item.title}"`,
+    dataset: { save: item.id, compact: compact ? '1' : '' },
+  }, compact ? (isSaved ? '★' : '☆') : (isSaved ? '★ Saved' : '☆ Save'));
+}
+
+function readButton(item, compact) {
+  const read = isRead(item);
+  return el('button', {
+    type: 'button',
+    class: 'read-btn',
+    'aria-pressed': String(read),
+    'aria-label': read ? `Mark "${item.title}" as unread` : `Mark "${item.title}" as read`,
+    title: read ? 'Read. Tap to mark as unread.' : 'Mark as read',
+    dataset: { readToggle: item.id, compact: compact ? '1' : '' },
+  }, read && !compact ? '✓ Read' : '✓');
+}
+
+function articleLink(item, label, cls) {
+  const url = safeUrl(item.url);
+  return url
+    ? el('a', { class: cls, href: url, target: '_blank', rel: 'noopener noreferrer', dataset: { readId: item.id } }, label)
+    : null;
+}
+
+// "On:" row: one link per source, with its points and comments.
 function sourceLinks(item) {
   const links = (item.links || []).filter((l) => safeUrl(l.discussUrl || l.url));
   if (!links.length) return null;
@@ -221,95 +365,379 @@ function sourceLinks(item) {
     const counts = [l.score ? `${formatCount(l.score)} pts` : '', l.comments ? `${formatCount(l.comments)} 💬` : '']
       .filter(Boolean).join(' · ');
     if (i) row.append(' · ');
-    row.append(el('a', { href: safeUrl(l.discussUrl || l.url), target: '_blank', rel: 'noopener noreferrer' },
-      l.source), counts ? el('span', { class: 'muted' }, ` (${counts})`) : null);
+    row.append(
+      el('a', { href: safeUrl(l.discussUrl || l.url), target: '_blank', rel: 'noopener noreferrer', dataset: { readId: item.id } }, l.source),
+      counts ? el('span', { class: 'muted' }, ` (${counts})`) : null);
   });
   return row;
 }
 
-function renderItem(item, layout) {
-  const url = safeUrl(item.url);
+function badges(item, rank) {
   const category = CATEGORIES.includes(item.category) ? item.category : 'News';
-  const tag = el('span', { class: `tag tag-${catClass(category)}` }, category);
-  const trending = item.trending ? el('span', { class: 'badge-trending', title: 'Rising fast right now' }, '🔥 Trending') : null;
-  const heat = typeof item.heat === 'number'
-    ? el('span', { class: 'heat', title: 'Heat: how much attention this story is getting (0 to 100)' }, `🌡 ${item.heat}`)
+  const hypeKey = hypeOf(item);
+  const hype = hypeKey ? HYPE[hypeKey] : null;
+  return el('div', { class: 'card-top' },
+    rank ? el('span', { class: 'rank' }, `#${rank}`) : null,
+    el('span', { class: `tag tag-${catClass(category)}` }, category),
+    hype ? el('button', {
+      type: 'button',
+      class: `hype hype-${hypeKey}`,
+      dataset: { hype: hypeKey },
+      'aria-label': `Hype meter: ${hype.label}. Tap to learn more.`,
+    }, `${hype.icon} ${hype.label}`) : null,
+    item.trending ? el('span', { class: 'badge-trending', title: 'Rising fast' }, '🔥 Trending') : null,
+    !rank && isNew(item) ? el('span', { class: 'badge-new' }, 'New') : null);
+}
+
+function metaLine(item) {
+  const heatValue = item.peakHeat ?? item.heat;
+  const heat = typeof heatValue === 'number'
+    ? el('span', { class: 'heat', title: 'Heat: how much attention this story is getting (0 to 100)' }, `🌡 ${heatValue}`)
     : null;
-  const metaText = [item.links ? '' : item.source, formatDate(item.date)].filter(Boolean).join(' · ');
-  const meta = el('div', { class: 'meta' }, metaText, heat && metaText ? ' · ' : '', heat);
-  const titleLink = url
-    ? el('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, item.title)
-    : document.createTextNode(item.title);
+  const date = formatDate(item.date);
+  return el('div', { class: 'meta' }, date, heat && date ? ' · ' : '', heat);
+}
+
+function renderItem(item, layout, rank) {
+  const level = state.settings.level;
+  const cls = `card${isRead(item) ? ' read' : ''}`;
+  const seen = new Set();
 
   if (layout === 'links') {
-    return el('article', { class: 'card' },
+    const hypeKey = hypeOf(item);
+    return el('article', { class: cls },
       el('div', { class: 'link-main' },
-        el('h3', {}, titleLink),
-        el('div', { class: 'meta' }, tag, ' ', trending ? '🔥 ' : '', [item.source, formatDate(item.date)].filter(Boolean).join(' · '))),
+        el('h3', {}, rank ? `#${rank} ` : '', articleLink(item, item.title) || item.title),
+        el('div', { class: 'meta' },
+          el('span', { class: `tag tag-${catClass(item.category || 'News')}` }, item.category || 'News'), ' ',
+          hypeKey ? `${HYPE[hypeKey].icon} ` : '', item.trending ? '🔥 ' : '',
+          [(item.source || '').split(' · ')[0], formatDate(item.date)].filter(Boolean).join(' · '))),
       saveButton(item, true));
   }
 
-  // In card view the title is plain text with tappable terms;
-  // the "Read article" button is the link.
-  const seen = new Set();
   const title = el('h3', {}, withTerms(item.title, seen));
-  const summaryText = item.summary || fallbackSummary(item);
-  const summary = summaryText ? el('p', { class: item.summary ? '' : 'muted' }, withTerms(summaryText, seen)) : null;
+  const tldr = tldrOf(item);
 
-  const actions = el('div', { class: 'card-actions' },
-    saveButton(item, false),
-    url ? el('a', { class: 'btn', href: url, target: '_blank', rel: 'noopener noreferrer' }, 'Read article ↗') : null);
+  if (layout === 'compact') {
+    return el('article', { class: `${cls} compact` },
+      badges(item, rank),
+      title,
+      tldr ? el('p', { class: 'tldr clamp' }, withTerms(tldr.text, seen), tldr.ai ? aiMark() : null) : null,
+      el('div', { class: 'card-actions' },
+        metaLine(item),
+        el('div', { class: 'action-group' }, readButton(item, true), saveButton(item, true), articleLink(item, 'Open ↗', 'btn small'))));
+  }
 
-  return el('article', { class: 'card' },
-    el('div', { class: 'card-top' }, tag, trending), title, summary, meta, sourceLinks(item), actions);
+  const verdict = verdictOf(item);
+  const verdictLine = verdict
+    ? el('p', { class: 'verdict' }, '💬 ', verdict.text, verdict.ai ? aiMark() : null)
+    : null;
+
+  let body = null;
+  if (level === 'advanced' && item.summary) {
+    body = el('p', {}, withTerms(item.summary, seen));
+  } else if (tldr) {
+    body = el('p', { class: `tldr${item.summary || item.ai_summary ? '' : ' muted'}` },
+      el('strong', {}, 'TL;DR '), withTerms(tldr.text, seen), tldr.ai ? aiMark() : null);
+  }
+
+  const why = level !== 'advanced' ? whyOf(item) : null;
+  const whyLine = why
+    ? el('p', { class: 'why' }, el('strong', {}, 'Why it matters: '), withTerms(why.text, seen), why.ai ? aiMark() : null)
+    : null;
+
+  return el('article', { class: cls },
+    badges(item, rank),
+    title,
+    verdictLine,
+    body,
+    whyLine,
+    metaLine(item),
+    sourceLinks(item),
+    el('div', { class: 'card-actions' },
+      el('div', { class: 'action-group' }, saveButton(item, false), readButton(item, false)),
+      articleLink(item, 'Read article ↗', 'btn')));
 }
 
-function renderList(container, items, layout, emptyText) {
+function renderList(container, items, emptyText, { ranked = false } = {}) {
+  const layout = state.settings.layout;
   container.classList.toggle('links', layout === 'links');
+  remember(items);
   if (!items.length) {
     container.replaceChildren(emptyMessage(emptyText));
     return;
   }
-  container.replaceChildren(...items.map((i) => renderItem(i, layout)));
+  container.replaceChildren(...items.map((item, i) => renderItem(item, layout, ranked ? i + 1 : 0)));
 }
 
-/* ---------- Views ---------- */
+/* ================================================================ feed */
+
+const byDate = (a, b) => String(b.published || b.date).localeCompare(String(a.published || a.date));
+
+const SORTERS = {
+  hot: (a, b) => (b.heat || 0) - (a.heat || 0) || byDate(a, b),
+  new: byDate,
+  discussed: (a, b) => totals(b).comments - totals(a).comments || (b.heat || 0) - (a.heat || 0),
+};
 
 function matchesQuery(item, q) {
   if (!q) return true;
-  return [item.title, item.summary, item.source, item.category, item.sourceType]
+  return [item.title, item.summary, item.ai_summary, item.source, item.category, item.sourceType]
     .join(' ')
     .toLowerCase()
     .includes(q);
 }
 
 function renderFeed() {
+  renderCatchupBanner();
+  for (const btn of document.querySelectorAll('#chips .chip')) {
+    btn.setAttribute('aria-pressed', String(btn.dataset.category === state.category));
+  }
+  $('#updated').textContent = state.updated ? `Updated ${formatDate(state.updated, true)}` : '';
+
   if (state.loadFailed) {
     $('#feed-list').replaceChildren(
       emptyMessage('Could not load the news feed. Check your connection and try again.'));
     return;
   }
   const q = state.query.trim().toLowerCase();
-  const items = state.items.filter((i) =>
+  let items = state.catchup ? newItems() : state.items;
+  items = items.filter((i) =>
     (state.category === 'All' || i.category === state.category) && matchesQuery(i, q));
-  renderList($('#feed-list'), items, state.layout,
-    state.loaded ? 'No stories match. Try another category or search.' : 'Loading the latest stories…');
-
-  for (const btn of document.querySelectorAll('#chips .chip')) {
-    btn.setAttribute('aria-pressed', String(btn.dataset.category === state.category));
-  }
-  for (const btn of document.querySelectorAll('.segmented button')) {
-    btn.setAttribute('aria-pressed', String(btn.dataset.layout === state.layout));
-  }
-  $('#updated').textContent = state.updated ? `Updated ${formatDate(state.updated)}` : '';
+  items = [...items].sort(SORTERS[state.settings.sort] || SORTERS.hot);
+  renderList($('#feed-list'), items,
+    !state.loaded ? 'Loading the latest stories…'
+      : state.catchup ? 'You\'re all caught up.'
+        : 'No stories match. Try another category or search.');
 }
+
+/* ================================================================ catch up */
+
+function setupVisits() {
+  // The previous visit is remembered for this whole session, so reloading
+  // the page doesn't make the "new since your last visit" stories vanish.
+  let prev = sessionStorage.getItem(KEYS.prevVisit);
+  if (prev === null) {
+    prev = localStorage.getItem(KEYS.lastVisit) || '';
+    sessionStorage.setItem(KEYS.prevVisit, prev);
+  }
+  localStorage.setItem(KEYS.lastVisit, new Date().toISOString());
+  state.prevVisit = prev ? new Date(prev) : null;
+}
+
+function isNew(item) {
+  return Boolean(state.prevVisit && item.firstSeen && new Date(item.firstSeen) > state.prevVisit && !isRead(item));
+}
+
+function newItems() {
+  return state.items.filter(isNew);
+}
+
+function renderCatchupBanner() {
+  const banner = $('#catchup');
+  const count = state.loaded ? newItems().length : 0;
+  if (state.catchup) {
+    banner.hidden = false;
+    banner.replaceChildren(
+      el('span', {}, `Catching up: ${count} new ${count === 1 ? 'story' : 'stories'} since ${formatDate(state.prevVisit.toISOString(), true)}`),
+      el('button', { type: 'button', class: 'btn-ghost small', dataset: { catchup: 'off' } }, 'Show all'));
+    return;
+  }
+  if (!count) {
+    banner.hidden = true;
+    return;
+  }
+  banner.hidden = false;
+  banner.replaceChildren(
+    el('span', {}, `✨ ${count} new since your last visit`),
+    el('button', { type: 'button', class: 'btn small', dataset: { catchup: 'on' } }, 'Catch me up'));
+}
+
+/* ================================================================ read marks */
+
+function markRead(id, read = true) {
+  if (read) state.read[id] = Date.now();
+  else delete state.read[id];
+  localStorage.setItem(KEYS.read, JSON.stringify(state.read));
+}
+
+function pruneReadMarks() {
+  // Forget read marks older than 120 days, so storage doesn't grow forever.
+  const cutoff = Date.now() - 120 * 24 * 3600 * 1000;
+  let changed = false;
+  for (const [id, when] of Object.entries(state.read)) {
+    if (when < cutoff) {
+      delete state.read[id];
+      changed = true;
+    }
+  }
+  if (changed) localStorage.setItem(KEYS.read, JSON.stringify(state.read));
+}
+
+/* Updates one story's Save and Read buttons wherever it's shown,
+   without redrawing whole lists (so the page doesn't jump). */
+function refreshButtons(id) {
+  const item = state.known.get(id) || state.saved[id];
+  if (!item) return;
+  const sel = CSS.escape(id);
+  for (const btn of document.querySelectorAll(`[data-save="${sel}"]`)) {
+    btn.replaceWith(saveButton(item, btn.dataset.compact === '1'));
+  }
+  for (const btn of document.querySelectorAll(`[data-read-toggle="${sel}"]`)) {
+    btn.replaceWith(readButton(item, btn.dataset.compact === '1'));
+  }
+  for (const node of document.querySelectorAll(`[data-read-id="${sel}"], [data-save="${sel}"]`)) {
+    const card = node.closest('.card');
+    if (card) card.classList.toggle('read', isRead(item));
+  }
+  renderCatchupBanner();
+}
+
+/* ================================================================ history */
+
+async function openHistoryHome() {
+  const body = $('#history-body');
+  state.history.mode = 'days';
+  $('#history-search').value = '';
+  if (!state.history.index) {
+    body.replaceChildren(emptyMessage('Loading past days…'));
+    try {
+      state.history.index = await loadJSON('data/archive/index.json');
+    } catch {
+      body.replaceChildren(emptyMessage('Could not load the history. Offline, it only works for days you\'ve opened before.'));
+      return;
+    }
+  }
+  if (state.history.mode !== 'days') return; // the user moved on while loading
+  const days = state.history.index.days || [];
+  if (!days.length) {
+    body.replaceChildren(emptyMessage('No history yet. It builds up one day at a time.'));
+    return;
+  }
+  body.replaceChildren(
+    el('h3', { class: 'section-title' }, 'Past days'),
+    el('div', { class: 'day-list' }, ...days.map((d) => el('button', { type: 'button', class: 'day', dataset: { day: d.date } },
+      el('span', {}, new Date(`${d.date}T12:00:00`).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })),
+      el('span', { class: 'muted small' }, `${d.count} ${d.count === 1 ? 'story' : 'stories'} ›`)))));
+}
+
+function historyHeader(title, subtitle) {
+  return el('div', { class: 'history-head' },
+    el('button', { type: 'button', class: 'btn-ghost small', dataset: { historyBack: '1' } }, '← Back'),
+    el('div', {}, el('h3', { class: 'section-title' }, title), subtitle ? el('div', { class: 'muted small' }, subtitle) : null));
+}
+
+async function openDay(day) {
+  const body = $('#history-body');
+  state.history.mode = 'day';
+  $('#history-search').value = '';
+  body.replaceChildren(emptyMessage('Loading…'));
+  window.scrollTo(0, 0);
+  try {
+    const data = await loadJSON(`data/archive/${day}.json`);
+    const list = el('div', { class: 'list' });
+    body.replaceChildren(historyHeader(formatDate(day), `${(data.items || []).length} ${(data.items || []).length === 1 ? 'story' : 'stories'}, hottest first`), list);
+    renderList(list, data.items || [], 'Nothing saved for this day.');
+  } catch {
+    body.replaceChildren(historyHeader(formatDate(day)), emptyMessage('Could not load this day. Are you offline?'));
+  }
+}
+
+async function openDigest(type, key) {
+  const body = $('#history-body');
+  state.history.mode = 'digest';
+  body.replaceChildren(emptyMessage('Loading…'));
+  window.scrollTo(0, 0);
+  try {
+    if (!state.history.digests) state.history.digests = await loadJSON('data/digests/index.json');
+    const options = (state.history.digests.digests || []).filter((d) => d.type === type);
+    if (!options.length) throw new Error('none yet');
+    const chosen = options.find((d) => d.key === key) || options[0];
+    const data = await loadJSON(`data/digests/${chosen.key}.json`);
+    const picker = el('select', { class: 'digest-picker', 'aria-label': `Choose a ${type}`, dataset: { digestType: type } },
+      ...options.map((d) => el('option', { value: d.key, selected: d.key === chosen.key }, d.label)));
+    const list = el('div', { class: 'list' });
+    body.replaceChildren(
+      historyHeader(`🏆 Top 10 of the ${type}`, `${formatDate(chosen.from)} to ${formatDate(chosen.to)}`),
+      picker, list);
+    renderList(list, data.items || [], 'No stories yet.', { ranked: true });
+  } catch {
+    body.replaceChildren(historyHeader(`Top 10 of the ${type}`), emptyMessage('No Top 10 yet. It appears after the next collection.'));
+  }
+}
+
+let searchTimer = null;
+
+async function searchHistory(query) {
+  const body = $('#history-body');
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) return openHistoryHome();
+  state.history.mode = 'search';
+
+  if (!state.history.search) {
+    body.replaceChildren(emptyMessage('Loading the archive…'));
+    try {
+      if (!state.history.index) state.history.index = await loadJSON('data/archive/index.json');
+      const months = [...new Set((state.history.index.days || []).map((d) => d.date.slice(0, 7)))];
+      const results = await Promise.allSettled(months.map((m) => loadJSON(`data/archive/search-${m}.json`)));
+      state.history.search = results
+        .filter((r) => r.status === 'fulfilled')
+        .flatMap((r) => r.value.items || []);
+    } catch {
+      body.replaceChildren(emptyMessage('Could not load the archive. Are you offline?'));
+      return;
+    }
+  }
+  if ($('#history-search').value.trim().toLowerCase() !== query.trim().toLowerCase()) return; // typed more since
+
+  // Each row is [id, date, title, category, heat, url].
+  const hits = state.history.search.filter((row) => {
+    const title = String(row[2]).toLowerCase();
+    return words.every((w) => title.includes(w));
+  });
+  const shown = hits.slice(0, 100);
+  body.replaceChildren(
+    el('p', { class: 'muted small' }, hits.length
+      ? `${hits.length} ${hits.length === 1 ? 'story' : 'stories'} found${hits.length > shown.length ? ', showing the newest 100' : ''}. Tap a date to open that day.`
+      : 'Nothing found in the archive.'),
+    el('div', { class: 'list links' }, ...shown.map(([id, date, title, category, heat, url]) => el('article', { class: `card${state.read[id] ? ' read' : ''}` },
+      el('div', { class: 'link-main' },
+        el('h3', {}, safeUrl(url) ? el('a', { href: safeUrl(url), target: '_blank', rel: 'noopener noreferrer', dataset: { readId: id } }, title) : title),
+        el('div', { class: 'meta' },
+          el('span', { class: `tag tag-${catClass(category || 'News')}` }, category || 'News'), ' ',
+          el('button', { type: 'button', class: 'link-btn', dataset: { day: date } }, formatDate(date)),
+          ` · 🌡 ${heat}`))))));
+}
+
+/* ================================================================ saved */
 
 function renderSaved() {
   const items = Object.values(state.saved)
     .sort((a, b) => String(b.date).localeCompare(String(a.date)));
-  renderList($('#saved-list'), items, state.layout,
-    'Nothing saved yet. Tap ☆ Save on any story to keep it here.');
+  renderList($('#saved-list'), items, 'Nothing saved yet. Tap ☆ Save on any story to keep it here.');
 }
+
+function toggleSave(id) {
+  if (state.saved[id]) {
+    delete state.saved[id];
+  } else {
+    const item = state.known.get(id);
+    if (!item) return;
+    // Store a full copy, so saved items stay even after the feed changes.
+    state.saved[id] = { ...item };
+  }
+  localStorage.setItem(KEYS.saved, JSON.stringify(state.saved));
+  refreshButtons(id);
+  renderSaved();
+}
+
+/* ================================================================ learn */
+
+function termId(term) {
+  return 'term-' + term.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+}
+
+const LEVEL_NAMES = { basic: 'Basic', intermediate: 'Intermediate', advanced: 'Advanced' };
 
 function renderGlossary() {
   const q = $('#learn-search').value.trim().toLowerCase();
@@ -323,59 +751,51 @@ function renderGlossary() {
   list.replaceChildren(...entries.map((e) => {
     const extra = (e.aliases || []).filter((a) => a.toLowerCase() !== e.term.toLowerCase());
     return el('div', { id: termId(e.term) },
-      el('dt', {}, e.term),
+      el('dt', {}, e.term, ' ', el('span', { class: 'level-pill' }, LEVEL_NAMES[e.level || 'basic'])),
       el('dd', {}, e.explanation),
       extra.length ? el('dd', { class: 'aka' }, `Also: ${extra.join(', ')}`) : null);
   }));
 }
 
-function termId(term) {
-  return 'term-' + term.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-}
-
-function renderAll() {
-  renderFeed();
-  renderSaved();
-  renderGlossary();
-}
-
-function showView(view) {
-  state.view = view;
-  for (const v of ['feed', 'saved', 'learn']) {
-    $(`#view-${v}`).hidden = v !== view;
-  }
-  for (const tab of document.querySelectorAll('.tab')) {
-    if (tab.dataset.view === view) tab.setAttribute('aria-current', 'page');
-    else tab.removeAttribute('aria-current');
-  }
-  window.scrollTo(0, 0);
-}
-
-/* ---------- Glossary pop-up ---------- */
+/* ================================================================ pop-ups */
 
 let currentTerm = null;
 let lastFocus = null;
 
-function openSheet(termName) {
-  const entry = state.glossary.find((e) => e.term === termName);
-  if (!entry) return;
-  currentTerm = entry;
+function openSheet(title, body, { term = null } = {}) {
+  currentTerm = term;
   lastFocus = document.activeElement;
-  $('#sheet-title').textContent = entry.term;
-  $('#sheet-body').textContent = entry.explanation;
+  $('#sheet-title').textContent = title;
+  $('#sheet-body').textContent = body;
+  $('#sheet-learn').hidden = !term;
+  $('#settings').hidden = true;
   $('#sheet').hidden = false;
   $('#sheet-backdrop').hidden = false;
   $('#sheet-close').focus();
 }
 
-function closeSheet() {
+function openTerm(termName) {
+  const entry = state.glossary.find((e) => e.term === termName);
+  if (entry) openSheet(entry.term, entry.explanation, { term: entry });
+}
+
+function openSettings() {
+  lastFocus = document.activeElement;
   $('#sheet').hidden = true;
+  $('#settings').hidden = false;
+  $('#sheet-backdrop').hidden = false;
+  $('#settings-close').focus();
+}
+
+function closeSheets() {
+  $('#sheet').hidden = true;
+  $('#settings').hidden = true;
   $('#sheet-backdrop').hidden = true;
-  if (lastFocus) lastFocus.focus();
+  if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
 }
 
 function goToTerm(entry) {
-  closeSheet();
+  closeSheets();
   $('#learn-search').value = '';
   renderGlossary();
   showView('learn');
@@ -387,21 +807,44 @@ function goToTerm(entry) {
   }
 }
 
-/* ---------- Events ---------- */
+/* ================================================================ views */
 
-function toggleSave(id) {
-  if (state.saved[id]) {
-    delete state.saved[id];
-  } else {
-    const item = state.items.find((i) => i.id === id);
-    if (!item) return;
-    // Store a full copy, so saved items stay even after the feed changes.
-    state.saved[id] = { ...item };
-  }
-  persistSaved();
+function renderAll() {
   renderFeed();
   renderSaved();
+  renderGlossary();
+  if (state.view === 'history') rerenderHistory();
 }
+
+// Re-opens whatever History was showing, e.g. after changing the layout.
+function rerenderHistory() {
+  const q = $('#history-search').value.trim();
+  if (q) return searchHistory(q);
+  if (state.history.mode === 'digest') {
+    const picker = document.querySelector('.digest-picker');
+    if (picker) return openDigest(picker.dataset.digestType, picker.value);
+  }
+  if (state.history.mode === 'day') {
+    const day = document.querySelector('#history-body .history-head');
+    if (day && state.history.lastDay) return openDay(state.history.lastDay);
+  }
+  return openHistoryHome();
+}
+
+function showView(view) {
+  state.view = view;
+  for (const v of ['feed', 'history', 'saved', 'learn']) {
+    $(`#view-${v}`).hidden = v !== view;
+  }
+  for (const tab of document.querySelectorAll('.tab')) {
+    if (tab.dataset.view === view) tab.setAttribute('aria-current', 'page');
+    else tab.removeAttribute('aria-current');
+  }
+  if (view === 'history' && state.history.mode === 'days') openHistoryHome();
+  window.scrollTo(0, 0);
+}
+
+/* ================================================================ events */
 
 function setupEvents() {
   $('#chips').append(...CATEGORIES.map((c) =>
@@ -419,42 +862,96 @@ function setupEvents() {
     renderFeed();
   });
 
-  document.querySelector('.segmented').addEventListener('click', (e) => {
-    const btn = e.target.closest('button[data-layout]');
-    if (!btn) return;
-    state.layout = btn.dataset.layout;
-    localStorage.setItem(KEYS.layout, state.layout);
-    renderFeed();
-    renderSaved();
-  });
+  $('#sort').addEventListener('change', (e) => changeSetting('sort', e.target.value));
 
   document.querySelector('.tabbar').addEventListener('click', (e) => {
     const tab = e.target.closest('.tab');
     if (tab) showView(tab.dataset.view);
   });
 
-  // One listener for Save buttons and glossary terms anywhere in the page.
+  $('#history-search').addEventListener('input', (e) => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => searchHistory(e.target.value), 250);
+  });
+
+  // One listener for buttons and links anywhere in the page.
   document.addEventListener('click', (e) => {
-    const save = e.target.closest('[data-save]');
+    const t = e.target;
+    const save = t.closest('[data-save]');
     if (save) return toggleSave(save.dataset.save);
-    const term = e.target.closest('.term[data-term]');
-    if (term) return openSheet(term.dataset.term);
+
+    const readToggle = t.closest('[data-read-toggle]');
+    if (readToggle) {
+      const id = readToggle.dataset.readToggle;
+      markRead(id, !state.read[id]);
+      return refreshButtons(id);
+    }
+
+    // Opening a story's link marks it as read (the link still opens).
+    const readLink = t.closest('a[data-read-id]');
+    if (readLink) {
+      markRead(readLink.dataset.readId, true);
+      setTimeout(() => refreshButtons(readLink.dataset.readId), 300);
+      return;
+    }
+
+    const term = t.closest('.term[data-term]');
+    if (term) return openTerm(term.dataset.term);
+
+    const hype = t.closest('[data-hype]');
+    if (hype) {
+      const h = HYPE[hype.dataset.hype];
+      return openSheet(`${h.icon} ${h.label}`, h.explain);
+    }
+
+    const catchup = t.closest('[data-catchup]');
+    if (catchup) {
+      state.catchup = catchup.dataset.catchup === 'on';
+      state.category = 'All';
+      renderFeed();
+      return window.scrollTo(0, 0);
+    }
+
+    const setting = t.closest('[data-setting] button');
+    if (setting) return changeSetting(setting.parentElement.dataset.setting, setting.dataset.value);
+
+    const day = t.closest('[data-day]');
+    if (day) {
+      state.history.lastDay = day.dataset.day;
+      return openDay(day.dataset.day);
+    }
+
+    const digest = t.closest('[data-digest]');
+    if (digest) {
+      $('#history-search').value = '';
+      return openDigest(digest.dataset.digest);
+    }
+
+    if (t.closest('[data-history-back]')) return openHistoryHome();
+  });
+
+  document.addEventListener('change', (e) => {
+    const picker = e.target.closest('.digest-picker');
+    if (picker) openDigest(picker.dataset.digestType, picker.value);
   });
 
   $('#learn-search').addEventListener('input', renderGlossary);
-  $('#theme-toggle').addEventListener('click', cycleTheme);
-  $('#sheet-close').addEventListener('click', closeSheet);
-  $('#sheet-backdrop').addEventListener('click', closeSheet);
+  $('#settings-btn').addEventListener('click', openSettings);
+  $('#settings-close').addEventListener('click', closeSheets);
+  $('#sheet-close').addEventListener('click', closeSheets);
+  $('#sheet-backdrop').addEventListener('click', closeSheets);
   $('#sheet-learn').addEventListener('click', () => currentTerm && goToTerm(currentTerm));
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !$('#sheet').hidden) closeSheet();
+    if (e.key === 'Escape' && !$('#sheet-backdrop').hidden) closeSheets();
   });
 }
 
-/* ---------- Start ---------- */
+/* ================================================================ start */
 
 async function start() {
-  applyTheme(localStorage.getItem(KEYS.theme) || 'auto');
+  applySettings();
+  setupVisits();
+  pruneReadMarks();
   setupEvents();
   renderFeed();
   state.loaded = await loadData();
