@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AI News Reader</title>
+  <meta name="description" content="A personal AI news reader with a built-in beginner glossary.">
+  <meta name="theme-color" content="#4f46e5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="app-title">AI News</h1>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Change theme" title="Change theme">◐</button>
+  </header>
+
+  <main>
+    <!-- FEED -->
+    <section id="view-feed" class="view" aria-label="Feed">
+      <div class="controls">
+        <input id="search" class="search" type="search" placeholder="Search news…" aria-label="Search news" autocomplete="off">
+        <div class="row">
+          <div id="chips" class="chips" role="group" aria-label="Filter by category"></div>
+        </div>
+        <div class="row row-between">
+          <span id="updated" class="muted small"></span>
+          <div class="segmented" role="group" aria-label="Layout">
+            <button type="button" data-layout="cards" aria-pressed="true">Cards</button>
+            <button type="button" data-layout="links" aria-pressed="false">Links</button>
+          </div>
+        </div>
+      </div>
+      <div id="feed-list" class="list"></div>
+    </section>
+
+    <!-- SAVED -->
+    <section id="view-saved" class="view" aria-label="Saved" hidden>
+      <h2 class="view-title">Saved</h2>
+      <div id="saved-list" class="list"></div>
+    </section>
+
+    <!-- LEARN -->
+    <section id="view-learn" class="view" aria-label="Learn" hidden>
+      <h2 class="view-title">Learn</h2>
+      <p class="muted">Plain-English explanations of common AI terms. In the feed, <span class="term demo">underlined words</span> can be tapped.</p>
+      <input id="learn-search" class="search" type="search" placeholder="Search terms…" aria-label="Search terms" autocomplete="off">
+      <dl id="glossary-list" class="glossary"></dl>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Sections">
+    <button type="button" class="tab" data-view="feed" aria-current="page"><span aria-hidden="true">📰</span>Feed</button>
+    <button type="button" class="tab" data-view="saved"><span aria-hidden="true">★</span>Saved</button>
+    <button type="button" class="tab" data-view="learn"><span aria-hidden="true">📘</span>Learn</button>
+  </nav>
+
+  <!-- Glossary pop-up -->
+  <div id="sheet-backdrop" class="backdrop" hidden></div>
+  <div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+    <h3 id="sheet-title"></h3>
+    <p id="sheet-body"></p>
+    <div class="sheet-actions">
+      <button type="button" id="sheet-learn" class="btn-ghost">See all terms</button>
+      <button type="button" id="sheet-close" class="btn">Got it</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
