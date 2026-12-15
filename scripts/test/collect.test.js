@@ -24,6 +24,7 @@ fs.writeFileSync(path.join(dataDir, 'tracker.json'), JSON.stringify({ staleAfter
   { provider: 'Fresh', model: 'A', input: 1, output: 2, lastChecked: '2026-12-10' },
   { provider: 'Old', model: 'B', input: 1, output: 2, lastChecked: '2026-09-01' },
   { provider: 'Later', model: 'C', input: null, output: null, lastChecked: null },
+  { provider: 'Intro', model: 'D', input: 1, output: 2, lastChecked: '2026-12-10', validUntil: '2026-12-14' },
 ] }));
 
 const callsFile = path.join(dataDir, 'calls.txt');
@@ -118,7 +119,7 @@ test('first run builds the feed, merges duplicates and logs failures', () => {
   assert.deepStrictEqual(read('digests/index.json').digests.map((d) => d.key).sort(), ['2026-12', '2026-W51']);
 
   // Price tracker: an old price is flagged in the run log.
-  assert.deepStrictEqual(log.tracker.stale, ['Old B']);
+  assert.deepStrictEqual(log.tracker.stale, ['Old B', 'Intro D'], 'old prices and ended introductory prices are flagged');
   assert.deepStrictEqual(log.tracker.unchecked, ['Later C'], 'rows with no price yet are not called stale');
   assert.ok(read('glossary-candidates.json').terms, 'jargon radar file written');
 });

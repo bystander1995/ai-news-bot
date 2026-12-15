@@ -38,5 +38,5 @@ Each phase is planned, approved, built, and then ticked off here.
 
 ## Phase 4: Extras
 - [x] Spoken briefing: a 2-minute summary of today's top items using the phone's text-to-speech, with play and pause
-- [x] Price and release tracker: expected launches and cost per million tokens, with "last checked" dates (Anthropic prices filled in; OpenAI and Google link to their official pages until checked by hand; no launches officially announced yet)
+- [x] Price and release tracker: expected launches and cost per million tokens, with "last checked" dates (Anthropic, OpenAI and Google prices filled in from official pages on 15 Dec 2026; Google's are Google Cloud prices; no launches officially announced yet)
 - [x] "Explain the joke" button on memes (rules for now; AI version ready for when GitHub Models answers)
