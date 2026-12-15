@@ -4,7 +4,7 @@
      the newest news; fall back to the cached copy when offline.
    Change VERSION whenever you change app files, so phones pick up the update. */
 
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = `ai-news-${VERSION}`;
 
 const APP_FILES = [

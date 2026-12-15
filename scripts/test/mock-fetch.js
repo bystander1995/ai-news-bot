@@ -13,6 +13,7 @@ const countCall = (name) => process.env.MOCK_CALLS_FILE && fs.appendFileSync(pro
 /* Fake GitHub Models: MOCK_AI=fail answers "too many requests". */
 function fakeModel(init) {
   countCall('model');
+  if (process.env.MOCK_AI === 'ok-text') return new Response('OK', { status: 200, headers: { 'Content-Type': 'text/plain' } });
   if (process.env.MOCK_AI === 'fail') return new Response('{"error":"rate limited"}', { status: 429, headers: { 'retry-after': '0' } });
   const { stories } = JSON.parse(JSON.parse(init.body).messages[1].content);
   return json({ choices: [{ message: { content: JSON.stringify({ items: stories.map((st) => ({

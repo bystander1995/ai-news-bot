@@ -346,7 +346,7 @@ function readButton(item, compact) {
     'aria-label': read ? `Mark "${item.title}" as unread` : `Mark "${item.title}" as read`,
     title: read ? 'Read. Tap to mark as unread.' : 'Mark as read',
     dataset: { readToggle: item.id, compact: compact ? '1' : '' },
-  }, compact ? '✓' : (read ? '✓ Read' : '✓ Mark read'));
+  }, read && !compact ? '✓ Read' : '✓');
 }
 
 function articleLink(item, label, cls) {
@@ -618,7 +618,7 @@ async function openHistoryHome() {
     el('h3', { class: 'section-title' }, 'Past days'),
     el('div', { class: 'day-list' }, ...days.map((d) => el('button', { type: 'button', class: 'day', dataset: { day: d.date } },
       el('span', {}, new Date(`${d.date}T12:00:00`).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })),
-      el('span', { class: 'muted small' }, `${d.count} stories ›`)))));
+      el('span', { class: 'muted small' }, `${d.count} ${d.count === 1 ? 'story' : 'stories'} ›`)))));
 }
 
 function historyHeader(title, subtitle) {
@@ -636,7 +636,7 @@ async function openDay(day) {
   try {
     const data = await loadJSON(`data/archive/${day}.json`);
     const list = el('div', { class: 'list' });
-    body.replaceChildren(historyHeader(formatDate(day), `${(data.items || []).length} stories, hottest first`), list);
+    body.replaceChildren(historyHeader(formatDate(day), `${(data.items || []).length} ${(data.items || []).length === 1 ? 'story' : 'stories'}, hottest first`), list);
     renderList(list, data.items || [], 'Nothing saved for this day.');
   } catch {
     body.replaceChildren(historyHeader(formatDate(day)), emptyMessage('Could not load this day. Are you offline?'));

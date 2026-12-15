@@ -134,6 +134,13 @@ test('when the AI limit is reached, the run still succeeds without new notes', (
   assert.match(read('run-log.json').ai.reason, /429/);
 });
 
+test('a plain "OK" reply from GitHub Models is explained in the log', () => {
+  run('2026-12-16T09:30:00Z', 1, { MOCK_AI: 'ok-text' });
+  const ai = read('run-log.json').ai;
+  assert.strictEqual(ai.status, 'failed');
+  assert.match(ai.reason, /may not be switched on/);
+});
+
 test('AI switched off in sources.json makes no AI calls', () => {
   const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'sources.json'), 'utf8'));
   cfg.ai.enabled = false;

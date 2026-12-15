@@ -105,6 +105,9 @@ async function callModel(cfg, token, stories, request) {
   try {
     data = JSON.parse(raw);
   } catch {
+    if (/^\s*OK\s*$/.test(raw)) {
+      throw new Error('GitHub Models replied "OK" instead of an AI answer: it may not be switched on for this account or repository');
+    }
     const where = res.redirected ? `, redirected to ${res.url}` : '';
     throw new Error(`service sent something unexpected (HTTP ${res.status}, ${res.headers.get('content-type') || 'no type'}${where}): ${clip(raw, 120)}`);
   }

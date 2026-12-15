@@ -18,15 +18,15 @@ Each phase is planned, approved, built, and then ticked off here.
 - [x] Source-type label on every item: official announcement, independent test, community reaction or unverified claim
 
 ## Phase 2: Reading and look-back
-- [ ] Sort by newest, most popular or most discussed
-- [ ] Timeline to browse any past day, and search across the whole archive
-- [ ] Weekly and monthly "Top 10" digests
-- [ ] Read/unread marking and a "Catch me up" view since the last visit
-- [ ] Short TL;DR and a "Why it matters" line on each card
-- [ ] Text size control and a compact mode
-- [ ] "My level" setting (Beginner, Intermediate, Advanced) that shows more or fewer explanations
-- [ ] Hype meter badge on each card, based on the source-type label
-- [ ] Community verdict: a one-line take on how Reddit and Hacker News reacted
+- [x] Sort by newest, most popular or most discussed
+- [x] Timeline to browse any past day, and search across the whole archive
+- [x] Weekly and monthly "Top 10" digests
+- [x] Read/unread marking and a "Catch me up" view since the last visit
+- [x] Short TL;DR and a "Why it matters" line on each card (rules for now; AI version ready but waiting for GitHub Models to answer)
+- [x] Text size control and a compact mode
+- [x] "My level" setting (Beginner, Intermediate, Advanced) that shows more or fewer explanations
+- [x] Hype meter badge on each card, based on the source-type label
+- [x] Community verdict: a one-line take on how Hacker News and Lemmy reacted (Reddit unavailable; rules for now, AI version ready)
 
 ## Phase 3: Personal tools (stored on the phone, with export/import backup)
 - [ ] Saved items with personal notes and tags
