@@ -1,0 +1,130 @@
+{
+  "ranAt": "2026-12-15T19:43:16.278Z",
+  "sources": [
+    {
+      "id": "hackernews",
+      "name": "Hacker News",
+      "status": "ok",
+      "count": 31,
+      "fetched": 105
+    },
+    {
+      "id": "show-hn",
+      "name": "Show HN",
+      "status": "ok",
+      "count": 20,
+      "fetched": 66
+    },
+    {
+      "id": "devto",
+      "name": "DEV Community",
+      "status": "ok",
+      "count": 26,
+      "fetched": 26
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "status": "ok",
+      "count": 16,
+      "fetched": 16
+    },
+    {
+      "id": "reddit",
+      "name": "Reddit",
+      "status": "off"
+    },
+    {
+      "id": "lemmy-humor",
+      "name": "Lemmy: programmer_humor",
+      "status": "ok",
+      "count": 4,
+      "fetched": 19
+    },
+    {
+      "id": "lemmy-tech",
+      "name": "Lemmy: technology",
+      "status": "ok",
+      "count": 8,
+      "fetched": 19
+    },
+    {
+      "id": "lemmy-localllama",
+      "name": "Lemmy: LocalLLaMA",
+      "status": "ok",
+      "count": 5,
+      "fetched": 5
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "status": "ok",
+      "count": 20,
+      "fetched": 20
+    },
+    {
+      "id": "deepmind",
+      "name": "Google DeepMind",
+      "status": "ok",
+      "count": 5,
+      "fetched": 5
+    },
+    {
+      "id": "google-research",
+      "name": "Google Research",
+      "status": "ok",
+      "count": 1,
+      "fetched": 2
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "status": "ok",
+      "count": 14,
+      "fetched": 14
+    },
+    {
+      "id": "microsoft-research",
+      "name": "Microsoft Research",
+      "status": "ok",
+      "count": 2,
+      "fetched": 2
+    },
+    {
+      "id": "nvidia",
+      "name": "NVIDIA Blog",
+      "status": "ok",
+      "count": 2,
+      "fetched": 2
+    },
+    {
+      "id": "aws-ml",
+      "name": "AWS Machine Learning Blog",
+      "status": "off"
+    },
+    {
+      "id": "simonwillison",
+      "name": "Simon Willison",
+      "status": "ok",
+      "count": 1,
+      "fetched": 2
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "status": "off"
+    },
+    {
+      "id": "bluesky",
+      "name": "Bluesky",
+      "status": "off"
+    },
+    {
+      "id": "mastodon",
+      "name": "Mastodon",
+      "status": "off"
+    }
+  ],
+  "itemCount": 150,
+  "durationSeconds": 9
+}
