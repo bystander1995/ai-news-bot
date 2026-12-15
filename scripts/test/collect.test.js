@@ -18,6 +18,14 @@ fs.writeFileSync(path.join(dataDir, 'feed.json'), JSON.stringify({
   items: [{ id: 'example-1', category: 'Models', title: 'New open-weights model uses a mixture of experts to cut running costs', summary: 'Example.', source: 'Example', date: '2026-12-01', url: 'https://example.com/moe' }],
 }));
 
+// A small glossary and price tracker, so the jargon radar and staleness check have something to use.
+fs.writeFileSync(path.join(dataDir, 'glossary.json'), JSON.stringify({ terms: [{ term: 'Large language model (LLM)', aliases: ['LLMs'], explanation: 'x' }] }));
+fs.writeFileSync(path.join(dataDir, 'tracker.json'), JSON.stringify({ staleAfterDays: 60, prices: [
+  { provider: 'Fresh', model: 'A', input: 1, output: 2, lastChecked: '2026-12-10' },
+  { provider: 'Old', model: 'B', input: 1, output: 2, lastChecked: '2026-09-01' },
+  { provider: 'Later', model: 'C', input: null, output: null, lastChecked: null },
+] }));
+
 const callsFile = path.join(dataDir, 'calls.txt');
 const calls = (name) => (fs.existsSync(callsFile) ? fs.readFileSync(callsFile, 'utf8').split('\n').filter((l) => l === name).length : 0);
 
@@ -82,7 +90,8 @@ test('first run builds the feed, merges duplicates and logs failures', () => {
   assert.strictEqual(gemini[0].why_it_matters, 'It could change which tools people use.');
   assert.strictEqual(gemini[0].ai_verdict, 'Commenters are impressed but worried about cost.', 'verdict from HN comments');
   assert.strictEqual(byTitle(/faster GPT/).ai_verdict, null, 'no comments, no verdict');
-  assert.strictEqual(byTitle(/AI writes the tests/).ai_summary, null, 'memes are skipped');
+  assert.strictEqual(byTitle(/AI writes the tests/).ai_summary, null, 'memes get no TL;DR');
+  assert.match(byTitle(/AI writes the tests/).ai_joke, /jokes that/, 'memes get a joke explanation');
   assert.strictEqual(log.ai.status, 'ok');
   assert.ok(calls('model') >= 1 && calls('model') <= 2, 'stories are sent in batches');
   assert.ok(calls('hn-comments') >= 1);
@@ -107,6 +116,23 @@ test('first run builds the feed, merges duplicates and logs failures', () => {
   const month = read('digests/2026-12.json');
   assert.strictEqual(month.label, 'December 2026');
   assert.deepStrictEqual(read('digests/index.json').digests.map((d) => d.key).sort(), ['2026-12', '2026-W51']);
+
+  // Price tracker: an old price is flagged in the run log.
+  assert.deepStrictEqual(log.tracker.stale, ['Old B']);
+  assert.deepStrictEqual(log.tracker.unchecked, ['Later C'], 'rows with no price yet are not called stale');
+  assert.ok(read('glossary-candidates.json').terms, 'jargon radar file written');
+});
+
+test('jargon radar finds repeated unexplained acronyms only', () => {
+  const { findGlossaryCandidates } = require('../extras');
+  const items = [
+    { title: 'New RLHF trick beats LLMs on MMLU', summary: 'The CEO said the AI uses RLHF.', url: 'https://a' },
+    { title: 'RLHF explained', summary: 'Why MMLU scores and LLMs matter. H100 prices fall.', url: 'https://b' },
+    { title: 'MCP servers are everywhere', summary: 'H100 again.', url: 'https://c' },
+  ];
+  const found = findGlossaryCandidates(items, [{ term: 'Large language model (LLM)', aliases: ['LLMs'] }]);
+  assert.deepStrictEqual(found.map((f) => [f.term, f.count]), [['MMLU', 2], ['RLHF', 2]]);
+  assert.strictEqual(found[1].example.url, 'https://a');
 });
 
 test('second run keeps history, updates counts and spots a rising meme', () => {

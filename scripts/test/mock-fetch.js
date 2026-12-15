@@ -18,9 +18,10 @@ function fakeModel(init) {
   const { stories } = JSON.parse(JSON.parse(init.body).messages[1].content);
   return json({ choices: [{ message: { content: JSON.stringify({ items: stories.map((st) => ({
     id: st.id,
-    tldr: `In short: ${st.title}.`,
-    why: 'It could change which tools people use.',
-    verdict: st.comments ? 'Commenters are impressed but worried about cost.' : null,
+    tldr: st.meme ? null : `In short: ${st.title}.`,
+    why: st.meme ? null : 'It could change which tools people use.',
+    verdict: !st.meme && st.comments ? 'Commenters are impressed but worried about cost.' : null,
+    joke: st.meme ? 'It jokes that if the AI writes both, nobody checks anything.' : null,
   })) }) } }] });
 }
 
