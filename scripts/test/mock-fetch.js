@@ -7,8 +7,27 @@ const json = (obj) => new Response(JSON.stringify(obj), { status: 200, headers: 
 const xml = (s) => new Response(s, { status: 200, headers: { 'Content-Type': 'application/xml' } });
 const ts = (iso) => Math.floor(new Date(iso) / 1000);
 
+const fs = require('fs');
+const countCall = (name) => process.env.MOCK_CALLS_FILE && fs.appendFileSync(process.env.MOCK_CALLS_FILE, `${name}\n`);
+
+/* Fake GitHub Models: MOCK_AI=fail answers "too many requests". */
+function fakeModel(init) {
+  countCall('model');
+  if (process.env.MOCK_AI === 'fail') return new Response('{"error":"rate limited"}', { status: 429, headers: { 'retry-after': '0' } });
+  const { stories } = JSON.parse(JSON.parse(init.body).messages[1].content);
+  return json({ choices: [{ message: { content: JSON.stringify({ items: stories.map((st) => ({
+    id: st.id,
+    tldr: `In short: ${st.title}.`,
+    why: 'It could change which tools people use.',
+    verdict: st.comments ? 'Commenters are impressed but worried about cost.' : null,
+  })) }) } }] });
+}
+
 const routes = {
-  'hn.algolia.com': (u) => u.searchParams.get('tags') === 'show_hn'
+  'models.github.ai': (u, init) => fakeModel(init),
+  'hn.algolia.com': (u) => u.pathname.startsWith('/api/v1/items/')
+    ? (countCall('hn-comments'), json({ children: [{ text: 'This is <i>impressive</i>.' }, { text: 'Too expensive though.' }] }))
+    : u.searchParams.get('tags') === 'show_hn'
     ? json({ hits: [
       { objectID: '301', title: 'Show HN: I built a local AI agent that sorts my email', url: 'https://github.com/someone/mail-agent', points: 40 * boost, num_comments: 12, created_at: '2026-12-15T06:00:00Z', created_at_i: ts('2026-12-15T06:00:00Z') },
     ] })
@@ -32,7 +51,7 @@ const routes = {
     { post: { name: 'Tabs vs spaces again', url: null, ap_id: 'https://programming.dev/post/2', published: '2026-12-15T05:00:00Z', nsfw: false }, counts: { score: 500, comments: 80 } },
   ] }),
   'lemmy.world': () => { throw new TypeError('fetch failed'); },
-  'sh.itjust.works': () => json({ posts: [
+  'sh.itjust.works': (u) => u.pathname.includes('/comment/list') ? json({ comments: [{ comment: { content: 'Ran it locally, works well.' } }] }) : json({ posts: [
     { post: { name: 'Gemini 3.5 context window test', url: 'https://blog.google/technology/ai/gemini-3-5', ap_id: 'https://sh.itjust.works/post/7', published: '2026-12-15T05:30:00Z' }, counts: { score: 40, comments: 9 } },
   ] }),
   'openai.com': () => xml(`<?xml version="1.0"?><rss version="2.0"><channel><title>OpenAI News</title>
@@ -55,9 +74,9 @@ const routes = {
     </feed>`),
 };
 
-globalThis.fetch = async (input) => {
+globalThis.fetch = async (input, init = {}) => {
   const u = new URL(typeof input === 'string' ? input : input.url);
   const route = routes[u.hostname.replace(/^www\./, '')];
   if (!route) throw new TypeError(`fetch failed (no mock for ${u.hostname})`);
-  return route(u);
+  return route(u, init);
 };

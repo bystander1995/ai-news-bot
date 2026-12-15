@@ -18,9 +18,15 @@ fs.writeFileSync(path.join(dataDir, 'feed.json'), JSON.stringify({
   items: [{ id: 'example-1', category: 'Models', title: 'New open-weights model uses a mixture of experts to cut running costs', summary: 'Example.', source: 'Example', date: '2026-12-01', url: 'https://example.com/moe' }],
 }));
 
-function run(now, boost = 1) {
+const callsFile = path.join(dataDir, 'calls.txt');
+const calls = (name) => (fs.existsSync(callsFile) ? fs.readFileSync(callsFile, 'utf8').split('\n').filter((l) => l === name).length : 0);
+
+function run(now, boost = 1, extraEnv = {}) {
   return execFileSync(process.execPath, ['--require', path.join(__dirname, 'mock-fetch.js'), path.join(ROOT, 'scripts', 'collect.js')], {
-    env: { ...process.env, DATA_DIR: dataDir, NOW: now, MOCK_BOOST: String(boost), GITHUB_ACTIONS: '', GITHUB_STEP_SUMMARY: '' },
+    env: {
+      ...process.env, DATA_DIR: dataDir, NOW: now, MOCK_BOOST: String(boost), GITHUB_ACTIONS: '', GITHUB_STEP_SUMMARY: '',
+      GITHUB_TOKEN: 'test-token', MOCK_CALLS_FILE: callsFile, PACE_MS: '1', ...extraEnv,
+    },
     encoding: 'utf8',
   });
 }
@@ -71,11 +77,36 @@ test('first run builds the feed, merges duplicates and logs failures', () => {
   assert.match(log.sources.find((s) => s.id === 'deepmind').reason, /403/);
   assert.match(out, /Done:/);
 
+  // AI notes
+  assert.strictEqual(gemini[0].ai_summary, `In short: ${gemini[0].title}.`);
+  assert.strictEqual(gemini[0].why_it_matters, 'It could change which tools people use.');
+  assert.strictEqual(gemini[0].ai_verdict, 'Commenters are impressed but worried about cost.', 'verdict from HN comments');
+  assert.strictEqual(byTitle(/faster GPT/).ai_verdict, null, 'no comments, no verdict');
+  assert.strictEqual(byTitle(/AI writes the tests/).ai_summary, null, 'memes are skipped');
+  assert.strictEqual(log.ai.status, 'ok');
+  assert.ok(calls('model') >= 1 && calls('model') <= 2, 'stories are sent in batches');
+  assert.ok(calls('hn-comments') >= 1);
+
   const index = read('archive/index.json');
   assert.strictEqual(index.days[0].date, '2026-12-15');
   const day = read('archive/2026-12-15.json');
   assert.strictEqual(day.items.length, feed.items.length);
   assert.ok(fs.statSync(path.join(dataDir, 'archive/2026-12-15.json')).size < 50000, 'archive day file stays small');
+  assert.ok(day.items.find((i) => i.ai_summary), 'archive keeps AI notes');
+
+  // Search file and digests
+  const search = read('archive/search-2026-12.json');
+  assert.deepStrictEqual(search.fields, ['id', 'date', 'title', 'category', 'heat', 'url']);
+  assert.strictEqual(search.items.length, day.items.length);
+  const week = read('digests/2026-W51.json');
+  assert.strictEqual(week.type, 'week');
+  assert.strictEqual(week.from, '2026-12-14');
+  assert.strictEqual(week.to, '2026-12-20');
+  assert.ok(week.items.length > 0 && week.items.length <= 10);
+  assert.ok(week.items[0].peakHeat >= week.items[week.items.length - 1].peakHeat, 'sorted by heat');
+  const month = read('digests/2026-12.json');
+  assert.strictEqual(month.label, 'December 2026');
+  assert.deepStrictEqual(read('digests/index.json').digests.map((d) => d.key).sort(), ['2026-12', '2026-W51']);
 });
 
 test('second run keeps history, updates counts and spots a rising meme', () => {
@@ -88,6 +119,30 @@ test('second run keeps history, updates counts and spots a rising meme', () => {
   assert.strictEqual(meme.firstSeen, oldMeme.firstSeen, 'first-seen time kept');
   assert.ok(meme.engagement > oldMeme.engagement);
   assert.ok(meme.trending, 'meme whose score quadrupled is trending');
+  const gemini = feed.items.find((i) => /Gemini 3\.5/.test(i.title));
+  assert.ok(gemini.ai_summary, 'AI notes are kept from the last run');
+});
+
+test('when the AI limit is reached, the run still succeeds without new notes', () => {
+  const before = calls('model');
+  run('2026-12-16T09:00:00Z', 1, { MOCK_AI: 'fail' });
+  assert.ok(calls('model') > before, 'tried the model');
+  const feed = read('feed.json');
+  const coder = feed.items.find((i) => /coding model/.test(i.title));
+  assert.strictEqual(coder.ai_summary, null);
+  assert.strictEqual(read('run-log.json').ai.status, 'failed');
+  assert.match(read('run-log.json').ai.reason, /429/);
+});
+
+test('AI switched off in sources.json makes no AI calls', () => {
+  const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'sources.json'), 'utf8'));
+  cfg.ai.enabled = false;
+  const cfgFile = path.join(dataDir, 'no-ai-sources.json');
+  fs.writeFileSync(cfgFile, JSON.stringify(cfg));
+  const before = calls('model');
+  run('2026-12-16T10:00:00Z', 1, { SOURCES_FILE: cfgFile });
+  assert.strictEqual(calls('model'), before);
+  assert.strictEqual(read('run-log.json').ai.status, 'off');
 });
 
 test('next day goes into a new archive file', () => {

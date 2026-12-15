@@ -9,6 +9,14 @@
     "trendingMinPerHour": 15
   },
 
+  "ai": {
+    "enabled": true,
+    "model": "openai/gpt-4.1-mini",
+    "maxItemsPerRun": 40,
+    "batchSize": 8,
+    "_note": "AI-written TL;DR, 'Why it matters' and community verdict, using GitHub Models: free with daily limits, no key needed. Set enabled to false to use simple rules only."
+  },
+
   "sources": [
     {
       "id": "hackernews",

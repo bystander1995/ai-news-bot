@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: write             # needed to save the new data back into the repo
+  models: read                # free AI notes through GitHub Models (no key needed)
 
 concurrency:
   group: collect-news
