@@ -38,6 +38,8 @@
       "enabled": true,
       "tags": ["ai", "llm", "machinelearning", "chatgpt"],
       "days": 2,
+      "perTag": 15,
+      "minReactions": 5,
       "weight": 2,
       "_note": "Official DEV (Forem) public API. No key needed for reading articles."
     },

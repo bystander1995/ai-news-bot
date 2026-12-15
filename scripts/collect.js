@@ -146,9 +146,10 @@ const fetchers = {
     const out = [];
     for (const [n, tag] of (src.tags || ['ai']).entries()) {
       if (n) await sleep(1500); // be gentle: DEV limits how fast we can ask
-      const list = await getJSON(`https://dev.to/api/articles?tag=${encodeURIComponent(tag)}&top=${src.days || 2}&per_page=30`);
+      const list = await getJSON(`https://dev.to/api/articles?tag=${encodeURIComponent(tag)}&top=${src.days || 2}&per_page=${src.perTag || 15}`);
       for (const a of list) {
-        if (seen.has(a.id)) continue;
+        const reactions = a.public_reactions_count || a.positive_reactions_count || 0;
+        if (seen.has(a.id) || reactions < (src.minReactions ?? 5)) continue;
         seen.add(a.id);
         out.push({
           title: a.title,
