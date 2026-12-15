@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15T20:53:13.526Z",
- "terms": [
-  {
-   "term": "HTTP",
-   "count": 2,
-   "example": {
-    "title": "gogoymh/ontology-anything: Turn any data (text, PDF, Office, HWP, images, audio, video) into a verified, schema-grounded ontology with provenance…",
-    "url": "https://github.com/gogoymh/ontology-anything"
-   }
-  }
- ]
+  "updated": "2026-12-15T22:37:58.624Z",
+  "terms": [
+    {
+      "term": "HTTP",
+      "count": 2,
+      "example": {
+        "title": "gogoymh/ontology-anything: Turn any data (text, PDF, Office, HWP, images, audio, video) into a verified, schema-grounded ontology with provenance…",
+        "url": "https://github.com/gogoymh/ontology-anything"
+      }
+    }
+  ]
 }

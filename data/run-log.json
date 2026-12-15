@@ -1,19 +1,19 @@
 {
-  "ranAt": "2026-12-15T20:53:13.526Z",
+  "ranAt": "2026-12-15T22:37:58.624Z",
   "sources": [
     {
       "id": "hackernews",
       "name": "Hacker News",
       "status": "ok",
-      "count": 31,
-      "fetched": 109
+      "count": 34,
+      "fetched": 117
     },
     {
       "id": "show-hn",
       "name": "Show HN",
       "status": "ok",
       "count": 20,
-      "fetched": 63
+      "fetched": 64
     },
     {
       "id": "devto",
@@ -39,14 +39,14 @@
       "name": "Lemmy: programmer_humor",
       "status": "ok",
       "count": 4,
-      "fetched": 19
+      "fetched": 20
     },
     {
       "id": "lemmy-tech",
       "name": "Lemmy: technology",
       "status": "ok",
-      "count": 7,
-      "fetched": 19
+      "count": 6,
+      "fetched": 18
     },
     {
       "id": "lemmy-localllama",
@@ -66,8 +66,8 @@
       "id": "deepmind",
       "name": "Google DeepMind",
       "status": "ok",
-      "count": 5,
-      "fetched": 5
+      "count": 6,
+      "fetched": 6
     },
     {
       "id": "google-research",
@@ -131,6 +131,17 @@
     "written": 0,
     "requests": 1,
     "reason": "GitHub Models replied \"OK\" instead of an AI answer: it may not be switched on for this account or repository"
+  },
+  "glossaryCandidates": 1,
+  "tracker": {
+    "status": "ok",
+    "rows": 6,
+    "staleDays": 60,
+    "stale": [],
+    "unchecked": [
+      "OpenAI GPT models",
+      "Google Gemini models"
+    ]
   },
   "itemCount": 150,
   "durationSeconds": 12
