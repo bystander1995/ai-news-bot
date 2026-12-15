@@ -52,7 +52,7 @@
       "days": 10,
       "minStars": 100,
       "perTopic": 6,
-      "weight": 0.3,
+      "weight": 0.08,
       "category": "Tools",
       "_note": "GitHub has no official 'trending' feed, so this uses GitHub's official search: new AI projects collecting stars fastest. Uses the free token GitHub Actions provides automatically."
     },

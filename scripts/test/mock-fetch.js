@@ -25,7 +25,7 @@ const routes = {
     { id: 2, title: 'Gemini 3.5 released with 2M token context window!', url: 'https://dev.to/b/gemini', description: 'Quick notes on the release.', published_at: '2026-12-15T07:00:00Z', public_reactions_count: 10, comments_count: 2 },
   ]),
   'api.github.com': () => json({ items: [
-    { id: 9, full_name: 'acme/agent-kit', description: 'A small framework for building AI agents', html_url: 'https://github.com/acme/agent-kit', stargazers_count: 1500, open_issues_count: 20, created_at: '2026-12-10T00:00:00Z', fork: false, archived: false },
+    { id: 9, name: 'agent-kit', full_name: 'acme/agent-kit', description: 'A small framework for building AI agents', html_url: 'https://github.com/acme/agent-kit', stargazers_count: 1500, open_issues_count: 20, created_at: '2026-12-10T00:00:00Z', fork: false, archived: false },
   ] }),
   'programming.dev': () => json({ posts: [
     { post: { name: 'When the AI writes the tests and the code', url: 'https://programming.dev/pictrs/image/x.png', ap_id: 'https://programming.dev/post/1', published: '2026-12-15T05:00:00Z', nsfw: false }, counts: { score: 250 * boost, comments: 30 } },

@@ -183,7 +183,7 @@ const fetchers = {
         if (seen.has(r.id) || r.fork || r.archived) continue;
         seen.add(r.id);
         out.push({
-          title: `${r.full_name}: ${cleanText(r.description || 'New AI project', 120)}`,
+          title: `${r.name || r.full_name}: ${cleanText(r.description || 'New AI project', 80)}`,
           url: r.html_url,
           summary: cleanText(r.description || '') +
             ` ${r.stargazers_count.toLocaleString('en')} stars since ${r.created_at.slice(0, 10)}.`,
