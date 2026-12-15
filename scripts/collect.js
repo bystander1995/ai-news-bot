@@ -10,6 +10,8 @@
    4. Works out each item's category, source-type label, heat score and Trending flag.
    5. Writes data/feed.json (latest stories), data/archive/YYYY-MM-DD.json (one
       small file per day) and data/archive/index.json (list of days).
+   6. Lists words in the news the glossary doesn't explain yet
+      (data/glossary-candidates.json) and checks how old the price tracker is.
 
    No passwords or keys live in this file. Optional keys come from GitHub
    Actions secrets via environment variables. */
@@ -20,6 +22,7 @@ const fs = require('fs');
 const path = require('path');
 const { isAboutAI, pickCategory, pickSourceType, CATEGORIES } = require('./rules');
 const { enrich } = require('./enrich');
+const { findGlossaryCandidates, checkTracker } = require('./extras');
 
 const ROOT = path.resolve(__dirname, '..');
 const DATA_DIR = process.env.DATA_DIR || path.join(ROOT, 'data');
@@ -574,6 +577,7 @@ function publicItem(item) {
     ai_summary: item.ai_summary || null,
     why_it_matters: item.why_it_matters || null,
     ai_verdict: item.ai_verdict || null,
+    ai_joke: item.ai_joke || null,
     ai_model: item.ai_model || null,
   };
 }
@@ -595,6 +599,7 @@ function archiveItem(item) {
     ...(item.ai_summary ? { ai_summary: item.ai_summary } : {}),
     ...(item.why_it_matters ? { why_it_matters: item.why_it_matters } : {}),
     ...(item.ai_verdict ? { ai_verdict: item.ai_verdict } : {}),
+    ...(item.ai_joke ? { ai_joke: item.ai_joke } : {}),
   };
 }
 
@@ -725,6 +730,8 @@ function writeSummary(log) {
     '| --- | --- | --- |',
     ...log.sources.map((s) => `| ${s.name} | ${s.status === 'ok' ? '✅ ok' : s.status === 'off' ? '⚪ off' : `⚠️ ${s.status}: ${s.reason}`} | ${s.count ?? ''} |`),
     '',
+    `Price tracker: ${log.tracker ? (log.tracker.stale && log.tracker.stale.length ? `⚠️ ${log.tracker.stale.length} price(s) not checked for over ${log.tracker.staleDays} days: ${log.tracker.stale.join(', ')}` : log.tracker.status) : 'not checked'}`,
+    '',
     `AI notes: ${log.ai ? `${log.ai.status}${log.ai.written != null ? ` (${log.ai.written} stories)` : ''}${log.ai.reason ? `: ${log.ai.reason}` : ''}` : 'not run'}`,
   ];
   if (process.env.GITHUB_STEP_SUMMARY) {
@@ -741,6 +748,9 @@ function writeSummary(log) {
     }
     if (log.ai && (log.ai.status === 'failed' || log.ai.status === 'partial')) {
       console.log(`::warning title=AI notes ${log.ai.status}::${String(log.ai.reason).replace(/\r?\n/g, ' ')} (the app uses simple rules instead)`);
+    }
+    if (log.tracker && log.tracker.stale && log.tracker.stale.length) {
+      console.log(`::warning title=Price tracker may be out of date::${log.tracker.stale.length} price(s) not checked for over ${log.tracker.staleDays} days. Update lastChecked in data/tracker.json after checking the official pages.`);
     }
   }
 }
@@ -831,6 +841,17 @@ async function main() {
     items: feedItems.map((i) => ({ ...publicItem(i), peakHeat: i.peakHeat, wasTrending: i.wasTrending })),
   });
   updateArchive(feedItems, settings);
+
+  // Jargon radar and price tracker check. Extras: never stop the run.
+  try {
+    const glossary = readJSON(path.join(DATA_DIR, 'glossary.json'), { terms: [] });
+    const candidates = findGlossaryCandidates(feedItems, glossary.terms || []);
+    writeJSON(path.join(DATA_DIR, 'glossary-candidates.json'), { updated: NOW.toISOString(), terms: candidates });
+    log.glossaryCandidates = candidates.length;
+  } catch (err) {
+    log.glossaryCandidates = `failed: ${err.message}`;
+  }
+  log.tracker = checkTracker(readJSON(path.join(DATA_DIR, 'tracker.json'), null), NOW);
 
   log.itemCount = feedItems.length;
   log.durationSeconds = Math.round((Date.now() - started) / 1000);

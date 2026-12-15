@@ -17,20 +17,27 @@ sources.json ──► scripts/collect.js (GitHub Action, every 3 hours)
                      ├─► data/archive/index.json     list of saved days
                      ├─► data/archive/search-YYYY-MM.json  titles for searching all history
                      ├─► data/digests/                weekly and monthly Top 10s
-                     └─► data/run-log.json           which sources worked, and why any failed
+                     ├─► data/glossary-candidates.json  words in the news the glossary doesn't explain yet
+                     └─► data/run-log.json           which sources worked, why any failed, and old prices
+
+data/tracker.json  ◄── typed in by hand from official pricing pages (the app's Prices page)
 ```
 
 | File | What it does |
 | --- | --- |
 | `index.html`, `styles.css`, `app.js` | The app |
+| `mine.js` | The Mine tab: notes and tags, Things to try, Did it matter?, predictions, backup |
+| `extras.js` | Spoken briefing, Prices, Explain the joke, jargon radar in Learn |
 | `manifest.json`, `icons/`, `sw.js` | Make it installable and work offline |
 | `sources.json` | **The switchboard**: turn sources on and off here |
 | `scripts/collect.js` | The collector the Action runs |
 | `scripts/enrich.js` | Optional AI notes (TL;DR, why it matters, community verdict) |
 | `scripts/rules.js` | Keyword rules for categories and labels. Edit freely. |
+| `scripts/extras.js` | Jargon radar (finds unexplained acronyms) and the price "last checked" warning |
 | `scripts/test/` | Tests with sample data (`node --test scripts/test/collect.test.js`) |
 | `.github/workflows/collect.yml` | The schedule |
-| `data/glossary.json` | Beginner explanations of AI terms |
+| `data/glossary.json` | Beginner explanations of AI terms. Add words here. |
+| `data/tracker.json` | Model prices and expected launches, filled in by hand |
 
 ## Turning sources on and off
 
@@ -48,7 +55,8 @@ run to see which sources worked. Problems show as yellow warnings.
 ## AI notes (optional, free)
 
 The collector can ask **GitHub Models** to write a one-line TL;DR, a "Why it
-matters" line and a community verdict for new popular stories. It's free (with
+matters" line and a community verdict for new popular stories, and a one-line
+"Explain the joke" for memes. It's free (with
 daily limits) and needs no key: the Action uses GitHub's built-in token.
 AI-written lines show a small **AI** marker in the app.
 
@@ -56,6 +64,7 @@ When GitHub Models isn't available, the app uses simple rules instead:
 - TL;DR: the summary's first sentence
 - Why it matters: a sentence based on the story's category and label
 - Verdict: worked out from points and comments
+- Explain the joke: a guess at the type of joke from its words, plus the glossary words in it
 
 To switch the AI off, set `"ai": { "enabled": false }` in `sources.json`.
 
@@ -70,11 +79,32 @@ To switch the AI off, set `"ai": { "enabled": false }` in `sources.json`.
   - ⚠️ Unverified: rumours and leaks
   - 🎈 Hype alert: an unverified story with high heat
 
+## Prices page
+
+`data/tracker.json` is updated **by hand**: check a company's official pricing
+page, type the price in (US dollars per million tokens), and set `lastChecked`
+to that day. Leave `input` and `output` as `null` for a model you haven't
+checked: the app then just links to the official page. After 60 days (change
+`staleAfterDays`) the app shows "may be out of date" and the collector's run
+page shows a yellow warning. Only add launches to `releases` once the company
+has announced them itself.
+
+## The jargon radar
+
+The collector looks for short acronyms (like RLHF or MCP) that appear in at least
+two current stories but aren't in `data/glossary.json`. They're listed in
+**Learn → Words in the news we don't explain yet**. To explain one, add it to
+`data/glossary.json` (copy an existing line). Common words that aren't jargon,
+such as CEO or USA, are ignored: the list is `STOPLIST` in `scripts/extras.js`.
+
 ## Your data stays on your phone
 
-Saved stories, read marks, settings (text size, layout, level, theme, sort) and
-your last visit time are stored only in the browser on your phone, never in
-this repository.
+Saved stories, notes and tags, the Things to try shelf, "Did it matter?" answers,
+predictions, words you've looked up, read marks, settings and your last visit
+time are stored only in the browser on your phone, never in this repository.
+
+Use **Mine → Backup → Download backup** now and then: it saves one file with
+all of it. **Restore from file** puts it back, on the same phone or a new one.
 
 ## Trying it on your computer
 

@@ -1,4 +1,6 @@
-/* AI News Reader: all the app logic lives in this one file.
+/* AI News Reader: the main app logic. Two more files add to it:
+   mine.js (personal tools: notes, shelf, predictions, backup) and
+   extras.js (spoken briefing, prices, "explain the joke", jargon radar).
 
    It reads files from the data/ folder (made by the collector on GitHub)
    and keeps everything personal ON THIS DEVICE ONLY, in localStorage:
@@ -21,6 +23,12 @@ const KEYS = {
   settings: 'ainews.settings',
   lastVisit: 'ainews.lastVisit',
   prevVisit: 'ainews.prevVisit', // kept in sessionStorage for this visit
+  mine: 'ainews.mine', //               notes, tags, saved date, "did it matter" answers
+  tries: 'ainews.tries', //             "Things to try" shelf
+  predictions: 'ainews.predictions',
+  terms: 'ainews.terms', //             words you looked up or marked as understood
+  lastBackup: 'ainews.lastBackup',
+  restored: 'ainews.restored', //       sessionStorage, just after restoring a backup
   // Old keys from the first version, read once to keep your choices.
   oldLayout: 'ainews.layout',
   oldTheme: 'ainews.theme',
@@ -39,7 +47,7 @@ function readStore(key, fallback) {
 
 /* ================================================================ settings */
 
-const DEFAULT_SETTINGS = { textSize: 'normal', layout: 'cards', level: 'beginner', theme: 'auto', sort: 'hot' };
+const DEFAULT_SETTINGS = { textSize: 'normal', layout: 'cards', level: 'beginner', theme: 'auto', sort: 'hot', highlights: 'on' };
 
 function loadSettings() {
   const saved = readStore(KEYS.settings, {});
@@ -76,6 +84,7 @@ function changeSetting(name, value) {
   localStorage.setItem(KEYS.settings, JSON.stringify(state.settings));
   applySettings();
   if (name === 'level') buildTermMatcher();
+  if (name === 'highlights') matterCache = null;
   if (name !== 'theme' && name !== 'textSize') renderAll();
 }
 
@@ -150,7 +159,7 @@ function buildTermMatcher() {
   state.termIndex.clear();
   const levels = UNDERLINED_LEVELS[state.settings.level] || UNDERLINED_LEVELS.beginner;
   for (const entry of state.glossary) {
-    if (!levels.includes(entry.level || 'basic')) continue;
+    if (!levels.includes(entry.level || 'basic') || isUnderstood(entry.term)) continue;
     for (const word of [entry.term, ...(entry.aliases || [])]) {
       state.termIndex.set(word.toLowerCase(), entry);
     }
@@ -386,6 +395,7 @@ function badges(item, rank) {
       'aria-label': `Hype meter: ${hype.label}. Tap to learn more.`,
     }, `${hype.icon} ${hype.label}`) : null,
     item.trending ? el('span', { class: 'badge-trending', title: 'Rising fast' }, '🔥 Trending') : null,
+    likelyToMatter(item) ? el('span', { class: 'badge-matter', title: 'Like stories that mattered to you before ("Did it matter?" answers)' }, '⭐ For you') : null,
     !rank && isNew(item) ? el('span', { class: 'badge-new' }, 'New') : null);
 }
 
@@ -425,7 +435,7 @@ function renderItem(item, layout, rank) {
       tldr ? el('p', { class: 'tldr clamp' }, withTerms(tldr.text, seen), tldr.ai ? aiMark() : null) : null,
       el('div', { class: 'card-actions' },
         metaLine(item),
-        el('div', { class: 'action-group' }, readButton(item, true), saveButton(item, true), articleLink(item, 'Open ↗', 'btn small'))));
+        el('div', { class: 'action-group' }, readButton(item, true), tryButton(item, true), saveButton(item, true), articleLink(item, 'Open ↗', 'btn small'))));
   }
 
   const verdict = verdictOf(item);
@@ -454,8 +464,9 @@ function renderItem(item, layout, rank) {
     whyLine,
     metaLine(item),
     sourceLinks(item),
+    jokeButton(item),
     el('div', { class: 'card-actions' },
-      el('div', { class: 'action-group' }, saveButton(item, false), readButton(item, false)),
+      el('div', { class: 'action-group' }, saveButton(item, false), tryButton(item, false), readButton(item, false)),
       articleLink(item, 'Read article ↗', 'btn')));
 }
 
@@ -474,8 +485,9 @@ function renderList(container, items, emptyText, { ranked = false } = {}) {
 
 const byDate = (a, b) => String(b.published || b.date).localeCompare(String(a.published || a.date));
 
+// Hottest: heat, plus a small personal lift from your "Did it matter?" answers.
 const SORTERS = {
-  hot: (a, b) => (b.heat || 0) - (a.heat || 0) || byDate(a, b),
+  hot: (a, b) => ((b.heat || 0) + personalBoost(b)) - ((a.heat || 0) + personalBoost(a)) || byDate(a, b),
   new: byDate,
   discussed: (a, b) => totals(b).comments - totals(a).comments || (b.heat || 0) - (a.heat || 0),
 };
@@ -489,6 +501,7 @@ function matchesQuery(item, q) {
 }
 
 function renderFeed() {
+  renderReminders();
   renderCatchupBanner();
   for (const btn of document.querySelectorAll('#chips .chip')) {
     btn.setAttribute('aria-pressed', String(btn.dataset.category === state.category));
@@ -709,27 +722,8 @@ async function searchHistory(query) {
           ` · 🌡 ${heat}`))))));
 }
 
-/* ================================================================ saved */
-
-function renderSaved() {
-  const items = Object.values(state.saved)
-    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
-  renderList($('#saved-list'), items, 'Nothing saved yet. Tap ☆ Save on any story to keep it here.');
-}
-
-function toggleSave(id) {
-  if (state.saved[id]) {
-    delete state.saved[id];
-  } else {
-    const item = state.known.get(id);
-    if (!item) return;
-    // Store a full copy, so saved items stay even after the feed changes.
-    state.saved[id] = { ...item };
-  }
-  localStorage.setItem(KEYS.saved, JSON.stringify(state.saved));
-  refreshButtons(id);
-  renderSaved();
-}
+/* ================================================================ saved
+   Saving, notes, tags and the rest of the Mine tab live in mine.js. */
 
 /* ================================================================ learn */
 
@@ -751,7 +745,8 @@ function renderGlossary() {
   list.replaceChildren(...entries.map((e) => {
     const extra = (e.aliases || []).filter((a) => a.toLowerCase() !== e.term.toLowerCase());
     return el('div', { id: termId(e.term) },
-      el('dt', {}, e.term, ' ', el('span', { class: 'level-pill' }, LEVEL_NAMES[e.level || 'basic'])),
+      el('dt', {}, e.term, ' ', el('span', { class: 'level-pill' }, LEVEL_NAMES[e.level || 'basic']),
+        isUnderstood(e.term) ? el('button', { type: 'button', class: 'known-pill', dataset: { underlineAgain: e.term }, title: 'You marked this as understood. Tap to underline it again.' }, '✓ Known ↩') : null),
       el('dd', {}, e.explanation),
       extra.length ? el('dd', { class: 'aka' }, `Also: ${extra.join(', ')}`) : null);
   }));
@@ -762,21 +757,26 @@ function renderGlossary() {
 let currentTerm = null;
 let lastFocus = null;
 
+// body can be plain text or a ready-made piece of page (a DOM node).
 function openSheet(title, body, { term = null } = {}) {
   currentTerm = term;
   lastFocus = document.activeElement;
   $('#sheet-title').textContent = title;
-  $('#sheet-body').textContent = body;
+  if (typeof body === 'string') $('#sheet-body').replaceChildren(el('p', {}, body));
+  else $('#sheet-body').replaceChildren(body);
   $('#sheet-learn').hidden = !term;
+  $('#sheet-know').hidden = !term;
   $('#settings').hidden = true;
   $('#sheet').hidden = false;
   $('#sheet-backdrop').hidden = false;
   $('#sheet-close').focus();
 }
 
-function openTerm(termName) {
+function openTerm(termName, { count = true } = {}) {
   const entry = state.glossary.find((e) => e.term === termName);
-  if (entry) openSheet(entry.term, entry.explanation, { term: entry });
+  if (!entry) return;
+  if (count) recordTermTap(entry.term);
+  openSheet(entry.term, entry.explanation, { term: entry });
 }
 
 function openSettings() {
@@ -811,8 +811,9 @@ function goToTerm(entry) {
 
 function renderAll() {
   renderFeed();
-  renderSaved();
+  renderMine();
   renderGlossary();
+  renderLearnExtras();
   if (state.view === 'history') rerenderHistory();
 }
 
@@ -895,8 +896,9 @@ function setupEvents() {
       return;
     }
 
-    const term = t.closest('.term[data-term]');
-    if (term) return openTerm(term.dataset.term);
+    // Underlined words in stories count as look-ups; chips in Learn don't.
+    const term = t.closest('[data-term]');
+    if (term) return openTerm(term.dataset.term, { count: term.classList.contains('term') });
 
     const hype = t.closest('[data-hype]');
     if (hype) {
@@ -941,6 +943,12 @@ function setupEvents() {
   $('#sheet-close').addEventListener('click', closeSheets);
   $('#sheet-backdrop').addEventListener('click', closeSheets);
   $('#sheet-learn').addEventListener('click', () => currentTerm && goToTerm(currentTerm));
+  $('#sheet-know').addEventListener('click', () => {
+    if (!currentTerm) return;
+    const term = currentTerm.term;
+    closeSheets();
+    setUnderstood(term, true);
+  });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !$('#sheet-backdrop').hidden) closeSheets();
   });
@@ -953,6 +961,8 @@ async function start() {
   setupVisits();
   pruneReadMarks();
   setupEvents();
+  startMine();
+  startExtras();
   renderFeed();
   state.loaded = await loadData();
   state.loadFailed = !state.loaded;
@@ -965,4 +975,5 @@ async function start() {
   }
 }
 
-start();
+// Wait until mine.js and extras.js have loaded too.
+document.addEventListener('DOMContentLoaded', start);

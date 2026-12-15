@@ -1,4 +1,5 @@
 /* AI notes: a short TL;DR, a "Why it matters" line and a community verdict.
+   For memes, instead: one line explaining the joke ("ai_joke").
 
    Uses GitHub Models, which is free (with daily limits) for GitHub Actions
    through the built-in GITHUB_TOKEN. No key or secret to set up.
@@ -72,8 +73,9 @@ async function topComments(item, request) {
 
 const SYSTEM_PROMPT = `You write short notes about AI news for a complete beginner.
 For each story you get an id, title, summary, sources and sometimes reader comments.
-Return JSON: {"items":[{"id":"...","tldr":"...","why":"...","verdict":"..." or null}]}
+Return JSON: {"items":[{"id":"...","tldr":"...","why":"...","verdict":"..." or null,"joke":"..." or null}]}
 Rules:
+- If a story has "meme": true, it is a joke post. Give only "joke": one or two plain sentences, at most 40 words, explaining what the joke is about and why programmers find it funny. Set tldr, why and verdict to null.
 - tldr: one plain-English sentence, at most 25 words, saying what happened.
 - why: one sentence, at most 25 words, saying why a regular person might care. No hype.
 - verdict: only if comments are given: one sentence, at most 20 words, summing up how commenters reacted (e.g. impressed, sceptical, split, joking). Otherwise null.
@@ -137,7 +139,7 @@ async function enrich(items, userCfg, { request, now = new Date() } = {}) {
 
   // New, popular stories without notes yet, hottest first.
   const todo = items
-    .filter((i) => !i.ai_summary && i.heat >= cfg.minHeat && i.category !== 'Memes')
+    .filter((i) => (i.category === 'Memes' ? !i.ai_joke : !i.ai_summary) && i.heat >= cfg.minHeat)
     .filter((i) => now - new Date(i.firstSeen) < 3 * 24 * HOUR)
     .sort((a, b) => b.heat - a.heat)
     .slice(0, cfg.maxItemsPerRun);
@@ -157,6 +159,11 @@ async function enrich(items, userCfg, { request, now = new Date() } = {}) {
         summary: clip(item.summary, 500),
         sources: [...new Set((item.links || []).map((l) => l.source))].join(', '),
       };
+      if (item.category === 'Memes') {
+        story.meme = true;
+        stories.push(story);
+        continue;
+      }
       if (comments >= cfg.verdictMinComments && verdictBudget > 0) {
         verdictBudget--;
         const found = await topComments(item, request);
@@ -179,7 +186,15 @@ async function enrich(items, userCfg, { request, now = new Date() } = {}) {
     const byId = new Map(batch.map((i) => [i.id, i]));
     for (const a of answers) {
       const item = a && byId.get(a.id);
-      if (!item || !a.tldr) continue;
+      if (!item) continue;
+      if (item.category === 'Memes') {
+        if (!a.joke) continue;
+        item.ai_joke = clip(a.joke, 280);
+        item.ai_model = cfg.model;
+        report.written++;
+        continue;
+      }
+      if (!a.tldr) continue;
       item.ai_summary = clip(a.tldr, 220);
       item.why_it_matters = a.why ? clip(a.why, 220) : null;
       const asked = stories.find((s) => s.id === item.id);

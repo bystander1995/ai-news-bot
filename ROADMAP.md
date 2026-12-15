@@ -29,13 +29,14 @@ Each phase is planned, approved, built, and then ticked off here.
 - [x] Community verdict: a one-line take on how Hacker News and Lemmy reacted (Reddit unavailable; rules for now, AI version ready)
 
 ## Phase 3: Personal tools (stored on the phone, with export/import backup)
-- [ ] Saved items with personal notes and tags
-- [ ] "Things to try" shelf: To try, Tried, Worked, Didn't work
-- [ ] "Did it matter?": a check-in 30 days after saving, used to tune highlights
-- [ ] Prediction log with dates and reminders to mark them right or wrong
-- [ ] Jargon radar: track tapped terms, "new words this week", hide terms marked as understood, grow the glossary
+- [x] Saved items with personal notes and tags (search covers notes; tap a tag to filter)
+- [x] "Things to try" shelf: To try, Tried, Worked, Didn't work
+- [x] "Did it matter?": a check-in 30 days after saving, used to tune highlights (⭐ For you, small lift in Hottest; can be switched off in Settings)
+- [x] Prediction log with dates and reminders to mark them right or wrong, with a running score
+- [x] Jargon radar: track tapped terms, "new words this week", hide terms marked as understood, grow the glossary (44 terms now, plus a list of unexplained words found in the news)
+- [x] Backup: download everything personal as one file, and restore it
 
 ## Phase 4: Extras
-- [ ] Spoken briefing: a 2-minute summary of today's top items using the phone's text-to-speech, with play and pause
-- [ ] Price and release tracker: expected launches and cost per million tokens, with "last checked" dates
-- [ ] "Explain the joke" button on memes
+- [x] Spoken briefing: a 2-minute summary of today's top items using the phone's text-to-speech, with play and pause
+- [x] Price and release tracker: expected launches and cost per million tokens, with "last checked" dates (Anthropic prices filled in; OpenAI and Google link to their official pages until checked by hand; no launches officially announced yet)
+- [x] "Explain the joke" button on memes (rules for now; AI version ready for when GitHub Models answers)
