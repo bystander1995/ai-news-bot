@@ -1,0 +1,61 @@
+# Collects AI news every 3 hours and saves it into the data/ folder.
+# It runs on GitHub's computers for free. You can also start it by hand:
+# Actions tab → "Collect news" → "Run workflow".
+
+name: Collect news
+
+on:
+  schedule:
+    - cron: '23 */3 * * *'   # every 3 hours, at 23 minutes past (quieter than :00)
+  workflow_dispatch:          # the "Run workflow" button
+  push:                       # trial run (no saving) when the collector changes on a work branch
+    branches: ['claude/**']
+    paths: ['scripts/**', 'sources.json', '.github/workflows/collect.yml']
+
+permissions:
+  contents: write             # needed to save the new data back into the repo
+
+concurrency:
+  group: collect-news
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run tests
+        run: node --test scripts/test/collect.test.js
+
+      - name: Collect news
+        run: node scripts/collect.js
+        env:
+          # Provided automatically by GitHub. Nothing to set up.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Optional, only if you add them under Settings → Secrets and variables → Actions.
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+
+      - name: Save new data
+        # Trial runs on work branches never save, so they can't clash with main.
+        if: github.event_name != 'push'
+        run: |
+          git add data
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Update news data"
+          for attempt in 1 2 3; do
+            git pull --rebase --quiet && git push && exit 0
+            sleep $((attempt * 10))
+          done
+          exit 1
