@@ -1,12 +1,12 @@
 {
-  "ranAt": "2026-12-15T22:37:58.624Z",
+  "ranAt": "2026-12-15T22:40:53.887Z",
   "sources": [
     {
       "id": "hackernews",
       "name": "Hacker News",
       "status": "ok",
       "count": 34,
-      "fetched": 117
+      "fetched": 116
     },
     {
       "id": "show-hn",
@@ -144,5 +144,5 @@
     ]
   },
   "itemCount": 150,
-  "durationSeconds": 12
+  "durationSeconds": 10
 }
