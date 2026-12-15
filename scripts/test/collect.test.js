@@ -11,8 +11,12 @@ const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ainews-test-'));
-// Start from the real example feed, which has no "links" and must be replaced.
-fs.copyFileSync(path.join(ROOT, 'data', 'feed.json'), path.join(dataDir, 'feed.json'));
+// Start from an old-style example feed (items without "links"), which must be replaced.
+// Never use the repo's live data/feed.json here: it changes every few hours.
+fs.writeFileSync(path.join(dataDir, 'feed.json'), JSON.stringify({
+  updated: '2026-12-01T09:00:00Z',
+  items: [{ id: 'example-1', category: 'Models', title: 'New open-weights model uses a mixture of experts to cut running costs', summary: 'Example.', source: 'Example', date: '2026-12-01', url: 'https://example.com/moe' }],
+}));
 
 function run(now, boost = 1) {
   return execFileSync(process.execPath, ['--require', path.join(__dirname, 'mock-fetch.js'), path.join(ROOT, 'scripts', 'collect.js')], {
