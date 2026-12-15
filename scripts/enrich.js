@@ -99,10 +99,24 @@ async function callModel(cfg, token, stories, request) {
       ],
     }),
   });
-  const data = await res.json();
+  const raw = await res.text();
+  let data;
+  try {
+    data = JSON.parse(raw);
+  } catch {
+    throw new Error(`service sent something unexpected (${res.headers.get('content-type') || 'no type'}): ${clip(raw, 120)}`);
+  }
   const text = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-  if (!text) throw new Error('empty answer from the model');
-  const parsed = JSON.parse(text.replace(/^```(?:json)?\s*|\s*```$/g, ''));
+  if (!text) throw new Error(`empty answer from the model: ${clip(raw, 120)}`);
+  // The answer should be pure JSON; if the model added words around it, take the {...} part.
+  const start = text.indexOf('{');
+  const end = text.lastIndexOf('}');
+  let parsed;
+  try {
+    parsed = JSON.parse(text.slice(start, end + 1));
+  } catch {
+    throw new Error(`model answer was not JSON: ${clip(text, 120)}`);
+  }
   return Array.isArray(parsed.items) ? parsed.items : [];
 }
 

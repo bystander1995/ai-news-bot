@@ -15,7 +15,7 @@
 <body>
   <header class="topbar">
     <h1 class="app-title">AI News</h1>
-    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Change theme" title="Change theme">◐</button>
+    <button id="settings-btn" class="icon-btn" type="button" aria-label="Settings" title="Settings">⚙️</button>
   </header>
 
   <main>
@@ -28,13 +28,29 @@
         </div>
         <div class="row row-between">
           <span id="updated" class="muted small"></span>
-          <div class="segmented" role="group" aria-label="Layout">
-            <button type="button" data-layout="cards" aria-pressed="true">Cards</button>
-            <button type="button" data-layout="links" aria-pressed="false">Links</button>
-          </div>
+          <label class="sort">
+            <span class="muted small">Sort</span>
+            <select id="sort" aria-label="Sort stories">
+              <option value="hot">🔥 Hottest</option>
+              <option value="new">🕒 Newest</option>
+              <option value="discussed">💬 Most discussed</option>
+            </select>
+          </label>
         </div>
       </div>
+      <div id="catchup" class="catchup" hidden></div>
       <div id="feed-list" class="list"></div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="view-history" class="view" aria-label="History" hidden>
+      <h2 class="view-title">History</h2>
+      <input id="history-search" class="search" type="search" placeholder="Search all past stories…" aria-label="Search all past stories" autocomplete="off">
+      <div class="row top10-row">
+        <button type="button" class="btn-ghost" data-digest="week">🏆 Top 10 this week</button>
+        <button type="button" class="btn-ghost" data-digest="month">🏆 Top 10 this month</button>
+      </div>
+      <div id="history-body"></div>
     </section>
 
     <!-- SAVED -->
@@ -54,11 +70,12 @@
 
   <nav class="tabbar" aria-label="Sections">
     <button type="button" class="tab" data-view="feed" aria-current="page"><span aria-hidden="true">📰</span>Feed</button>
+    <button type="button" class="tab" data-view="history"><span aria-hidden="true">📅</span>History</button>
     <button type="button" class="tab" data-view="saved"><span aria-hidden="true">★</span>Saved</button>
     <button type="button" class="tab" data-view="learn"><span aria-hidden="true">📘</span>Learn</button>
   </nav>
 
-  <!-- Glossary pop-up -->
+  <!-- Pop-up for explanations (glossary terms, Hype meter) -->
   <div id="sheet-backdrop" class="backdrop" hidden></div>
   <div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
     <h3 id="sheet-title"></h3>
@@ -66,6 +83,47 @@
     <div class="sheet-actions">
       <button type="button" id="sheet-learn" class="btn-ghost">See all terms</button>
       <button type="button" id="sheet-close" class="btn">Got it</button>
+    </div>
+  </div>
+
+  <!-- Settings -->
+  <div id="settings" class="sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+    <h3 id="settings-title">Settings</h3>
+    <div class="setting">
+      <span class="setting-label">Text size</span>
+      <div class="segmented" role="group" aria-label="Text size" data-setting="textSize">
+        <button type="button" data-value="small">Small</button>
+        <button type="button" data-value="normal">Normal</button>
+        <button type="button" data-value="large">Large</button>
+      </div>
+    </div>
+    <div class="setting">
+      <span class="setting-label">Layout</span>
+      <div class="segmented" role="group" aria-label="Layout" data-setting="layout">
+        <button type="button" data-value="cards">Cards</button>
+        <button type="button" data-value="compact">Compact</button>
+        <button type="button" data-value="links">Links</button>
+      </div>
+    </div>
+    <div class="setting">
+      <span class="setting-label">My level</span>
+      <div class="segmented" role="group" aria-label="My level" data-setting="level">
+        <button type="button" data-value="beginner">Beginner</button>
+        <button type="button" data-value="intermediate">Intermediate</button>
+        <button type="button" data-value="advanced">Advanced</button>
+      </div>
+      <p id="level-help" class="muted small"></p>
+    </div>
+    <div class="setting">
+      <span class="setting-label">Theme</span>
+      <div class="segmented" role="group" aria-label="Theme" data-setting="theme">
+        <button type="button" data-value="auto">Auto</button>
+        <button type="button" data-value="light">Light</button>
+        <button type="button" data-value="dark">Dark</button>
+      </div>
+    </div>
+    <div class="sheet-actions">
+      <button type="button" id="settings-close" class="btn">Done</button>
     </div>
   </div>
 
