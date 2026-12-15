@@ -4,7 +4,10 @@
 
 'use strict';
 
-const CATEGORIES = ['All', 'News', 'Models', 'Tips', 'Tools', 'Memes'];
+const CATEGORIES = ['All', 'News', 'Models', 'Tips', 'Tools', 'Memes', 'How people use it'];
+
+// CSS-friendly name for a category, e.g. "How people use it" -> "how-people-use-it".
+const catClass = (c) => c.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 const KEYS = {
   saved: 'ainews.saved',
@@ -92,7 +95,8 @@ async function loadData() {
   if (feed.status === 'fulfilled') {
     state.items = (feed.value.items || [])
       .filter((i) => i && i.id && i.title)
-      .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      // Hottest first when the collector has scored items, otherwise newest first.
+      .sort((a, b) => (b.heat || 0) - (a.heat || 0) || String(b.date).localeCompare(String(a.date)));
     state.updated = feed.value.updated || null;
   } else {
     return false;
@@ -194,12 +198,45 @@ function saveButton(item, compact) {
   return btn;
 }
 
+function formatCount(n) {
+  return n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}k` : String(n);
+}
+
+// "No summary" fallback, built from the popularity numbers.
+function fallbackSummary(item) {
+  const links = item.links || [];
+  const score = links.reduce((t, l) => t + (l.score || 0), 0);
+  const comments = links.reduce((t, l) => t + (l.comments || 0), 0);
+  if (!links.length) return '';
+  const where = links.length > 1 ? `${links.length} places` : links[0].source;
+  return `No summary yet. Discussed on ${where}: ${formatCount(score)} points and ${formatCount(comments)} comments.`;
+}
+
+// "Also on" row: one link per source, with its points and comments.
+function sourceLinks(item) {
+  const links = (item.links || []).filter((l) => safeUrl(l.discussUrl || l.url));
+  if (!links.length) return null;
+  const row = el('div', { class: 'sources' }, el('span', { class: 'muted' }, links.length > 1 ? 'On: ' : 'From: '));
+  links.forEach((l, i) => {
+    const counts = [l.score ? `${formatCount(l.score)} pts` : '', l.comments ? `${formatCount(l.comments)} 💬` : '']
+      .filter(Boolean).join(' · ');
+    if (i) row.append(' · ');
+    row.append(el('a', { href: safeUrl(l.discussUrl || l.url), target: '_blank', rel: 'noopener noreferrer' },
+      l.source), counts ? el('span', { class: 'muted' }, ` (${counts})`) : null);
+  });
+  return row;
+}
+
 function renderItem(item, layout) {
   const url = safeUrl(item.url);
   const category = CATEGORIES.includes(item.category) ? item.category : 'News';
-  const tag = el('span', { class: `tag tag-${category}` }, category);
-  const meta = el('div', { class: 'meta' },
-    [item.source, formatDate(item.date)].filter(Boolean).join(' · '));
+  const tag = el('span', { class: `tag tag-${catClass(category)}` }, category);
+  const trending = item.trending ? el('span', { class: 'badge-trending', title: 'Rising fast right now' }, '🔥 Trending') : null;
+  const heat = typeof item.heat === 'number'
+    ? el('span', { class: 'heat', title: 'Heat: how much attention this story is getting (0 to 100)' }, `🌡 ${item.heat}`)
+    : null;
+  const metaText = [item.links ? '' : item.source, formatDate(item.date)].filter(Boolean).join(' · ');
+  const meta = el('div', { class: 'meta' }, metaText, heat && metaText ? ' · ' : '', heat);
   const titleLink = url
     ? el('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, item.title)
     : document.createTextNode(item.title);
@@ -208,7 +245,7 @@ function renderItem(item, layout) {
     return el('article', { class: 'card' },
       el('div', { class: 'link-main' },
         el('h3', {}, titleLink),
-        el('div', { class: 'meta' }, tag, ' ', meta.textContent)),
+        el('div', { class: 'meta' }, tag, ' ', trending ? '🔥 ' : '', [item.source, formatDate(item.date)].filter(Boolean).join(' · '))),
       saveButton(item, true));
   }
 
@@ -216,13 +253,15 @@ function renderItem(item, layout) {
   // the "Read article" button is the link.
   const seen = new Set();
   const title = el('h3', {}, withTerms(item.title, seen));
-  const summary = el('p', {}, withTerms(item.summary || '', seen));
+  const summaryText = item.summary || fallbackSummary(item);
+  const summary = summaryText ? el('p', { class: item.summary ? '' : 'muted' }, withTerms(summaryText, seen)) : null;
 
   const actions = el('div', { class: 'card-actions' },
     saveButton(item, false),
     url ? el('a', { class: 'btn', href: url, target: '_blank', rel: 'noopener noreferrer' }, 'Read article ↗') : null);
 
-  return el('article', { class: 'card' }, tag, title, summary, meta, actions);
+  return el('article', { class: 'card' },
+    el('div', { class: 'card-top' }, tag, trending), title, summary, meta, sourceLinks(item), actions);
 }
 
 function renderList(container, items, layout, emptyText) {
@@ -238,7 +277,7 @@ function renderList(container, items, layout, emptyText) {
 
 function matchesQuery(item, q) {
   if (!q) return true;
-  return [item.title, item.summary, item.source, item.category]
+  return [item.title, item.summary, item.source, item.category, item.sourceType]
     .join(' ')
     .toLowerCase()
     .includes(q);

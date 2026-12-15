@@ -1,0 +1,131 @@
+{
+  "_help": "Turn any source on or off by changing \"enabled\" to true or false. Fields starting with _ are notes for you and are ignored by the collector. After editing, commit the file: the next run (every 3 hours) uses it.",
+
+  "settings": {
+    "feedDays": 4,
+    "feedMax": 150,
+    "archiveMaxPerDay": 200,
+    "trendingMax": 8,
+    "trendingMinPerHour": 15
+  },
+
+  "sources": [
+    {
+      "id": "hackernews",
+      "name": "Hacker News",
+      "type": "hackernews",
+      "enabled": true,
+      "minPoints": 30,
+      "hours": 36,
+      "weight": 1,
+      "_note": "Official free search API by Algolia (hn.algolia.com/api). No key needed. Only AI-related stories are kept."
+    },
+    {
+      "id": "show-hn",
+      "name": "Show HN",
+      "type": "hackernews-show",
+      "enabled": true,
+      "minPoints": 5,
+      "hours": 72,
+      "weight": 1,
+      "category": "How people use it",
+      "_note": "Projects people have built and are showing off on Hacker News."
+    },
+    {
+      "id": "devto",
+      "name": "DEV Community",
+      "type": "devto",
+      "enabled": true,
+      "tags": ["ai", "llm", "machinelearning", "chatgpt"],
+      "days": 2,
+      "perTag": 15,
+      "minReactions": 5,
+      "weight": 2,
+      "_note": "Official DEV (Forem) public API. No key needed for reading articles."
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "type": "github",
+      "enabled": true,
+      "topics": ["llm", "ai-agents", "generative-ai", "mcp"],
+      "days": 10,
+      "minStars": 100,
+      "perTopic": 6,
+      "weight": 0.3,
+      "category": "Tools",
+      "_note": "GitHub has no official 'trending' feed, so this uses GitHub's official search: new AI projects collecting stars fastest. Uses the free token GitHub Actions provides automatically."
+    },
+    {
+      "id": "reddit",
+      "name": "Reddit",
+      "type": "reddit",
+      "enabled": false,
+      "subreddits": ["LocalLLaMA", "ChatGPTCoding", "ClaudeAI", "MachineLearning", "singularity", "ProgrammerHumor"],
+      "weight": 1,
+      "_note": "OFF: Reddit shut down RSS feeds on 13 Nov 2026 and stopped accepting new API applications on 31 Oct 2026, so there is no free, allowed way to read it automatically. Only works if you already have an approved Reddit app: add secrets REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET, then set enabled to true."
+    },
+    {
+      "id": "lemmy-humor",
+      "name": "Lemmy: programmer_humor",
+      "type": "lemmy",
+      "enabled": true,
+      "instance": "programming.dev",
+      "community": "programmer_humor",
+      "sort": "TopWeek",
+      "aiFilter": true,
+      "weight": 2,
+      "category": "Memes",
+      "_note": "Lemmy is an open, Reddit-like site with a free public API. Only AI-related posts are kept. sort can be TopDay, TopWeek or Hot."
+    },
+    {
+      "id": "lemmy-tech",
+      "name": "Lemmy: technology",
+      "type": "lemmy",
+      "enabled": true,
+      "instance": "lemmy.world",
+      "community": "technology",
+      "aiFilter": true,
+      "weight": 1
+    },
+    {
+      "id": "lemmy-localllama",
+      "name": "Lemmy: LocalLLaMA",
+      "type": "lemmy",
+      "enabled": true,
+      "instance": "sh.itjust.works",
+      "community": "localllama",
+      "aiFilter": false,
+      "weight": 3
+    },
+
+    { "id": "openai", "name": "OpenAI", "type": "rss", "enabled": true, "url": "https://openai.com/news/rss.xml", "sourceType": "official announcement", "category": "News" },
+    { "id": "deepmind", "name": "Google DeepMind", "type": "rss", "enabled": true, "url": "https://deepmind.google/blog/rss.xml", "sourceType": "official announcement", "category": "News" },
+    { "id": "google-research", "name": "Google Research", "type": "rss", "enabled": true, "url": "https://research.google/blog/rss/", "sourceType": "official announcement", "category": "News", "aiFilter": true },
+    { "id": "huggingface", "name": "Hugging Face", "type": "rss", "enabled": true, "url": "https://huggingface.co/blog/feed.xml", "sourceType": "official announcement", "category": "News" },
+    { "id": "microsoft-research", "name": "Microsoft Research", "type": "rss", "enabled": true, "url": "https://www.microsoft.com/en-us/research/feed/", "sourceType": "official announcement", "category": "News", "aiFilter": true },
+    { "id": "nvidia", "name": "NVIDIA Blog", "type": "rss", "enabled": true, "url": "https://blogs.nvidia.com/feed/", "sourceType": "official announcement", "category": "News", "aiFilter": true },
+    { "id": "aws-ml", "name": "AWS Machine Learning Blog", "type": "rss", "enabled": false, "url": "https://aws.amazon.com/blogs/machine-learning/feed/", "sourceType": "official announcement", "category": "Tips" },
+    { "id": "simonwillison", "name": "Simon Willison", "type": "rss", "enabled": true, "url": "https://simonwillison.net/atom/entries/", "category": "Tips", "aiFilter": true, "_note": "Independent developer who writes practical, hands-on posts about AI tools." },
+    { "id": "anthropic", "name": "Anthropic", "type": "rss", "enabled": false, "url": "https://www.anthropic.com/news/rss.xml", "sourceType": "official announcement", "category": "News", "_note": "OFF: Anthropic does not publish an official RSS feed. Their news usually reaches Hacker News quickly anyway." },
+
+    {
+      "id": "bluesky",
+      "name": "Bluesky",
+      "type": "bluesky",
+      "enabled": false,
+      "accounts": [],
+      "weight": 0.5,
+      "_note": "Add Bluesky handles like \"someone.bsky.social\" to accounts, then set enabled to true. Uses Bluesky's free public API; no key needed."
+    },
+    {
+      "id": "mastodon",
+      "name": "Mastodon",
+      "type": "mastodon",
+      "enabled": false,
+      "accounts": [],
+      "weight": 0.5,
+      "_note": "Add accounts like \"someone@mastodon.social\" to accounts, then set enabled to true. Uses each server's free public API; no key needed."
+    }
+  ]
+}
