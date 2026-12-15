@@ -87,7 +87,8 @@ async function callModel(cfg, token, stories, request) {
     headers: {
       Authorization: `Bearer ${token}`,
       'Content-Type': 'application/json',
-      Accept: 'application/json',
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
     },
     body: JSON.stringify({
       model: cfg.model,
@@ -104,7 +105,8 @@ async function callModel(cfg, token, stories, request) {
   try {
     data = JSON.parse(raw);
   } catch {
-    throw new Error(`service sent something unexpected (${res.headers.get('content-type') || 'no type'}): ${clip(raw, 120)}`);
+    const where = res.redirected ? `, redirected to ${res.url}` : '';
+    throw new Error(`service sent something unexpected (HTTP ${res.status}, ${res.headers.get('content-type') || 'no type'}${where}): ${clip(raw, 120)}`);
   }
   const text = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
   if (!text) throw new Error(`empty answer from the model: ${clip(raw, 120)}`);
