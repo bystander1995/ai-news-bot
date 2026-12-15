@@ -1,0 +1,19 @@
+{
+  "updated": "2026-12-15T20:53:13.526Z",
+  "digests": [
+    {
+      "key": "2026-W51",
+      "type": "week",
+      "label": "Week of 14 December 2026",
+      "from": "2026-12-14",
+      "to": "2026-12-20"
+    },
+    {
+      "key": "2026-12",
+      "type": "month",
+      "label": "December 2026",
+      "from": "2026-12-01",
+      "to": "2026-12-31"
+    }
+  ]
+}
