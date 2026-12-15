@@ -49,6 +49,7 @@
       "topics": ["llm", "ai-agents", "generative-ai", "mcp"],
       "days": 10,
       "minStars": 100,
+      "perTopic": 6,
       "weight": 0.3,
       "category": "Tools",
       "_note": "GitHub has no official 'trending' feed, so this uses GitHub's official search: new AI projects collecting stars fastest. Uses the free token GitHub Actions provides automatically."
@@ -69,10 +70,11 @@
       "enabled": true,
       "instance": "programming.dev",
       "community": "programmer_humor",
+      "sort": "TopWeek",
       "aiFilter": true,
       "weight": 2,
       "category": "Memes",
-      "_note": "Lemmy is an open, Reddit-like site with a free public API. Only AI-related posts are kept."
+      "_note": "Lemmy is an open, Reddit-like site with a free public API. Only AI-related posts are kept. sort can be TopDay, TopWeek or Hot."
     },
     {
       "id": "lemmy-tech",

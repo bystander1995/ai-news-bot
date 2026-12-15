@@ -14,6 +14,8 @@
   --c-tips: #059669;
   --c-tools: #d97706;
   --c-memes: #db2777;
+  --c-uses: #0d9488;
+  --c-hot: #dc2626;
   color-scheme: light;
 }
 
@@ -33,6 +35,8 @@
     --c-tips: #34d399;
     --c-tools: #fbbf24;
     --c-memes: #f472b6;
+    --c-uses: #2dd4bf;
+    --c-hot: #f87171;
     color-scheme: dark;
   }
 }
@@ -52,6 +56,8 @@
   --c-tips: #34d399;
   --c-tools: #fbbf24;
   --c-memes: #f472b6;
+  --c-uses: #2dd4bf;
+  --c-hot: #f87171;
   color-scheme: dark;
 }
 
@@ -187,11 +193,27 @@ a { color: var(--accent); }
   color: var(--tag);
   background: color-mix(in srgb, var(--tag) 14%, transparent);
 }
-.tag-News { --tag: var(--c-news); }
-.tag-Models { --tag: var(--c-models); }
-.tag-Tips { --tag: var(--c-tips); }
-.tag-Tools { --tag: var(--c-tools); }
-.tag-Memes { --tag: var(--c-memes); }
+.tag-news { --tag: var(--c-news); }
+.tag-models { --tag: var(--c-models); }
+.tag-tips { --tag: var(--c-tips); }
+.tag-tools { --tag: var(--c-tools); }
+.tag-memes { --tag: var(--c-memes); }
+.tag-how-people-use-it { --tag: var(--c-uses); }
+
+.card-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.badge-trending {
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--c-hot);
+}
+.heat { white-space: nowrap; }
+.sources {
+  margin-top: 4px;
+  font-size: .85rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.sources a { text-decoration: none; font-weight: 600; }
 
 .card-actions {
   display: flex;

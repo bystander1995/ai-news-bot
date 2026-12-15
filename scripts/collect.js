@@ -31,7 +31,9 @@ const USER_AGENT = `ai-news-reader-bot/1.0${REPO ? ` (+https://github.com/${REPO
 
 /* ---------------------------------------------------------------- helpers */
 
-async function request(url, { headers = {}, method = 'GET', body } = {}) {
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function request(url, { headers = {}, method = 'GET', body } = {}, retried = false) {
   const res = await fetch(url, {
     method,
     body,
@@ -39,6 +41,12 @@ async function request(url, { headers = {}, method = 'GET', body } = {}) {
     signal: AbortSignal.timeout(20000),
     redirect: 'follow',
   });
+  // "Too many requests": wait as long as the site asks (up to 30s), then try once more.
+  if (res.status === 429 && !retried) {
+    const wait = Math.min(30, Number(res.headers.get('retry-after')) || 10);
+    await sleep(wait * 1000);
+    return request(url, { headers, method, body }, true);
+  }
   if (!res.ok) {
     const hint = res.status === 403 || res.status === 429 ? ' (blocked or rate-limited)' : '';
     throw new Error(`HTTP ${res.status}${hint} from ${new URL(url).host}`);
@@ -136,7 +144,8 @@ const fetchers = {
   async devto(src) {
     const seen = new Set();
     const out = [];
-    for (const tag of src.tags || ['ai']) {
+    for (const [n, tag] of (src.tags || ['ai']).entries()) {
+      if (n) await sleep(1500); // be gentle: DEV limits how fast we can ask
       const list = await getJSON(`https://dev.to/api/articles?tag=${encodeURIComponent(tag)}&top=${src.days || 2}&per_page=30`);
       for (const a of list) {
         if (seen.has(a.id)) continue;
@@ -167,7 +176,7 @@ const fetchers = {
     for (const topic of src.topics || ['llm']) {
       const q = `topic:${topic} created:>${since} stars:>=${src.minStars || 50}`;
       const data = await getJSON(
-        `https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&sort=stars&order=desc&per_page=15`,
+        `https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&sort=stars&order=desc&per_page=${src.perTopic || 6}`,
         { headers });
       for (const r of data.items || []) {
         if (seen.has(r.id) || r.fork || r.archived) continue;
@@ -177,7 +186,8 @@ const fetchers = {
           url: r.html_url,
           summary: cleanText(r.description || '') +
             ` ${r.stargazers_count.toLocaleString('en')} stars since ${r.created_at.slice(0, 10)}.`,
-          published: r.created_at,
+          // No "published" date: a project is dated from when we first spot it,
+          // so one that becomes popular a week after it was created still counts as fresh.
           score: r.stargazers_count,
           comments: r.open_issues_count || 0,
         });
@@ -224,7 +234,7 @@ const fetchers = {
   async lemmy(src) {
     const base = `https://${src.instance}`;
     const data = await getJSON(
-      `${base}/api/v3/post/list?community_name=${encodeURIComponent(src.community)}&sort=TopDay&limit=30&type_=All`);
+      `${base}/api/v3/post/list?community_name=${encodeURIComponent(src.community)}&sort=${src.sort || 'TopDay'}&limit=30&type_=All`);
     return (data.posts || [])
       .filter((p) => !p.post.nsfw && !p.post.removed && !p.post.deleted)
       .map(({ post, counts }) => ({
@@ -625,13 +635,14 @@ function writeSummary(log) {
   if (process.env.GITHUB_STEP_SUMMARY) {
     fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n');
   }
-  // Notices show up on the run's page in GitHub, so problems are easy to spot.
+  // Messages on the run's page in GitHub: one summary, plus a warning per problem.
+  // (GitHub shows at most 10 of each kind, so they're kept few.)
   if (process.env.GITHUB_ACTIONS) {
+    const ok = log.sources.filter((s) => s.status === 'ok').map((s) => `${s.name} ${s.count}`);
+    console.log(`::notice title=${log.itemCount} stories in feed::Worked: ${ok.join(' · ') || 'none'}`);
     for (const s of log.sources) {
-      if (s.status === 'off') continue;
-      const kind = s.status === 'ok' ? 'notice' : 'warning';
-      const msg = s.status === 'ok' ? `${s.count} items` : `${s.status}: ${s.reason}`;
-      console.log(`::${kind} title=${s.name}::${msg.replace(/\r?\n/g, ' ')}`);
+      if (s.status === 'ok' || s.status === 'off') continue;
+      console.log(`::warning title=${s.name} ${s.status}::${String(s.reason).replace(/\r?\n/g, ' ')}`);
     }
   }
 }

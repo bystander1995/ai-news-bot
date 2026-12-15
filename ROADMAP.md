@@ -3,19 +3,19 @@
 Each phase is planned, approved, built, and then ticked off here.
 
 ## Phase 1: Data collection and history
-- [ ] GitHub Action that runs every few hours, collects items and commits them to the repo
-- [ ] Sources, each switchable in `sources.json`, using allowed methods (RSS or official API), skipped and logged on failure:
-  - [ ] Reddit (r/LocalLLaMA, r/ChatGPTCoding, r/ClaudeAI, r/MachineLearning, r/singularity, r/ProgrammerHumor)
-  - [ ] Hacker News, including Show HN
-  - [ ] DEV Community
-  - [ ] GitHub trending AI projects
-  - [ ] Lab and company blogs via RSS
-  - [ ] Optional Bluesky or Mastodon accounts
-- [ ] Categories: News, Models, Tips, Tools, Memes, How people use it
-- [ ] Heat score (upvotes, comments, number of sources) and a "Trending" flag for fast risers
-- [ ] Merge duplicates into one item with combined popularity and all links
-- [ ] Daily archive files (`data/archive/YYYY-MM-DD.json`), kept small
-- [ ] Source-type label on every item: official announcement, independent test, community reaction or unverified claim
+- [x] GitHub Action that runs every few hours, collects items and commits them to the repo
+- [x] Sources, each switchable in `sources.json`, using allowed methods (RSS or official API), skipped and logged on failure:
+  - [ ] Reddit: **not possible for free.** Reddit shut down RSS on 13 Nov 2026 and closed new API applications on 31 Oct 2026. It's in `sources.json`, switched off. Replaced by Lemmy (programmer_humor, technology, LocalLLaMA).
+  - [x] Hacker News, including Show HN
+  - [x] DEV Community
+  - [x] GitHub trending AI projects
+  - [x] Lab and company blogs via RSS
+  - [x] Optional Bluesky or Mastodon accounts (switched off until you add accounts)
+- [x] Categories: News, Models, Tips, Tools, Memes, How people use it
+- [x] Heat score (upvotes, comments, number of sources) and a "Trending" flag for fast risers
+- [x] Merge duplicates into one item with combined popularity and all links
+- [x] Daily archive files (`data/archive/YYYY-MM-DD.json`), kept small
+- [x] Source-type label on every item: official announcement, independent test, community reaction or unverified claim
 
 ## Phase 2: Reading and look-back
 - [ ] Sort by newest, most popular or most discussed
