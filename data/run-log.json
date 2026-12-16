@@ -1,19 +1,19 @@
 {
-  "ranAt": "2026-12-16T04:02:01.303Z",
+  "ranAt": "2026-12-16T07:27:16.221Z",
   "sources": [
     {
       "id": "hackernews",
       "name": "Hacker News",
       "status": "ok",
-      "count": 27,
-      "fetched": 100
+      "count": 24,
+      "fetched": 82
     },
     {
       "id": "show-hn",
       "name": "Show HN",
       "status": "ok",
-      "count": 20,
-      "fetched": 64
+      "count": 19,
+      "fetched": 62
     },
     {
       "id": "devto",
@@ -39,21 +39,21 @@
       "name": "Lemmy: programmer_humor",
       "status": "ok",
       "count": 4,
-      "fetched": 20
+      "fetched": 18
     },
     {
       "id": "lemmy-tech",
       "name": "Lemmy: technology",
       "status": "ok",
-      "count": 8,
-      "fetched": 19
+      "count": 9,
+      "fetched": 21
     },
     {
       "id": "lemmy-localllama",
       "name": "Lemmy: LocalLLaMA",
       "status": "ok",
-      "count": 5,
-      "fetched": 5
+      "count": 4,
+      "fetched": 4
     },
     {
       "id": "openai",
@@ -135,14 +135,11 @@
   "glossaryCandidates": 1,
   "tracker": {
     "status": "ok",
-    "rows": 6,
+    "rows": 13,
     "staleDays": 60,
     "stale": [],
-    "unchecked": [
-      "OpenAI GPT models",
-      "Google Gemini models"
-    ]
+    "unchecked": []
   },
   "itemCount": 150,
-  "durationSeconds": 30
+  "durationSeconds": 12
 }
