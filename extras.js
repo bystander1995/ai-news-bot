@@ -168,7 +168,9 @@ async function renderPrices() {
           el('span', {}, el('span', { class: 'muted small' }, 'Out '), money(r.output)))
         : el('div', { class: 'price-nums muted small' }, 'Not checked yet'),
       el('div', { class: 'price-foot small' },
-        priced && age > staleDays
+        priced && r.validUntil && today() > r.validUntil
+          ? el('span', { class: 'stale' }, `⚠️ Price ended ${formatDate(r.validUntil)}: check the official page`)
+          : priced && age > staleDays
           ? el('span', { class: 'stale' }, `⚠️ May be out of date (checked ${formatDate(r.lastChecked)})`)
           : el('span', { class: 'muted' }, r.lastChecked ? `Checked ${formatDate(r.lastChecked)}` : ''),
         url ? el('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, 'Official prices ↗') : null));

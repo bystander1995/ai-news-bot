@@ -86,7 +86,9 @@ page, type the price in (US dollars per million tokens), and set `lastChecked`
 to that day. Leave `input` and `output` as `null` for a model you haven't
 checked: the app then just links to the official page. After 60 days (change
 `staleAfterDays`) the app shows "may be out of date" and the collector's run
-page shows a yellow warning. Only add launches to `releases` once the company
+page shows a yellow warning. For a price that only lasts until a set date,
+add `"validUntil": "YYYY-MM-DD"` and you'll get the same warning once it has
+ended. Only add launches to `releases` once the company
 has announced them itself.
 
 ## The jargon radar

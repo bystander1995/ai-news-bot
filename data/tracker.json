@@ -1,13 +1,20 @@
 {
-  "_help": "Filled in by hand. Only add a price after checking it on the company's official pricing page, then set lastChecked to that day (YYYY-MM-DD). Prices are US dollars per 1 million tokens (about 750,000 words). Leave input and output as null if not checked yet: the app then just links to the official page. The app warns when a price is older than staleAfterDays.",
+  "_help": "Filled in by hand. Only add a price after checking it on the company's official pricing page, then set lastChecked to that day (YYYY-MM-DD). Prices are US dollars per 1 million tokens (about 750,000 words). Leave input and output as null if not checked yet: the app then just links to the official page. The app warns when a price is older than staleAfterDays. Optional \"validUntil\" (YYYY-MM-DD): the last day an introductory price applies; after it the app and the run log warn that it needs updating.",
   "staleAfterDays": 60,
   "prices": [
     {"provider": "Anthropic", "model": "Claude Fable 5.2", "input": 8, "output": 40, "note": "Most capable", "url": "https://platform.claude.com/docs/en/about-claude/pricing", "lastChecked": "2026-12-15"},
     {"provider": "Anthropic", "model": "Claude Opus 5.5", "input": 4, "output": 20, "note": null, "url": "https://platform.claude.com/docs/en/about-claude/pricing", "lastChecked": "2026-12-15"},
     {"provider": "Anthropic", "model": "Claude Sonnet 5.5", "input": 2, "output": 10, "note": null, "url": "https://platform.claude.com/docs/en/about-claude/pricing", "lastChecked": "2026-12-15"},
     {"provider": "Anthropic", "model": "Claude Haiku 5.5", "input": 0.1, "output": 0.5, "note": "Prompts up to 100K tokens", "url": "https://platform.claude.com/docs/en/about-claude/pricing", "lastChecked": "2026-12-15"},
-    {"provider": "OpenAI", "model": "GPT models", "input": null, "output": null, "note": "Not checked yet: the official page couldn't be reached from the build computer", "url": "https://openai.com/api/pricing/", "lastChecked": null},
-    {"provider": "Google", "model": "Gemini models", "input": null, "output": null, "note": "Not checked yet: the official page couldn't be reached from the build computer", "url": "https://ai.google.dev/gemini-api/docs/pricing", "lastChecked": null}
+    {"provider": "OpenAI", "model": "GPT-6.3 Astra", "input": 8, "output": 40, "note": "Flagship", "url": "https://openai.com/api/pricing/", "lastChecked": "2026-12-15"},
+    {"provider": "OpenAI", "model": "GPT-6.2 Sol", "input": 2, "output": 10, "note": "Everyday model", "url": "https://openai.com/api/pricing/", "lastChecked": "2026-12-15"},
+    {"provider": "OpenAI", "model": "GPT-6.1 Terra", "input": 1, "output": 5, "note": null, "url": "https://openai.com/api/pricing/", "lastChecked": "2026-12-15"},
+    {"provider": "OpenAI", "model": "GPT-6 Luna", "input": 0.1, "output": 0.5, "note": "Cheapest", "url": "https://openai.com/api/pricing/", "lastChecked": "2026-12-15"},
+    {"provider": "Google", "model": "Gemini 4 Argon", "input": 4, "output": 20, "note": "Google Cloud (Vertex AI) price; Google AI Studio can differ", "url": "https://cloud.google.com/vertex-ai/generative-ai/pricing", "lastChecked": "2026-12-15"},
+    {"provider": "Google", "model": "Gemini 4 Neon", "input": 3, "output": 15, "note": "Google Cloud (Vertex AI) price; Google AI Studio can differ", "url": "https://cloud.google.com/vertex-ai/generative-ai/pricing", "lastChecked": "2026-12-15"},
+    {"provider": "Google", "model": "Gemini 4 Hydrogen", "input": 1.5, "output": 7.5, "note": "Google Cloud (Vertex AI) price; Google AI Studio can differ", "url": "https://cloud.google.com/vertex-ai/generative-ai/pricing", "lastChecked": "2026-12-15"},
+    {"provider": "Google", "model": "Gemini 3.8 Flash", "input": 0.75, "output": 3.75, "note": "Introductory price until 31 Dec 2026, then $1.50 in / $7.50 out. Google Cloud (Vertex AI) price; Google AI Studio can differ", "url": "https://cloud.google.com/vertex-ai/generative-ai/pricing", "lastChecked": "2026-12-15", "validUntil": "2026-12-31"},
+    {"provider": "Google", "model": "Gemini 3.1 Flash-Lite", "input": 0.25, "output": 1.5, "note": "Google Cloud (Vertex AI) price; Google AI Studio can differ", "url": "https://cloud.google.com/vertex-ai/generative-ai/pricing", "lastChecked": "2026-12-15"}
   ],
   "releases": [],
   "_releasesHelp": "Upcoming launches, only when officially announced: {\"name\": \"...\", \"provider\": \"...\", \"expected\": \"2027-01\" or \"early 2027\", \"url\": \"official announcement\", \"lastChecked\": \"YYYY-MM-DD\"}"

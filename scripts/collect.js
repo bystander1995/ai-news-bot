@@ -730,7 +730,7 @@ function writeSummary(log) {
     '| --- | --- | --- |',
     ...log.sources.map((s) => `| ${s.name} | ${s.status === 'ok' ? '✅ ok' : s.status === 'off' ? '⚪ off' : `⚠️ ${s.status}: ${s.reason}`} | ${s.count ?? ''} |`),
     '',
-    `Price tracker: ${log.tracker ? (log.tracker.stale && log.tracker.stale.length ? `⚠️ ${log.tracker.stale.length} price(s) not checked for over ${log.tracker.staleDays} days: ${log.tracker.stale.join(', ')}` : log.tracker.status) : 'not checked'}`,
+    `Price tracker: ${log.tracker ? (log.tracker.stale && log.tracker.stale.length ? `⚠️ ${log.tracker.stale.length} price(s) need updating (not checked for over ${log.tracker.staleDays} days, or an introductory price ended): ${log.tracker.stale.join(', ')}` : log.tracker.status) : 'not checked'}`,
     '',
     `AI notes: ${log.ai ? `${log.ai.status}${log.ai.written != null ? ` (${log.ai.written} stories)` : ''}${log.ai.reason ? `: ${log.ai.reason}` : ''}` : 'not run'}`,
   ];
@@ -750,7 +750,7 @@ function writeSummary(log) {
       console.log(`::warning title=AI notes ${log.ai.status}::${String(log.ai.reason).replace(/\r?\n/g, ' ')} (the app uses simple rules instead)`);
     }
     if (log.tracker && log.tracker.stale && log.tracker.stale.length) {
-      console.log(`::warning title=Price tracker may be out of date::${log.tracker.stale.length} price(s) not checked for over ${log.tracker.staleDays} days. Update lastChecked in data/tracker.json after checking the official pages.`);
+      console.log(`::warning title=Price tracker may be out of date::${log.tracker.stale.length} price(s) need updating (not checked for over ${log.tracker.staleDays} days, or an introductory price ended). Update them and lastChecked in data/tracker.json after checking the official pages.`);
     }
   }
 }

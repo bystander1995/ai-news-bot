@@ -76,7 +76,9 @@ function checkTracker(tracker, now = new Date()) {
   const stale = priced
     .filter((p) => {
       const checked = p.lastChecked ? new Date(p.lastChecked) : null;
-      return !checked || isNaN(checked) || (now - checked) / 86400000 > staleDays;
+      // An introductory price past its last day also needs updating.
+      const expired = p.validUntil && now.toISOString().slice(0, 10) > p.validUntil;
+      return expired || !checked || isNaN(checked) || (now - checked) / 86400000 > staleDays;
     })
     .map(name);
   return { status: stale.length ? 'some prices out of date' : 'ok', rows: tracker.prices.length, staleDays, stale, unchecked };
