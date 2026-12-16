@@ -26,6 +26,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+        with:
+          # Start from the newest data, even if another run saved some while this one waited.
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-node@v5
         with:
@@ -56,7 +59,15 @@ jobs:
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
               commit -m "Update news data"
           for attempt in 1 2 3; do
-            git pull --rebase --quiet && git push && exit 0
+            if git pull --rebase --quiet; then
+              git push && exit 0
+            elif [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
+              # Another run saved data at the same moment. Its data is just as fresh,
+              # so skip this run's copy instead of failing. The next run carries on.
+              git rebase --abort
+              echo "::notice title=Data not saved this time::Another run saved fresh data at the same moment, so this run's copy was skipped."
+              exit 0
+            fi
             sleep $((attempt * 10))
           done
           exit 1
