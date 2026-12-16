@@ -1,19 +1,19 @@
 {
-  "ranAt": "2026-12-15T22:40:53.887Z",
+  "ranAt": "2026-12-16T01:33:31.058Z",
   "sources": [
     {
       "id": "hackernews",
       "name": "Hacker News",
       "status": "ok",
-      "count": 34,
-      "fetched": 116
+      "count": 29,
+      "fetched": 114
     },
     {
       "id": "show-hn",
       "name": "Show HN",
       "status": "ok",
       "count": 20,
-      "fetched": 64
+      "fetched": 65
     },
     {
       "id": "devto",
@@ -26,8 +26,8 @@
       "id": "github",
       "name": "GitHub",
       "status": "ok",
-      "count": 16,
-      "fetched": 16
+      "count": 17,
+      "fetched": 17
     },
     {
       "id": "reddit",
@@ -45,15 +45,15 @@
       "id": "lemmy-tech",
       "name": "Lemmy: technology",
       "status": "ok",
-      "count": 6,
-      "fetched": 18
+      "count": 8,
+      "fetched": 19
     },
     {
       "id": "lemmy-localllama",
       "name": "Lemmy: LocalLLaMA",
       "status": "ok",
-      "count": 6,
-      "fetched": 6
+      "count": 5,
+      "fetched": 5
     },
     {
       "id": "openai",
@@ -80,8 +80,8 @@
       "id": "huggingface",
       "name": "Hugging Face",
       "status": "ok",
-      "count": 14,
-      "fetched": 14
+      "count": 13,
+      "fetched": 13
     },
     {
       "id": "microsoft-research",
@@ -144,5 +144,5 @@
     ]
   },
   "itemCount": 150,
-  "durationSeconds": 10
+  "durationSeconds": 11
 }
