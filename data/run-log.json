@@ -1,26 +1,26 @@
 {
-  "ranAt": "2026-12-16T07:32:44.061Z",
+  "ranAt": "2026-12-16T10:11:37.169Z",
   "sources": [
     {
       "id": "hackernews",
       "name": "Hacker News",
       "status": "ok",
-      "count": 24,
-      "fetched": 82
+      "count": 23,
+      "fetched": 78
     },
     {
       "id": "show-hn",
       "name": "Show HN",
       "status": "ok",
-      "count": 19,
-      "fetched": 62
+      "count": 20,
+      "fetched": 64
     },
     {
       "id": "devto",
       "name": "DEV Community",
       "status": "ok",
-      "count": 26,
-      "fetched": 26
+      "count": 24,
+      "fetched": 24
     },
     {
       "id": "github",
@@ -59,8 +59,8 @@
       "id": "openai",
       "name": "OpenAI",
       "status": "ok",
-      "count": 20,
-      "fetched": 20
+      "count": 19,
+      "fetched": 19
     },
     {
       "id": "deepmind",
@@ -141,5 +141,5 @@
     "unchecked": []
   },
   "itemCount": 150,
-  "durationSeconds": 12
+  "durationSeconds": 10
 }
