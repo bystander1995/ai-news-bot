@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-16T07:27:16.221Z",
+  "ranAt": "2026-12-16T07:32:44.061Z",
   "sources": [
     {
       "id": "hackernews",
@@ -46,7 +46,7 @@
       "name": "Lemmy: technology",
       "status": "ok",
       "count": 9,
-      "fetched": 21
+      "fetched": 22
     },
     {
       "id": "lemmy-localllama",
