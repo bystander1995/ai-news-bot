@@ -1,19 +1,19 @@
 {
-  "ranAt": "2026-12-16T10:11:37.169Z",
+  "ranAt": "2026-12-16T13:23:45.144Z",
   "sources": [
     {
       "id": "hackernews",
       "name": "Hacker News",
       "status": "ok",
-      "count": 23,
-      "fetched": 78
+      "count": 24,
+      "fetched": 80
     },
     {
       "id": "show-hn",
       "name": "Show HN",
       "status": "ok",
       "count": 20,
-      "fetched": 64
+      "fetched": 65
     },
     {
       "id": "devto",
@@ -26,8 +26,8 @@
       "id": "github",
       "name": "GitHub",
       "status": "ok",
-      "count": 17,
-      "fetched": 17
+      "count": 18,
+      "fetched": 18
     },
     {
       "id": "reddit",
@@ -39,28 +39,28 @@
       "name": "Lemmy: programmer_humor",
       "status": "ok",
       "count": 4,
-      "fetched": 18
+      "fetched": 19
     },
     {
       "id": "lemmy-tech",
       "name": "Lemmy: technology",
       "status": "ok",
       "count": 9,
-      "fetched": 22
+      "fetched": 21
     },
     {
       "id": "lemmy-localllama",
       "name": "Lemmy: LocalLLaMA",
       "status": "ok",
-      "count": 4,
-      "fetched": 4
+      "count": 6,
+      "fetched": 6
     },
     {
       "id": "openai",
       "name": "OpenAI",
       "status": "ok",
-      "count": 19,
-      "fetched": 19
+      "count": 20,
+      "fetched": 20
     },
     {
       "id": "deepmind",
@@ -141,5 +141,5 @@
     "unchecked": []
   },
   "itemCount": 150,
-  "durationSeconds": 10
+  "durationSeconds": 14
 }
