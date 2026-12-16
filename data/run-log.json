@@ -1,26 +1,26 @@
 {
-  "ranAt": "2026-12-16T19:05:15.705Z",
+  "ranAt": "2026-12-16T21:58:23.822Z",
   "sources": [
     {
       "id": "hackernews",
       "name": "Hacker News",
       "status": "ok",
-      "count": 32,
-      "fetched": 90
+      "count": 33,
+      "fetched": 104
     },
     {
       "id": "show-hn",
       "name": "Show HN",
       "status": "ok",
-      "count": 20,
-      "fetched": 69
+      "count": 22,
+      "fetched": 72
     },
     {
       "id": "devto",
       "name": "DEV Community",
       "status": "ok",
-      "count": 21,
-      "fetched": 21
+      "count": 24,
+      "fetched": 24
     },
     {
       "id": "github",
@@ -45,15 +45,15 @@
       "id": "lemmy-tech",
       "name": "Lemmy: technology",
       "status": "ok",
-      "count": 7,
-      "fetched": 19
+      "count": 8,
+      "fetched": 22
     },
     {
       "id": "lemmy-localllama",
       "name": "Lemmy: LocalLLaMA",
       "status": "ok",
-      "count": 3,
-      "fetched": 3
+      "count": 2,
+      "fetched": 2
     },
     {
       "id": "openai",
@@ -66,22 +66,22 @@
       "id": "deepmind",
       "name": "Google DeepMind",
       "status": "ok",
-      "count": 7,
-      "fetched": 7
+      "count": 8,
+      "fetched": 8
     },
     {
       "id": "google-research",
       "name": "Google Research",
       "status": "ok",
-      "count": 1,
-      "fetched": 2
+      "count": 2,
+      "fetched": 3
     },
     {
       "id": "huggingface",
       "name": "Hugging Face",
       "status": "ok",
-      "count": 15,
-      "fetched": 15
+      "count": 14,
+      "fetched": 14
     },
     {
       "id": "microsoft-research",
@@ -132,7 +132,7 @@
     "requests": 1,
     "reason": "GitHub Models replied \"OK\" instead of an AI answer: it may not be switched on for this account or repository"
   },
-  "glossaryCandidates": 2,
+  "glossaryCandidates": 1,
   "tracker": {
     "status": "ok",
     "rows": 13,
@@ -141,5 +141,5 @@
     "unchecked": []
   },
   "itemCount": 150,
-  "durationSeconds": 17
+  "durationSeconds": 15
 }

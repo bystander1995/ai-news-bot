@@ -1,14 +1,6 @@
 {
-  "updated": "2026-12-16T19:05:15.705Z",
+  "updated": "2026-12-16T21:58:23.822Z",
   "terms": [
-    {
-      "term": "HTTP",
-      "count": 2,
-      "example": {
-        "title": "gogoymh/ontology-anything: Turn any data (text, PDF, Office, HWP, images, audio, video) into a verified, schema-grounded ontology with provenance…",
-        "url": "https://github.com/gogoymh/ontology-anything"
-      }
-    },
     {
       "term": "RTX",
       "count": 2,
