@@ -1,26 +1,26 @@
 {
-  "ranAt": "2026-12-16T15:58:46.518Z",
+  "ranAt": "2026-12-16T19:05:15.705Z",
   "sources": [
     {
       "id": "hackernews",
       "name": "Hacker News",
       "status": "ok",
-      "count": 24,
-      "fetched": 81
+      "count": 32,
+      "fetched": 90
     },
     {
       "id": "show-hn",
       "name": "Show HN",
       "status": "ok",
       "count": 20,
-      "fetched": 66
+      "fetched": 69
     },
     {
       "id": "devto",
       "name": "DEV Community",
       "status": "ok",
-      "count": 22,
-      "fetched": 22
+      "count": 21,
+      "fetched": 21
     },
     {
       "id": "github",
@@ -39,35 +39,35 @@
       "name": "Lemmy: programmer_humor",
       "status": "ok",
       "count": 4,
-      "fetched": 19
+      "fetched": 20
     },
     {
       "id": "lemmy-tech",
       "name": "Lemmy: technology",
       "status": "ok",
-      "count": 9,
-      "fetched": 21
+      "count": 7,
+      "fetched": 19
     },
     {
       "id": "lemmy-localllama",
       "name": "Lemmy: LocalLLaMA",
       "status": "ok",
-      "count": 5,
-      "fetched": 5
+      "count": 3,
+      "fetched": 3
     },
     {
       "id": "openai",
       "name": "OpenAI",
       "status": "ok",
-      "count": 20,
-      "fetched": 20
+      "count": 19,
+      "fetched": 19
     },
     {
       "id": "deepmind",
       "name": "Google DeepMind",
       "status": "ok",
-      "count": 6,
-      "fetched": 6
+      "count": 7,
+      "fetched": 7
     },
     {
       "id": "google-research",
@@ -132,7 +132,7 @@
     "requests": 1,
     "reason": "GitHub Models replied \"OK\" instead of an AI answer: it may not be switched on for this account or repository"
   },
-  "glossaryCandidates": 1,
+  "glossaryCandidates": 2,
   "tracker": {
     "status": "ok",
     "rows": 13,
@@ -141,5 +141,5 @@
     "unchecked": []
   },
   "itemCount": 150,
-  "durationSeconds": 13
+  "durationSeconds": 17
 }

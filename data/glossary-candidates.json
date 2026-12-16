@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T15:58:46.518Z",
+  "updated": "2026-12-16T19:05:15.705Z",
   "terms": [
     {
       "term": "HTTP",
@@ -7,6 +7,14 @@
       "example": {
         "title": "gogoymh/ontology-anything: Turn any data (text, PDF, Office, HWP, images, audio, video) into a verified, schema-grounded ontology with provenance…",
         "url": "https://github.com/gogoymh/ontology-anything"
+      }
+    },
+    {
+      "term": "RTX",
+      "count": 2,
+      "example": {
+        "title": "$799-a-month water heater uses two RTX 4090s to heat your shower and run AI",
+        "url": "https://www.techspot.com/news/114988-799-month-water-heater-uses-two-rtx-4090s.html"
       }
     }
   ]
