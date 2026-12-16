@@ -1,19 +1,19 @@
 {
-  "ranAt": "2026-12-16T01:33:31.058Z",
+  "ranAt": "2026-12-16T04:02:01.303Z",
   "sources": [
     {
       "id": "hackernews",
       "name": "Hacker News",
       "status": "ok",
-      "count": 29,
-      "fetched": 114
+      "count": 27,
+      "fetched": 100
     },
     {
       "id": "show-hn",
       "name": "Show HN",
       "status": "ok",
       "count": 20,
-      "fetched": 65
+      "fetched": 64
     },
     {
       "id": "devto",
@@ -107,7 +107,7 @@
       "name": "Simon Willison",
       "status": "ok",
       "count": 1,
-      "fetched": 2
+      "fetched": 1
     },
     {
       "id": "anthropic",
@@ -144,5 +144,5 @@
     ]
   },
   "itemCount": 150,
-  "durationSeconds": 11
+  "durationSeconds": 30
 }
