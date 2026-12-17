@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T04:00:10.082Z",
+  "updated": "2026-12-17T07:26:36.044Z",
   "terms": [
     {
       "term": "ADK",
@@ -7,14 +7,6 @@
       "example": {
         "title": "Twenty Runs per Case: Evaluating the Agents of an ADK Research Loop With adk eval",
         "url": "https://dev.to/gde/twenty-runs-per-case-evaluating-the-agents-of-an-adk-research-loop-with-adk-eval-5eid"
-      }
-    },
-    {
-      "term": "RTX",
-      "count": 2,
-      "example": {
-        "title": "$799-a-month water heater uses two RTX 4090s to heat your shower and run AI",
-        "url": "https://www.techspot.com/news/114988-799-month-water-heater-uses-two-rtx-4090s.html"
       }
     }
   ]
