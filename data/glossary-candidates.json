@@ -1,6 +1,14 @@
 {
-  "updated": "2026-12-16T21:58:23.822Z",
+  "updated": "2026-12-17T01:26:01.291Z",
   "terms": [
+    {
+      "term": "ADK",
+      "count": 2,
+      "example": {
+        "title": "Twenty Runs per Case: Evaluating the Agents of an ADK Research Loop With adk eval",
+        "url": "https://dev.to/gde/twenty-runs-per-case-evaluating-the-agents-of-an-adk-research-loop-with-adk-eval-5eid"
+      }
+    },
     {
       "term": "RTX",
       "count": 2,
