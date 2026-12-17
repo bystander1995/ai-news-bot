@@ -1,33 +1,33 @@
 {
-  "ranAt": "2026-12-17T01:26:01.291Z",
+  "ranAt": "2026-12-17T04:00:10.082Z",
   "sources": [
     {
       "id": "hackernews",
       "name": "Hacker News",
       "status": "ok",
-      "count": 35,
-      "fetched": 109
+      "count": 30,
+      "fetched": 100
     },
     {
       "id": "show-hn",
       "name": "Show HN",
       "status": "ok",
       "count": 19,
-      "fetched": 72
+      "fetched": 70
     },
     {
       "id": "devto",
       "name": "DEV Community",
       "status": "ok",
-      "count": 23,
-      "fetched": 23
+      "count": 20,
+      "fetched": 20
     },
     {
       "id": "github",
       "name": "GitHub",
       "status": "ok",
-      "count": 14,
-      "fetched": 14
+      "count": 15,
+      "fetched": 15
     },
     {
       "id": "reddit",
@@ -141,5 +141,5 @@
     "unchecked": []
   },
   "itemCount": 150,
-  "durationSeconds": 13
+  "durationSeconds": 148
 }
