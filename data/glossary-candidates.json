@@ -1,12 +1,28 @@
 {
-  "updated": "2026-12-17T13:23:29.273Z",
+  "updated": "2026-12-17T15:58:24.419Z",
   "terms": [
     {
       "term": "ADK",
       "count": 2,
       "example": {
-        "title": "Twenty Runs per Case: Evaluating the Agents of an ADK Research Loop With adk eval",
-        "url": "https://dev.to/gde/twenty-runs-per-case-evaluating-the-agents-of-an-adk-research-loop-with-adk-eval-5eid"
+        "title": "Gemini Decision 2 vs Gemini Decision 1: Same Price, Sharper Answers",
+        "url": "https://dev.to/gde/gemini-decision-2-vs-gemini-decision-1-same-price-sharper-answers-124j"
+      }
+    },
+    {
+      "term": "AWS",
+      "count": 2,
+      "example": {
+        "title": "I Tested 40 Prompt Injection Attacks on My AWS AI SRE. 12 Worked. Then I Fixed It.",
+        "url": "https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl"
+      }
+    },
+    {
+      "term": "ML",
+      "count": 2,
+      "example": {
+        "title": "A Public Acme CA That Signs with ML-DSA – Smallstep",
+        "url": "https://pqc.step.toys/"
       }
     }
   ]
