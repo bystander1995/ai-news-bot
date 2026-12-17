@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T15:58:24.419Z",
+  "updated": "2026-12-17T19:08:41.563Z",
   "terms": [
     {
       "term": "ADK",
@@ -21,8 +21,8 @@
       "term": "ML",
       "count": 2,
       "example": {
-        "title": "A Public Acme CA That Signs with ML-DSA – Smallstep",
-        "url": "https://pqc.step.toys/"
+        "title": "We built an ML engineer agent that topped OpenAI's MLE-bench",
+        "url": "https://www.impulselabs.ai/"
       }
     }
   ]
