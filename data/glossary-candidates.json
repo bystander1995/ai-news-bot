@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T01:25:36.103Z",
+  "updated": "2026-12-18T04:07:36.608Z",
   "terms": [
     {
       "term": "ADK",
@@ -15,6 +15,14 @@
       "example": {
         "title": "I Tested 40 Prompt Injection Attacks on My AWS AI SRE. 12 Worked. Then I Fixed It.",
         "url": "https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl"
+      }
+    },
+    {
+      "term": "PDF",
+      "count": 2,
+      "example": {
+        "title": "maiyulao-cad: Maiyulao CAD（卖鱼佬看图王）: Let AI open, read, edit and measure DWG/DXF drawings…",
+        "url": "https://github.com/daugf2527/maiyulao-cad"
       }
     }
   ]

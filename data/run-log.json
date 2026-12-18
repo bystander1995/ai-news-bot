@@ -1,12 +1,12 @@
 {
-  "ranAt": "2026-12-18T01:25:36.103Z",
+  "ranAt": "2026-12-18T04:07:36.608Z",
   "sources": [
     {
       "id": "hackernews",
       "name": "Hacker News",
       "status": "ok",
-      "count": 30,
-      "fetched": 112
+      "count": 29,
+      "fetched": 109
     },
     {
       "id": "show-hn",
@@ -26,8 +26,8 @@
       "id": "github",
       "name": "GitHub",
       "status": "ok",
-      "count": 14,
-      "fetched": 14
+      "count": 15,
+      "fetched": 15
     },
     {
       "id": "reddit",
@@ -45,8 +45,8 @@
       "id": "lemmy-tech",
       "name": "Lemmy: technology",
       "status": "ok",
-      "count": 8,
-      "fetched": 21
+      "count": 9,
+      "fetched": 23
     },
     {
       "id": "lemmy-localllama",
@@ -87,8 +87,8 @@
       "id": "microsoft-research",
       "name": "Microsoft Research",
       "status": "ok",
-      "count": 2,
-      "fetched": 2
+      "count": 1,
+      "fetched": 1
     },
     {
       "id": "nvidia",
@@ -132,7 +132,7 @@
     "requests": 1,
     "reason": "GitHub Models replied \"OK\" instead of an AI answer: it may not be switched on for this account or repository"
   },
-  "glossaryCandidates": 2,
+  "glossaryCandidates": 3,
   "tracker": {
     "status": "ok",
     "rows": 13,
@@ -141,5 +141,5 @@
     "unchecked": []
   },
   "itemCount": 150,
-  "durationSeconds": 12
+  "durationSeconds": 11
 }
