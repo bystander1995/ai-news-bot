@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T19:12:23.043Z",
+  "updated": "2026-12-18T21:54:10.187Z",
   "terms": [
     {
       "term": "ADK",
@@ -10,11 +10,11 @@
       }
     },
     {
-      "term": "UI",
+      "term": "RTX",
       "count": 2,
       "example": {
-        "title": "Gemini Decision 2 vs Gemini Decision 1: Same Price, Sharper Answers",
-        "url": "https://dev.to/gde/gemini-decision-2-vs-gemini-decision-1-same-price-sharper-answers-124j"
+        "title": "107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B) (chonk.cpp)",
+        "url": "https://github.com/V3sr/chonk.cpp"
       }
     }
   ]
