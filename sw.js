@@ -4,7 +4,7 @@
      the newest news; fall back to the cached copy when offline.
    Change VERSION whenever you change app files, so phones pick up the update. */
 
-const VERSION = 'v5';
+const VERSION = 'v6';
 const CACHE = `ai-news-${VERSION}`;
 
 const APP_FILES = [
@@ -14,6 +14,7 @@ const APP_FILES = [
   './app.js',
   './mine.js',
   './extras.js',
+  './reddit.js',
   './manifest.json',
   './icons/icon.svg',
   './icons/icon-192.png',
@@ -21,6 +22,7 @@ const APP_FILES = [
   './data/feed.json',
   './data/glossary.json',
   './data/tracker.json',
+  './data/subreddits.json',
 ];
 
 self.addEventListener('install', (event) => {

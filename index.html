@@ -23,6 +23,13 @@
     <section id="view-feed" class="view" aria-label="Feed">
       <div class="controls">
         <input id="search" class="search" type="search" placeholder="Search news…" aria-label="Search news" autocomplete="off">
+        <div class="segmented window-picker" role="group" aria-label="Time window">
+          <button type="button" data-window="latest" aria-pressed="true">Latest</button>
+          <button type="button" data-window="day">24 hours</button>
+          <button type="button" data-window="week">7 days</button>
+          <button type="button" data-window="month">30 days</button>
+        </div>
+        <p id="window-note" class="muted small window-note" hidden></p>
         <div class="row">
           <div id="chips" class="chips" role="group" aria-label="Filter by category"></div>
         </div>
@@ -53,6 +60,22 @@
         <button type="button" class="btn-ghost" data-digest="month">🏆 Top 10 this month</button>
       </div>
       <div id="history-body"></div>
+    </section>
+
+    <!-- REDDIT (links only: nothing is downloaded from Reddit) -->
+    <section id="view-reddit" class="view" aria-label="Reddit" hidden>
+      <h2 class="view-title">Reddit</h2>
+      <p class="muted small">AI communities on Reddit. Pick a time, then tap a subreddit to open its top posts in the Reddit app. Edit the list in <code>data/subreddits.json</code>.</p>
+      <div class="segmented reddit-windows" role="group" aria-label="Show top posts from">
+        <button type="button" data-reddit-window="hot">Hot now</button>
+        <button type="button" data-reddit-window="day">Today</button>
+        <button type="button" data-reddit-window="week" aria-pressed="true">This week</button>
+        <button type="button" data-reddit-window="month">This month</button>
+        <button type="button" data-reddit-window="year">This year</button>
+        <button type="button" data-reddit-window="all">All time</button>
+      </div>
+      <input id="reddit-search" class="search" type="search" placeholder="Filter subreddits, or search Reddit…" aria-label="Filter subreddits or search Reddit" autocomplete="off">
+      <div id="reddit-list"></div>
     </section>
 
     <!-- MINE (saved stories, things to try, predictions, backup) -->
@@ -130,6 +153,7 @@
   <nav class="tabbar" aria-label="Sections">
     <button type="button" class="tab" data-view="feed" aria-current="page"><span aria-hidden="true">📰</span>Feed</button>
     <button type="button" class="tab" data-view="history"><span aria-hidden="true">📅</span>History</button>
+    <button type="button" class="tab" data-view="reddit"><span aria-hidden="true">👽</span>Reddit</button>
     <button type="button" class="tab" data-view="saved"><span aria-hidden="true">★</span>Mine</button>
     <button type="button" class="tab" data-view="learn"><span aria-hidden="true">📘</span>Learn</button>
   </nav>
@@ -208,5 +232,6 @@
   <script src="app.js"></script>
   <script src="mine.js"></script>
   <script src="extras.js"></script>
+  <script src="reddit.js"></script>
 </body>
 </html>

@@ -185,6 +185,17 @@ test('next day goes into a new archive file', () => {
   assert.deepStrictEqual(index.days.map((d) => d.date), ['2026-12-16', '2026-12-15']);
   const day = read('archive/2026-12-16.json');
   assert.deepStrictEqual(day.items.map((i) => i.title), ['Open-weights coding model tops new benchmark']);
+
+  // Top of the last 7 and 30 days covers both days, with no duplicates, hottest first.
+  const top = read('top-windows.json').windows;
+  assert.strictEqual(top.week.from, '2026-12-10');
+  assert.strictEqual(top.week.to, '2026-12-16');
+  assert.strictEqual(top.month.from, '2026-11-17');
+  const ids = top.week.items.map((i) => i.id);
+  assert.strictEqual(new Set(ids).size, ids.length, 'no duplicates');
+  assert.ok(top.week.items.some((i) => /coding model/.test(i.title)) && top.week.items.some((i) => /Gemini 3\.5/.test(i.title)), 'both days included');
+  assert.ok(top.week.items[0].peakHeat >= top.week.items[top.week.items.length - 1].peakHeat, 'hottest first');
+  assert.ok(top.week.items.length <= 60);
   assert.strictEqual(read('archive/2026-12-15.json').items.length, index.days[1].count);
 });
 
