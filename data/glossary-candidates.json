@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T07:30:20.254Z",
+  "updated": "2026-12-18T10:05:34.144Z",
   "terms": [
     {
       "term": "ADK",
@@ -7,22 +7,6 @@
       "example": {
         "title": "Gemini Decision 2 vs Gemini Decision 1: Same Price, Sharper Answers",
         "url": "https://dev.to/gde/gemini-decision-2-vs-gemini-decision-1-same-price-sharper-answers-124j"
-      }
-    },
-    {
-      "term": "AWS",
-      "count": 2,
-      "example": {
-        "title": "I Tested 40 Prompt Injection Attacks on My AWS AI SRE. 12 Worked. Then I Fixed It.",
-        "url": "https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl"
-      }
-    },
-    {
-      "term": "PDF",
-      "count": 2,
-      "example": {
-        "title": "maiyulao-cad: Maiyulao CAD（卖鱼佬看图王）: Let AI open, read, edit and measure DWG/DXF drawings…",
-        "url": "https://github.com/daugf2527/maiyulao-cad"
       }
     }
   ]
