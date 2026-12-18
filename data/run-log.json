@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-17T21:55:59.191Z",
+  "ranAt": "2026-12-18T01:25:36.103Z",
   "sources": [
     {
       "id": "hackernews",
@@ -19,15 +19,15 @@
       "id": "devto",
       "name": "DEV Community",
       "status": "ok",
-      "count": 25,
-      "fetched": 25
+      "count": 27,
+      "fetched": 27
     },
     {
       "id": "github",
       "name": "GitHub",
       "status": "ok",
-      "count": 15,
-      "fetched": 15
+      "count": 14,
+      "fetched": 14
     },
     {
       "id": "reddit",
@@ -45,22 +45,22 @@
       "id": "lemmy-tech",
       "name": "Lemmy: technology",
       "status": "ok",
-      "count": 9,
+      "count": 8,
       "fetched": 21
     },
     {
       "id": "lemmy-localllama",
       "name": "Lemmy: LocalLLaMA",
       "status": "ok",
-      "count": 4,
-      "fetched": 4
+      "count": 2,
+      "fetched": 2
     },
     {
       "id": "openai",
       "name": "OpenAI",
       "status": "ok",
-      "count": 17,
-      "fetched": 17
+      "count": 16,
+      "fetched": 16
     },
     {
       "id": "deepmind",
@@ -80,8 +80,8 @@
       "id": "huggingface",
       "name": "Hugging Face",
       "status": "ok",
-      "count": 13,
-      "fetched": 13
+      "count": 11,
+      "fetched": 11
     },
     {
       "id": "microsoft-research",
@@ -132,7 +132,7 @@
     "requests": 1,
     "reason": "GitHub Models replied \"OK\" instead of an AI answer: it may not be switched on for this account or repository"
   },
-  "glossaryCandidates": 3,
+  "glossaryCandidates": 2,
   "tracker": {
     "status": "ok",
     "rows": 13,
@@ -141,5 +141,5 @@
     "unchecked": []
   },
   "itemCount": 150,
-  "durationSeconds": 13
+  "durationSeconds": 12
 }

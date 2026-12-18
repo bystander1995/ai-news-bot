@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T21:55:59.191Z",
+  "updated": "2026-12-18T01:25:36.103Z",
   "terms": [
     {
       "term": "ADK",
@@ -15,14 +15,6 @@
       "example": {
         "title": "I Tested 40 Prompt Injection Attacks on My AWS AI SRE. 12 Worked. Then I Fixed It.",
         "url": "https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl"
-      }
-    },
-    {
-      "term": "ML",
-      "count": 2,
-      "example": {
-        "title": "We built an ML engineer agent that topped OpenAI's MLE-bench",
-        "url": "https://www.impulselabs.ai/"
       }
     }
   ]
