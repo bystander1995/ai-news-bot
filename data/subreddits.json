@@ -1,0 +1,80 @@
+{
+  "_help": "Subreddits shown in the app's Reddit tab. The app only links to Reddit: it never downloads anything from it. To add one, copy a line and change name (without r/) and about. To remove one, delete its line. Groups can be renamed or reordered.",
+  "groups": [
+    {
+      "name": "Chatbots and assistants",
+      "subreddits": [
+        {"name": "ChatGPT", "about": "The biggest one: everything about ChatGPT, from news and tips to screenshots and jokes."},
+        {"name": "OpenAI", "about": "News and discussion about OpenAI, the company behind ChatGPT, and its models."},
+        {"name": "ChatGPTPro", "about": "For heavy ChatGPT users: deeper tips, paid plans and advanced features."},
+        {"name": "ClaudeAI", "about": "Everything about Claude, Anthropic's assistant: news, tips and what people build with it."},
+        {"name": "Anthropic", "about": "News and discussion about Anthropic, the company that makes Claude."},
+        {"name": "GeminiAI", "about": "Google's Gemini assistant and models: news, tips and comparisons."},
+        {"name": "Bard", "about": "Google's older community for Gemini (it used to be called Bard). Still active."},
+        {"name": "perplexity_ai", "about": "Perplexity, the AI search engine that answers with sources."},
+        {"name": "grok", "about": "Grok, the assistant from xAI that is built into X (Twitter)."},
+        {"name": "DeepSeek", "about": "DeepSeek, the Chinese lab known for strong free and open models."},
+        {"name": "MistralAI", "about": "Mistral, the French AI company, and its models and Le Chat assistant."},
+        {"name": "copilot", "about": "Microsoft Copilot, the assistant in Windows, Edge and Office."},
+        {"name": "notebooklm", "about": "Google NotebookLM: chat with your own documents and make audio overviews."},
+        {"name": "CharacterAI", "about": "Character.AI, for chatting with made-up characters. Mostly fun, sometimes news."}
+      ]
+    },
+    {
+      "name": "AI news and big-picture talk",
+      "subreddits": [
+        {"name": "artificial", "about": "General AI news and discussion. A good all-rounder."},
+        {"name": "ArtificialInteligence", "about": "Large general AI community (yes, with that spelling): news, questions and debate."},
+        {"name": "singularity", "about": "Fast-moving AI news, with a focus on where it's all heading. Very excited crowd."},
+        {"name": "agi", "about": "Talk about artificial general intelligence: when, if, and what it would mean."},
+        {"name": "accelerate", "about": "Optimistic AI news: people who want progress to go faster."},
+        {"name": "Futurology", "about": "The future of technology in general, with lots of AI stories."},
+        {"name": "technology", "about": "General technology news. Many of the top stories are about AI."},
+        {"name": "aiwars", "about": "Debates for and against AI, especially AI art. Expect strong opinions."}
+      ]
+    },
+    {
+      "name": "Running and building AI yourself",
+      "subreddits": [
+        {"name": "LocalLLaMA", "about": "Running AI models on your own computer. The best place for open-model news."},
+        {"name": "MachineLearning", "about": "Research papers and serious discussion. More technical."},
+        {"name": "learnmachinelearning", "about": "Beginners learning how machine learning works."},
+        {"name": "deeplearning", "about": "Neural networks and deep learning, from the technical side."},
+        {"name": "ollama", "about": "Ollama, a free app for running AI models on your own computer."},
+        {"name": "LLMDevs", "about": "Developers building apps with language models."},
+        {"name": "LangChain", "about": "LangChain and other toolkits for building AI apps."},
+        {"name": "AI_Agents", "about": "AI agents: AIs that take actions, and the tools to build them."}
+      ]
+    },
+    {
+      "name": "Coding with AI",
+      "subreddits": [
+        {"name": "ChatGPTCoding", "about": "Using ChatGPT, Claude and other AIs to write code."},
+        {"name": "ClaudeCode", "about": "Claude Code, Anthropic's coding tool for the terminal."},
+        {"name": "cursor", "about": "Cursor, the AI code editor."},
+        {"name": "GithubCopilot", "about": "GitHub Copilot, the AI that suggests code as you type."},
+        {"name": "vibecoding", "about": "Building apps by describing them to an AI. Beginner-friendly."},
+        {"name": "PromptEngineering", "about": "How to write better prompts to get better answers."},
+        {"name": "aipromptprogramming", "about": "Prompts, AI coding and automation tips."}
+      ]
+    },
+    {
+      "name": "Images, video and music",
+      "subreddits": [
+        {"name": "StableDiffusion", "about": "Making images (and video) with open models you can run yourself."},
+        {"name": "comfyui", "about": "ComfyUI, a popular free tool for building image and video workflows."},
+        {"name": "midjourney", "about": "Midjourney, the AI image maker: showcases, prompts and news."},
+        {"name": "dalle2", "about": "OpenAI's image models (it started with DALL-E 2)."},
+        {"name": "aivideo", "about": "AI-made videos: the newest video models and what people make with them."},
+        {"name": "SunoAI", "about": "Suno, which makes songs from a text description."},
+        {"name": "aiArt", "about": "AI-made art of all kinds."}
+      ]
+    },
+    {
+      "name": "Just for fun",
+      "subreddits": [
+        {"name": "ProgrammerHumor", "about": "Programmer jokes and memes. Lots of them are about AI."}
+      ]
+    }
+  ]
+}

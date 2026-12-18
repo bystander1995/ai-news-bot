@@ -17,6 +17,7 @@ sources.json ──► scripts/collect.js (GitHub Action, every 3 hours)
                      ├─► data/archive/index.json     list of saved days
                      ├─► data/archive/search-YYYY-MM.json  titles for searching all history
                      ├─► data/digests/                weekly and monthly Top 10s
+                     ├─► data/top-windows.json       hottest stories of the last 7 and 30 days
                      ├─► data/glossary-candidates.json  words in the news the glossary doesn't explain yet
                      └─► data/run-log.json           which sources worked, why any failed, and old prices
 
@@ -27,6 +28,7 @@ data/tracker.json  ◄── typed in by hand from official pricing pages (the a
 | --- | --- |
 | `index.html`, `styles.css`, `app.js` | The app |
 | `mine.js` | The Mine tab: notes and tags, Things to try, Did it matter?, predictions, backup |
+| `reddit.js` | The Reddit tab and the 🔎 On Reddit button (links only, nothing is downloaded from Reddit) |
 | `extras.js` | Spoken briefing, Prices, Explain the joke, jargon radar in Learn |
 | `manifest.json`, `icons/`, `sw.js` | Make it installable and work offline |
 | `sources.json` | **The switchboard**: turn sources on and off here |
@@ -38,6 +40,7 @@ data/tracker.json  ◄── typed in by hand from official pricing pages (the a
 | `.github/workflows/collect.yml` | The schedule |
 | `data/glossary.json` | Beginner explanations of AI terms. Add words here. |
 | `data/tracker.json` | Model prices and expected launches, filled in by hand |
+| `data/subreddits.json` | The AI subreddits in the Reddit tab, in groups. Add, remove or reword freely. |
 
 ## Turning sources on and off
 
@@ -90,6 +93,27 @@ page shows a yellow warning. For a price that only lasts until a set date,
 add `"validUntil": "YYYY-MM-DD"` and you'll get the same warning once it has
 ended. Only add launches to `releases` once the company
 has announced them itself.
+
+## Reddit
+
+Reddit can't be a news source here: it ended its RSS feeds, closed new API
+sign-ups, and its rules forbid scraping. So the app only **links** to Reddit:
+
+- The **👽 Reddit** tab lists AI subreddits from `data/subreddits.json`. Pick a
+  time (Hot now, Today, This week, This month, This year, All time) and tap one
+  to open its top posts in the Reddit app or website. Type in the box to filter
+  the list, or to search all of Reddit.
+- Each story card has a **🔎 On Reddit** link that searches Reddit for that
+  story's title, so you can see what people there are saying.
+
+To add a subreddit, copy one of the `{ "name": ..., "about": ... }` lines in
+`data/subreddits.json`. Nothing else needs changing.
+
+## Time windows on the feed
+
+Above the feed: **Latest** (the newest stories), **24 hours**, **7 days** and
+**30 days**. The 7 and 30 day lists are the hottest stories from the saved
+archive, made by the collector in `data/top-windows.json`.
 
 ## The jargon radar
 

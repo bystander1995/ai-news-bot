@@ -40,3 +40,8 @@ Each phase is planned, approved, built, and then ticked off here.
 - [x] Spoken briefing: a 2-minute summary of today's top items using the phone's text-to-speech, with play and pause
 - [x] Price and release tracker: expected launches and cost per million tokens, with "last checked" dates (Anthropic, OpenAI and Google prices filled in from official pages on 15 Dec 2026; Google's are Google Cloud prices; no launches officially announced yet)
 - [x] "Explain the joke" button on memes (rules for now; AI version ready for when GitHub Models answers)
+
+## Extra: Reddit and time windows (asked for on 18 Dec 2026)
+- [x] Reddit tab: 45 AI subreddits in groups with short descriptions, opening their top posts for Hot now, Today, This week, This month, This year or All time (links only; Reddit has closed its feeds and API to new apps)
+- [x] 🔎 On Reddit button on every story, searching Reddit for its title
+- [x] Feed time windows: Latest, 24 hours, 7 days and 30 days (hottest from the archive)

@@ -308,7 +308,7 @@ a { color: var(--accent); }
   right: 0;
   z-index: 10;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   padding-bottom: env(safe-area-inset-bottom);
   background: var(--surface);
   border-top: 1px solid var(--border);
@@ -695,3 +695,24 @@ body.has-player main { padding-bottom: calc(160px + env(safe-area-inset-bottom))
 .controls .row-between #updated { flex: 1 1 100%; }
 /* Very long words or links in a story mustn't make the page wider than the phone. */
 .card, .card p, .card h3, .reminder, .sheet { overflow-wrap: anywhere; }
+
+/* ================= Time windows, Reddit ================= */
+
+.window-picker { display: flex; }
+.window-picker button { flex: 1; min-height: 40px; padding: 4px 6px; font-size: .9rem; }
+.window-note { margin: -4px 0 0; }
+
+.reddit-windows { display: flex; flex-wrap: wrap; margin-bottom: 10px; border: 0; gap: 6px; overflow: visible; }
+.reddit-windows button { flex: 1 1 30%; border: 1px solid var(--border); border-radius: 10px; min-height: 40px; }
+#reddit-search { margin-bottom: 12px; }
+.reddit-group { margin-bottom: 16px; }
+.reddit-group .section-title { margin-bottom: 8px; }
+.reddit-card { display: block; color: var(--text); text-decoration: none; }
+.reddit-card:active { border-color: var(--accent); }
+.reddit-name { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.reddit-name strong { color: var(--accent); overflow-wrap: anywhere; }
+.reddit-name span { flex: none; }
+.reddit-about { margin: 4px 0 0 !important; font-size: .9rem; }
+.reddit-search-all { width: 100%; justify-content: center; margin-bottom: 14px; text-align: center; }
+.reddit-link { font-weight: 600; text-decoration: none; white-space: nowrap; }
+.tab { font-size: .75rem; }

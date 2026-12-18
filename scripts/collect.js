@@ -10,7 +10,8 @@
    4. Works out each item's category, source-type label, heat score and Trending flag.
    5. Writes data/feed.json (latest stories), data/archive/YYYY-MM-DD.json (one
       small file per day) and data/archive/index.json (list of days).
-   6. Lists words in the news the glossary doesn't explain yet
+   6. Writes data/top-windows.json: the top stories of the last 7 and 30 days.
+   7. Lists words in the news the glossary doesn't explain yet
       (data/glossary-candidates.json) and checks how old the price tracker is.
 
    No passwords or keys live in this file. Optional keys come from GitHub
@@ -641,6 +642,37 @@ function updateArchive(items, settings) {
   const touchedDays = [...byDay.keys()];
   updateSearchFiles(archiveDir, touchedDays);
   updateDigests(archiveDir, touchedDays);
+  updateTopWindows(archiveDir);
+}
+
+/* Top stories of the last 7 and 30 days, for the feed's time window buttons.
+   One small file, so the app doesn't have to open a month of day files. */
+const TOP_WINDOW_SIZE = 60;
+
+function updateTopWindows(archiveDir) {
+  const today = DAY(NOW.toISOString());
+  const since = (days) => {
+    const d = new Date(`${today}T12:00:00Z`);
+    d.setUTCDate(d.getUTCDate() - (days - 1));
+    return d.toISOString().slice(0, 10);
+  };
+  const windows = {};
+  for (const [key, days] of [['week', 7], ['month', 30]]) {
+    const from = since(days);
+    const best = new Map();
+    for (const day of daysInArchive(archiveDir).filter((d) => d >= from && d <= today)) {
+      for (const item of readDay(archiveDir, day)) {
+        const old = best.get(item.id);
+        if (!old || (item.peakHeat || 0) > (old.peakHeat || 0)) best.set(item.id, item);
+      }
+    }
+    windows[key] = {
+      from,
+      to: today,
+      items: [...best.values()].sort((a, b) => (b.peakHeat || 0) - (a.peakHeat || 0)).slice(0, TOP_WINDOW_SIZE),
+    };
+  }
+  writeJSON(path.join(DATA_DIR, 'top-windows.json'), { updated: NOW.toISOString(), windows });
 }
 
 function readDay(archiveDir, day) {
@@ -869,4 +901,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { main, parseFeed, canonicalUrl, titleTokens, similarity, cleanText };
+module.exports = { main, parseFeed, canonicalUrl, titleTokens, similarity, cleanText, updateTopWindows };

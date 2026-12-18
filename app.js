@@ -1,6 +1,7 @@
-/* AI News Reader: the main app logic. Two more files add to it:
-   mine.js (personal tools: notes, shelf, predictions, backup) and
-   extras.js (spoken briefing, prices, "explain the joke", jargon radar).
+/* AI News Reader: the main app logic. Three more files add to it:
+   mine.js (personal tools: notes, shelf, predictions, backup),
+   extras.js (spoken briefing, prices, "explain the joke", jargon radar) and
+   reddit.js (the Reddit tab and the "On Reddit" links; links only).
 
    It reads files from the data/ folder (made by the collector on GitHub)
    and keeps everything personal ON THIS DEVICE ONLY, in localStorage:
@@ -99,6 +100,9 @@ const state = {
   category: 'All',
   query: '',
   catchup: false,
+  window: 'latest', //           time window: latest, day, week or month
+  windows: null, //              top stories of the last 7 and 30 days, loaded when first needed
+  windowsFailed: false,
   settings: loadSettings(),
   saved: readStore(KEYS.saved, {}),
   read: readStore(KEYS.read, {}),
@@ -365,10 +369,11 @@ function articleLink(item, label, cls) {
     : null;
 }
 
-// "On:" row: one link per source, with its points and comments.
+// "On:" row: one link per source, with its points and comments, then "On Reddit".
 function sourceLinks(item) {
   const links = (item.links || []).filter((l) => safeUrl(l.discussUrl || l.url));
-  if (!links.length) return null;
+  const reddit = redditStoryLink(item);
+  if (!links.length) return reddit ? el('div', { class: 'sources' }, reddit) : null;
   const row = el('div', { class: 'sources' }, el('span', { class: 'muted' }, links.length > 1 ? 'On: ' : 'From: '));
   links.forEach((l, i) => {
     const counts = [l.score ? `${formatCount(l.score)} pts` : '', l.comments ? `${formatCount(l.comments)} 💬` : '']
@@ -378,6 +383,7 @@ function sourceLinks(item) {
       el('a', { href: safeUrl(l.discussUrl || l.url), target: '_blank', rel: 'noopener noreferrer', dataset: { readId: item.id } }, l.source),
       counts ? el('span', { class: 'muted' }, ` (${counts})`) : null);
   });
+  if (reddit) row.append(' · ', reddit);
   return row;
 }
 
@@ -500,9 +506,66 @@ function matchesQuery(item, q) {
     .includes(q);
 }
 
+/* ================================================================ time windows
+   Latest: the feed as collected (last few days). 24 hours: stories from the
+   last day. 7 days and 30 days: the top stories of that period, from
+   data/top-windows.json, which the collector rebuilds every run. */
+
+const WINDOW_HOURS = { day: 24 };
+
+async function loadWindows() {
+  if (state.windows || state.windowsFailed) return;
+  try {
+    state.windows = (await loadJSON('data/top-windows.json')).windows || {};
+  } catch {
+    state.windowsFailed = true;
+  }
+  if (state.view === 'feed') renderFeed();
+}
+
+function windowItems() {
+  const w = state.window;
+  if (w === 'day') {
+    const since = Date.now() - WINDOW_HOURS.day * 3600 * 1000;
+    return state.items.filter((i) => new Date(i.published || i.firstSeen || i.date) >= since);
+  }
+  if (w === 'week' || w === 'month') {
+    if (!state.windows) return null; // still loading
+    const win = state.windows[w];
+    // Rank by the heat each story reached at its peak, not its heat today.
+    return win ? win.items.map((i) => ({ ...i, heat: i.peakHeat ?? i.heat })) : [];
+  }
+  return state.items;
+}
+
+function renderWindowPicker() {
+  for (const btn of document.querySelectorAll('[data-window]')) {
+    btn.setAttribute('aria-pressed', String(btn.dataset.window === state.window));
+  }
+  const note = $('#window-note');
+  const win = state.windows && state.windows[state.window];
+  if ((state.window === 'week' || state.window === 'month') && win) {
+    note.textContent = `Top stories from ${formatDate(win.from)} to ${formatDate(win.to)}, by how hot they got.`;
+  } else if (state.window === 'day') {
+    note.textContent = 'Stories published in the last 24 hours.';
+  } else {
+    note.textContent = '';
+  }
+  note.hidden = !note.textContent;
+}
+
+function setWindow(w) {
+  state.window = w;
+  state.catchup = false;
+  if (w === 'week' || w === 'month') loadWindows();
+  renderFeed();
+  window.scrollTo(0, 0);
+}
+
 function renderFeed() {
   renderReminders();
   renderCatchupBanner();
+  renderWindowPicker();
   for (const btn of document.querySelectorAll('#chips .chip')) {
     btn.setAttribute('aria-pressed', String(btn.dataset.category === state.category));
   }
@@ -514,14 +577,24 @@ function renderFeed() {
     return;
   }
   const q = state.query.trim().toLowerCase();
-  let items = state.catchup ? newItems() : state.items;
+  let items = state.catchup ? newItems() : windowItems();
+  if (!items) {
+    $('#feed-list').replaceChildren(emptyMessage(state.windowsFailed
+      ? 'Could not load the top stories. Are you offline? They work offline once opened.'
+      : 'Loading the top stories…'));
+    return;
+  }
   items = items.filter((i) =>
     (state.category === 'All' || i.category === state.category) && matchesQuery(i, q));
   items = [...items].sort(SORTERS[state.settings.sort] || SORTERS.hot);
   renderList($('#feed-list'), items,
     !state.loaded ? 'Loading the latest stories…'
       : state.catchup ? 'You\'re all caught up.'
-        : 'No stories match. Try another category or search.');
+        : state.window === 'week' || state.window === 'month' ? (state.windows && state.windows[state.window]
+          ? 'No stories match. Try another category or search.'
+          : 'No top stories yet. They appear after the next collection.')
+          : state.window === 'day' && !windowItems().length ? 'No new stories in the last 24 hours. Try 7 days.'
+            : 'No stories match. Try another category or search.');
 }
 
 /* ================================================================ catch up */
@@ -834,7 +907,7 @@ function rerenderHistory() {
 
 function showView(view) {
   state.view = view;
-  for (const v of ['feed', 'history', 'saved', 'learn']) {
+  for (const v of ['feed', 'history', 'reddit', 'saved', 'learn']) {
     $(`#view-${v}`).hidden = v !== view;
   }
   for (const tab of document.querySelectorAll('.tab')) {
@@ -842,6 +915,7 @@ function showView(view) {
     else tab.removeAttribute('aria-current');
   }
   if (view === 'history' && state.history.mode === 'days') openHistoryHome();
+  if (view === 'reddit') renderReddit();
   window.scrollTo(0, 0);
 }
 
@@ -906,9 +980,13 @@ function setupEvents() {
       return openSheet(`${h.icon} ${h.label}`, h.explain);
     }
 
+    const win = t.closest('[data-window]');
+    if (win) return setWindow(win.dataset.window);
+
     const catchup = t.closest('[data-catchup]');
     if (catchup) {
       state.catchup = catchup.dataset.catchup === 'on';
+      state.window = 'latest';
       state.category = 'All';
       renderFeed();
       return window.scrollTo(0, 0);
@@ -963,6 +1041,7 @@ async function start() {
   setupEvents();
   startMine();
   startExtras();
+  setupReddit();
   renderFeed();
   state.loaded = await loadData();
   state.loadFailed = !state.loaded;
@@ -975,5 +1054,5 @@ async function start() {
   }
 }
 
-// Wait until mine.js and extras.js have loaded too.
+// Wait until mine.js, extras.js and reddit.js have loaded too.
 document.addEventListener('DOMContentLoaded', start);
