@@ -1,10 +1,37 @@
 {
-  "updated": "2026-12-18T15:56:41.544Z",
+  "updated": "2026-12-18T19:12:23.043Z",
   "windows": {
     "week": {
       "from": "2026-12-12",
       "to": "2026-12-18",
       "items": [
+        {
+          "id": "2026-12-18-gpt-live-1-2-with-full-duplex-video-1qvufkq",
+          "title": "Introducing GPT-Live-1.2 with full-duplex video",
+          "summary": "GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2",
+          "category": "News",
+          "sourceType": "official announcement",
+          "source": "Hacker News · OpenAI",
+          "date": "2026-12-18",
+          "heat": 76,
+          "peakHeat": 76,
+          "trending": true,
+          "links": [
+            {
+              "source": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50953208",
+              "score": 262,
+              "comments": 103
+            },
+            {
+              "source": "OpenAI",
+              "url": "https://openai.com/index/introducing-gpt-live-1-2",
+              "score": 0,
+              "comments": 0
+            }
+          ]
+        },
         {
           "id": "2026-12-15-hkuds-game-anything-game-anything-play-games-learn-1aj9wpz",
           "title": "HKUDS/Game-Anything: Game-Anything: Play Games. Learn Anything",
@@ -14,7 +41,7 @@
           "sourceType": "community reaction",
           "source": "GitHub",
           "date": "2026-12-15",
-          "heat": 23,
+          "heat": 22,
           "peakHeat": 74,
           "trending": true,
           "links": [
@@ -35,14 +62,14 @@
           "sourceType": "community reaction",
           "source": "GitHub",
           "date": "2026-12-15",
-          "heat": 23,
+          "heat": 22,
           "peakHeat": 73,
           "trending": true,
           "links": [
             {
               "source": "GitHub",
               "url": "https://github.com/51bodila/all-uncensored-ai",
-              "score": 7851,
+              "score": 7899,
               "comments": 68
             }
           ]
@@ -56,15 +83,15 @@
           "sourceType": "community reaction",
           "source": "GitHub",
           "date": "2026-12-15",
-          "heat": 28,
+          "heat": 27,
           "peakHeat": 71,
           "trending": true,
           "links": [
             {
               "source": "GitHub",
               "url": "https://github.com/walidboulanouar/freefall",
-              "score": 29398,
-              "comments": 1789
+              "score": 29983,
+              "comments": 1834
             }
           ]
         },
@@ -77,7 +104,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Lemmy: technology",
           "date": "2026-12-16",
-          "heat": 40,
+          "heat": 38,
           "peakHeat": 71,
           "trending": true,
           "links": [
@@ -104,7 +131,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-16",
-          "heat": 43,
+          "heat": 41,
           "peakHeat": 68,
           "trending": true,
           "links": [
@@ -125,7 +152,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Show HN",
           "date": "2026-12-16",
-          "heat": 45,
+          "heat": 43,
           "peakHeat": 66,
           "trending": true,
           "links": [
@@ -138,8 +165,8 @@
             {
               "source": "Show HN",
               "url": "https://news.ycombinator.com/item?id=50927560",
-              "score": 495,
-              "comments": 150
+              "score": 499,
+              "comments": 151
             }
           ]
         },
@@ -152,7 +179,7 @@
           "sourceType": "community reaction",
           "source": "Lemmy: programmer_humor",
           "date": "2026-12-15",
-          "heat": 25,
+          "heat": 24,
           "peakHeat": 62,
           "trending": true,
           "links": [
@@ -173,7 +200,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-16",
-          "heat": 31,
+          "heat": 30,
           "peakHeat": 62,
           "trending": true,
           "links": [
@@ -194,15 +221,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-17",
-          "heat": 53,
+          "heat": 51,
           "peakHeat": 62,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50940325",
-              "score": 1537,
-              "comments": 368
+              "score": 1612,
+              "comments": 379
             },
             {
               "source": "Hacker News",
@@ -234,6 +261,27 @@
           ]
         },
         {
+          "id": "2026-12-18-gemini-helium-1ck6v81",
+          "title": "Gemini Helium",
+          "summary": "",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+          "category": "Models",
+          "sourceType": "community reaction",
+          "source": "Hacker News",
+          "date": "2026-12-18",
+          "heat": 61,
+          "peakHeat": 61,
+          "trending": true,
+          "links": [
+            {
+              "source": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50953587",
+              "score": 347,
+              "comments": 296
+            }
+          ]
+        },
+        {
           "id": "2026-12-15-ask-hn-how-do-i-stop-getting-dumber-11rzsoy",
           "title": "Ask HN: How do I stop getting dumber",
           "summary": "I'm a junior dev, and my productivity has gone crazy with new AI developments, but it's also just expected growth. How do I make sure I'm not just a human…",
@@ -242,7 +290,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-15",
-          "heat": 24,
+          "heat": 23,
           "peakHeat": 60,
           "trending": true,
           "links": [
@@ -263,7 +311,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-16",
-          "heat": 29,
+          "heat": 27,
           "peakHeat": 60,
           "trending": true,
           "links": [
@@ -284,7 +332,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-16",
-          "heat": 34,
+          "heat": 33,
           "peakHeat": 60,
           "trending": true,
           "links": [
@@ -305,15 +353,36 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-17",
-          "heat": 49,
+          "heat": 47,
           "peakHeat": 59,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50938868",
-              "score": 645,
-              "comments": 385
+              "score": 657,
+              "comments": 391
+            }
+          ]
+        },
+        {
+          "id": "2026-12-18-anthropic-s-rattle-language-1xabl5i",
+          "title": "Anthropic's Rattle Language",
+          "summary": "",
+          "url": "https://github.com/anthropics/rattle",
+          "category": "News",
+          "sourceType": "community reaction",
+          "source": "Hacker News",
+          "date": "2026-12-18",
+          "heat": 59,
+          "peakHeat": 59,
+          "trending": true,
+          "links": [
+            {
+              "source": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50953345",
+              "score": 310,
+              "comments": 235
             }
           ]
         },
@@ -333,8 +402,8 @@
             {
               "source": "GitHub",
               "url": "https://github.com/warpdotdev/open-factory-spec",
-              "score": 1649,
-              "comments": 9
+              "score": 1658,
+              "comments": 8
             }
           ]
         },
@@ -347,7 +416,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-16",
-          "heat": 34,
+          "heat": 32,
           "peakHeat": 58,
           "trending": true,
           "links": [
@@ -368,15 +437,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-17",
-          "heat": 44,
+          "heat": 42,
           "peakHeat": 58,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50933107",
-              "score": 743,
-              "comments": 347
+              "score": 746,
+              "comments": 348
             }
           ]
         },
@@ -389,7 +458,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-17",
-          "heat": 39,
+          "heat": 37,
           "peakHeat": 57,
           "trending": true,
           "links": [
@@ -410,15 +479,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-17",
-          "heat": 45,
+          "heat": 43,
           "peakHeat": 57,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50938539",
-              "score": 450,
-              "comments": 195
+              "score": 451,
+              "comments": 197
             }
           ]
         },
@@ -459,8 +528,8 @@
             {
               "source": "GitHub",
               "url": "https://github.com/future-agi/omega",
-              "score": 1983,
-              "comments": 73
+              "score": 2026,
+              "comments": 75
             }
           ]
         },
@@ -473,7 +542,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-16",
-          "heat": 32,
+          "heat": 30,
           "peakHeat": 54,
           "trending": true,
           "links": [
@@ -494,7 +563,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-16",
-          "heat": 30,
+          "heat": 29,
           "peakHeat": 54,
           "trending": true,
           "links": [
@@ -515,7 +584,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-16",
-          "heat": 33,
+          "heat": 32,
           "peakHeat": 54,
           "trending": true,
           "links": [
@@ -536,20 +605,20 @@
           "sourceType": "community reaction",
           "source": "Show HN · Hacker News",
           "date": "2026-12-17",
-          "heat": 48,
+          "heat": 46,
           "peakHeat": 54,
           "trending": true,
           "links": [
             {
               "source": "Show HN",
               "url": "https://news.ycombinator.com/item?id=50943885",
-              "score": 76,
+              "score": 77,
               "comments": 14
             },
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50943885",
-              "score": 76,
+              "score": 77,
               "comments": 14
             }
           ]
@@ -563,7 +632,7 @@
           "sourceType": "community reaction",
           "source": "Lemmy: technology",
           "date": "2026-12-15",
-          "heat": 23,
+          "heat": 22,
           "peakHeat": 53,
           "trending": true,
           "links": [
@@ -584,7 +653,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-15",
-          "heat": 26,
+          "heat": 24,
           "peakHeat": 53,
           "trending": true,
           "links": [
@@ -605,7 +674,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-16",
-          "heat": 27,
+          "heat": 26,
           "peakHeat": 53,
           "trending": true,
           "links": [
@@ -626,7 +695,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-16",
-          "heat": 31,
+          "heat": 30,
           "peakHeat": 53,
           "trending": true,
           "links": [
@@ -647,15 +716,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-17",
-          "heat": 45,
+          "heat": 43,
           "peakHeat": 53,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50943084",
-              "score": 139,
-              "comments": 203
+              "score": 140,
+              "comments": 206
             }
           ]
         },
@@ -675,8 +744,8 @@
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50948647",
-              "score": 281,
-              "comments": 114
+              "score": 387,
+              "comments": 151
             }
           ]
         },
@@ -752,7 +821,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-15",
-          "heat": 25,
+          "heat": 24,
           "peakHeat": 52,
           "trending": true,
           "links": [
@@ -773,7 +842,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-16",
-          "heat": 32,
+          "heat": 31,
           "peakHeat": 52,
           "trending": true,
           "links": [
@@ -836,7 +905,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-15",
-          "heat": 22,
+          "heat": 21,
           "peakHeat": 51,
           "trending": true,
           "links": [
@@ -857,7 +926,7 @@
           "sourceType": "independent test",
           "source": "Hacker News",
           "date": "2026-12-16",
-          "heat": 29,
+          "heat": 27,
           "peakHeat": 51,
           "trending": true,
           "links": [
@@ -878,15 +947,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-17",
-          "heat": 44,
+          "heat": 42,
           "peakHeat": 51,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50935626",
-              "score": 156,
-              "comments": 435
+              "score": 164,
+              "comments": 457
             }
           ]
         },
@@ -899,21 +968,21 @@
           "sourceType": "independent test",
           "source": "Show HN · Hacker News",
           "date": "2026-12-17",
-          "heat": 46,
+          "heat": 44,
           "peakHeat": 51,
           "trending": true,
           "links": [
             {
               "source": "Show HN",
               "url": "https://news.ycombinator.com/item?id=50941287",
-              "score": 56,
-              "comments": 22
+              "score": 59,
+              "comments": 26
             },
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50941287",
-              "score": 56,
-              "comments": 22
+              "score": 59,
+              "comments": 26
             }
           ]
         },
@@ -926,15 +995,15 @@
           "sourceType": "community reaction",
           "source": "Lemmy: technology",
           "date": "2026-12-18",
-          "heat": 50,
+          "heat": 49,
           "peakHeat": 51,
           "trending": true,
           "links": [
             {
               "source": "Lemmy: technology",
               "url": "https://lemmy.zip/post/77070734",
-              "score": 349,
-              "comments": 141
+              "score": 413,
+              "comments": 173
             }
           ]
         },
@@ -947,7 +1016,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-14",
-          "heat": 19,
+          "heat": 18,
           "peakHeat": 50,
           "trending": false,
           "links": [
@@ -989,7 +1058,7 @@
           "sourceType": "community reaction",
           "source": "DEV Community",
           "date": "2026-12-17",
-          "heat": 34,
+          "heat": 33,
           "peakHeat": 50,
           "trending": true,
           "links": [
@@ -1037,7 +1106,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-15",
-          "heat": 20,
+          "heat": 19,
           "peakHeat": 49,
           "trending": true,
           "links": [
@@ -1058,7 +1127,7 @@
           "sourceType": "community reaction",
           "source": "Lemmy: technology",
           "date": "2026-12-15",
-          "heat": 25,
+          "heat": 24,
           "peakHeat": 49,
           "trending": true,
           "links": [
@@ -1079,7 +1148,7 @@
           "sourceType": "community reaction",
           "source": "DEV Community",
           "date": "2026-12-16",
-          "heat": 27,
+          "heat": 26,
           "peakHeat": 49,
           "trending": true,
           "links": [
@@ -1100,7 +1169,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-15",
-          "heat": 21,
+          "heat": 20,
           "peakHeat": 48,
           "trending": true,
           "links": [
@@ -1121,7 +1190,7 @@
           "sourceType": "community reaction",
           "source": "Show HN · Hacker News · GitHub",
           "date": "2026-12-15",
-          "heat": 27,
+          "heat": 26,
           "peakHeat": 48,
           "trending": false,
           "links": [
@@ -1140,8 +1209,8 @@
             {
               "source": "GitHub",
               "url": "https://github.com/lymvista/DeskDive",
-              "score": 2947,
-              "comments": 64
+              "score": 3116,
+              "comments": 72
             }
           ]
         },
@@ -1154,7 +1223,7 @@
           "sourceType": "community reaction",
           "source": "Show HN · Hacker News",
           "date": "2026-12-16",
-          "heat": 25,
+          "heat": 24,
           "peakHeat": 48,
           "trending": false,
           "links": [
@@ -1181,7 +1250,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-16",
-          "heat": 27,
+          "heat": 25,
           "peakHeat": 48,
           "trending": true,
           "links": [
@@ -1202,7 +1271,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-16",
-          "heat": 30,
+          "heat": 28,
           "peakHeat": 48,
           "trending": true,
           "links": [
@@ -1223,15 +1292,15 @@
           "sourceType": "community reaction",
           "source": "Lemmy: technology",
           "date": "2026-12-18",
-          "heat": 48,
+          "heat": 47,
           "peakHeat": 48,
           "trending": true,
           "links": [
             {
               "source": "Lemmy: technology",
               "url": "https://lemmy.world/post/55847040",
-              "score": 220,
-              "comments": 93
+              "score": 263,
+              "comments": 108
             }
           ]
         },
@@ -1244,78 +1313,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-18",
-          "heat": 48,
+          "heat": 47,
           "peakHeat": 48,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50947359",
-              "score": 207,
-              "comments": 95
-            }
-          ]
-        },
-        {
-          "id": "2026-12-15-clipy-recorder-codex-screen-recorder-screen-record-9orhew",
-          "title": "clipy-recorder/codex-screen-recorder: Screen recorder for OpenAI Codex: show Codex your screen and talk it through, or let it watch any video. One-command…",
-          "summary": "Screen recorder for OpenAI Codex: show Codex your screen and talk it through, or let it watch any video. One-command setup. Open source, powered by Clipy. 435…",
-          "url": "https://github.com/clipy-recorder/codex-screen-recorder",
-          "category": "Tools",
-          "sourceType": "community reaction",
-          "source": "GitHub",
-          "date": "2026-12-15",
-          "heat": 18,
-          "peakHeat": 47,
-          "trending": false,
-          "links": [
-            {
-              "source": "GitHub",
-              "url": "https://github.com/clipy-recorder/codex-screen-recorder",
-              "score": 435,
-              "comments": 0
-            }
-          ]
-        },
-        {
-          "id": "2026-12-15-the-third-cup-my-ai-fixed-the-test-by-skipping-it-a4upak",
-          "title": "The Third Cup: My AI Fixed the Test by Skipping It",
-          "summary": "Sometimes the easiest way to make a warning disappear is to turn off the warning—not fix the...",
-          "url": "https://dev.to/thethirdcup/the-third-cup-my-ai-fixed-the-test-by-skipping-it-51o5",
-          "category": "News",
-          "sourceType": "community reaction",
-          "source": "DEV Community",
-          "date": "2026-12-15",
-          "heat": 19,
-          "peakHeat": 47,
-          "trending": false,
-          "links": [
-            {
-              "source": "DEV Community",
-              "url": "https://dev.to/thethirdcup/the-third-cup-my-ai-fixed-the-test-by-skipping-it-51o5",
-              "score": 69,
-              "comments": 83
-            }
-          ]
-        },
-        {
-          "id": "2026-12-14-ask-hn-how-do-you-deal-with-ai-anxiety-k2pqxp",
-          "title": "Ask HN: How do you deal with AI anxiety?",
-          "summary": "The last couple of years have been exhausting for me as I've been split between trying to convince myself that a big part of the AI hype is partly manufactured…",
-          "url": "https://news.ycombinator.com/item?id=50890747",
-          "category": "News",
-          "sourceType": "community reaction",
-          "source": "Hacker News",
-          "date": "2026-12-14",
-          "heat": 18,
-          "peakHeat": 47,
-          "trending": false,
-          "links": [
-            {
-              "source": "Hacker News",
-              "url": "https://news.ycombinator.com/item?id=50890747",
-              "score": 669,
-              "comments": 750
+              "score": 236,
+              "comments": 111
             }
           ]
         }
@@ -1326,6 +1332,33 @@
       "to": "2026-12-18",
       "items": [
         {
+          "id": "2026-12-18-gpt-live-1-2-with-full-duplex-video-1qvufkq",
+          "title": "Introducing GPT-Live-1.2 with full-duplex video",
+          "summary": "GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2",
+          "category": "News",
+          "sourceType": "official announcement",
+          "source": "Hacker News · OpenAI",
+          "date": "2026-12-18",
+          "heat": 76,
+          "peakHeat": 76,
+          "trending": true,
+          "links": [
+            {
+              "source": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50953208",
+              "score": 262,
+              "comments": 103
+            },
+            {
+              "source": "OpenAI",
+              "url": "https://openai.com/index/introducing-gpt-live-1-2",
+              "score": 0,
+              "comments": 0
+            }
+          ]
+        },
+        {
           "id": "2026-12-15-hkuds-game-anything-game-anything-play-games-learn-1aj9wpz",
           "title": "HKUDS/Game-Anything: Game-Anything: Play Games. Learn Anything",
           "summary": "Game-Anything: Play Games. Learn Anything 7,717 stars since 2026-12-06.",
@@ -1334,7 +1367,7 @@
           "sourceType": "community reaction",
           "source": "GitHub",
           "date": "2026-12-15",
-          "heat": 23,
+          "heat": 22,
           "peakHeat": 74,
           "trending": true,
           "links": [
@@ -1355,14 +1388,14 @@
           "sourceType": "community reaction",
           "source": "GitHub",
           "date": "2026-12-15",
-          "heat": 23,
+          "heat": 22,
           "peakHeat": 73,
           "trending": true,
           "links": [
             {
               "source": "GitHub",
               "url": "https://github.com/51bodila/all-uncensored-ai",
-              "score": 7851,
+              "score": 7899,
               "comments": 68
             }
           ]
@@ -1376,15 +1409,15 @@
           "sourceType": "community reaction",
           "source": "GitHub",
           "date": "2026-12-15",
-          "heat": 28,
+          "heat": 27,
           "peakHeat": 71,
           "trending": true,
           "links": [
             {
               "source": "GitHub",
               "url": "https://github.com/walidboulanouar/freefall",
-              "score": 29398,
-              "comments": 1789
+              "score": 29983,
+              "comments": 1834
             }
           ]
         },
@@ -1397,7 +1430,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Lemmy: technology",
           "date": "2026-12-16",
-          "heat": 40,
+          "heat": 38,
           "peakHeat": 71,
           "trending": true,
           "links": [
@@ -1424,7 +1457,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-16",
-          "heat": 43,
+          "heat": 41,
           "peakHeat": 68,
           "trending": true,
           "links": [
@@ -1445,7 +1478,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Show HN",
           "date": "2026-12-16",
-          "heat": 45,
+          "heat": 43,
           "peakHeat": 66,
           "trending": true,
           "links": [
@@ -1458,8 +1491,8 @@
             {
               "source": "Show HN",
               "url": "https://news.ycombinator.com/item?id=50927560",
-              "score": 495,
-              "comments": 150
+              "score": 499,
+              "comments": 151
             }
           ]
         },
@@ -1472,7 +1505,7 @@
           "sourceType": "community reaction",
           "source": "Lemmy: programmer_humor",
           "date": "2026-12-15",
-          "heat": 25,
+          "heat": 24,
           "peakHeat": 62,
           "trending": true,
           "links": [
@@ -1493,7 +1526,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-16",
-          "heat": 31,
+          "heat": 30,
           "peakHeat": 62,
           "trending": true,
           "links": [
@@ -1514,15 +1547,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-17",
-          "heat": 53,
+          "heat": 51,
           "peakHeat": 62,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50940325",
-              "score": 1537,
-              "comments": 368
+              "score": 1612,
+              "comments": 379
             },
             {
               "source": "Hacker News",
@@ -1554,6 +1587,27 @@
           ]
         },
         {
+          "id": "2026-12-18-gemini-helium-1ck6v81",
+          "title": "Gemini Helium",
+          "summary": "",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+          "category": "Models",
+          "sourceType": "community reaction",
+          "source": "Hacker News",
+          "date": "2026-12-18",
+          "heat": 61,
+          "peakHeat": 61,
+          "trending": true,
+          "links": [
+            {
+              "source": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50953587",
+              "score": 347,
+              "comments": 296
+            }
+          ]
+        },
+        {
           "id": "2026-12-15-ask-hn-how-do-i-stop-getting-dumber-11rzsoy",
           "title": "Ask HN: How do I stop getting dumber",
           "summary": "I'm a junior dev, and my productivity has gone crazy with new AI developments, but it's also just expected growth. How do I make sure I'm not just a human…",
@@ -1562,7 +1616,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-15",
-          "heat": 24,
+          "heat": 23,
           "peakHeat": 60,
           "trending": true,
           "links": [
@@ -1583,7 +1637,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-16",
-          "heat": 29,
+          "heat": 27,
           "peakHeat": 60,
           "trending": true,
           "links": [
@@ -1604,7 +1658,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-16",
-          "heat": 34,
+          "heat": 33,
           "peakHeat": 60,
           "trending": true,
           "links": [
@@ -1625,15 +1679,36 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-17",
-          "heat": 49,
+          "heat": 47,
           "peakHeat": 59,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50938868",
-              "score": 645,
-              "comments": 385
+              "score": 657,
+              "comments": 391
+            }
+          ]
+        },
+        {
+          "id": "2026-12-18-anthropic-s-rattle-language-1xabl5i",
+          "title": "Anthropic's Rattle Language",
+          "summary": "",
+          "url": "https://github.com/anthropics/rattle",
+          "category": "News",
+          "sourceType": "community reaction",
+          "source": "Hacker News",
+          "date": "2026-12-18",
+          "heat": 59,
+          "peakHeat": 59,
+          "trending": true,
+          "links": [
+            {
+              "source": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50953345",
+              "score": 310,
+              "comments": 235
             }
           ]
         },
@@ -1653,8 +1728,8 @@
             {
               "source": "GitHub",
               "url": "https://github.com/warpdotdev/open-factory-spec",
-              "score": 1649,
-              "comments": 9
+              "score": 1658,
+              "comments": 8
             }
           ]
         },
@@ -1667,7 +1742,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-16",
-          "heat": 34,
+          "heat": 32,
           "peakHeat": 58,
           "trending": true,
           "links": [
@@ -1688,15 +1763,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-17",
-          "heat": 44,
+          "heat": 42,
           "peakHeat": 58,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50933107",
-              "score": 743,
-              "comments": 347
+              "score": 746,
+              "comments": 348
             }
           ]
         },
@@ -1709,7 +1784,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-17",
-          "heat": 39,
+          "heat": 37,
           "peakHeat": 57,
           "trending": true,
           "links": [
@@ -1730,15 +1805,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-17",
-          "heat": 45,
+          "heat": 43,
           "peakHeat": 57,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50938539",
-              "score": 450,
-              "comments": 195
+              "score": 451,
+              "comments": 197
             }
           ]
         },
@@ -1779,8 +1854,8 @@
             {
               "source": "GitHub",
               "url": "https://github.com/future-agi/omega",
-              "score": 1983,
-              "comments": 73
+              "score": 2026,
+              "comments": 75
             }
           ]
         },
@@ -1793,7 +1868,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-16",
-          "heat": 32,
+          "heat": 30,
           "peakHeat": 54,
           "trending": true,
           "links": [
@@ -1814,7 +1889,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-16",
-          "heat": 30,
+          "heat": 29,
           "peakHeat": 54,
           "trending": true,
           "links": [
@@ -1835,7 +1910,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-16",
-          "heat": 33,
+          "heat": 32,
           "peakHeat": 54,
           "trending": true,
           "links": [
@@ -1856,20 +1931,20 @@
           "sourceType": "community reaction",
           "source": "Show HN · Hacker News",
           "date": "2026-12-17",
-          "heat": 48,
+          "heat": 46,
           "peakHeat": 54,
           "trending": true,
           "links": [
             {
               "source": "Show HN",
               "url": "https://news.ycombinator.com/item?id=50943885",
-              "score": 76,
+              "score": 77,
               "comments": 14
             },
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50943885",
-              "score": 76,
+              "score": 77,
               "comments": 14
             }
           ]
@@ -1883,7 +1958,7 @@
           "sourceType": "community reaction",
           "source": "Lemmy: technology",
           "date": "2026-12-15",
-          "heat": 23,
+          "heat": 22,
           "peakHeat": 53,
           "trending": true,
           "links": [
@@ -1904,7 +1979,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-15",
-          "heat": 26,
+          "heat": 24,
           "peakHeat": 53,
           "trending": true,
           "links": [
@@ -1925,7 +2000,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-16",
-          "heat": 27,
+          "heat": 26,
           "peakHeat": 53,
           "trending": true,
           "links": [
@@ -1946,7 +2021,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-16",
-          "heat": 31,
+          "heat": 30,
           "peakHeat": 53,
           "trending": true,
           "links": [
@@ -1967,15 +2042,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-17",
-          "heat": 45,
+          "heat": 43,
           "peakHeat": 53,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50943084",
-              "score": 139,
-              "comments": 203
+              "score": 140,
+              "comments": 206
             }
           ]
         },
@@ -1995,8 +2070,8 @@
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50948647",
-              "score": 281,
-              "comments": 114
+              "score": 387,
+              "comments": 151
             }
           ]
         },
@@ -2072,7 +2147,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-15",
-          "heat": 25,
+          "heat": 24,
           "peakHeat": 52,
           "trending": true,
           "links": [
@@ -2093,7 +2168,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-16",
-          "heat": 32,
+          "heat": 31,
           "peakHeat": 52,
           "trending": true,
           "links": [
@@ -2156,7 +2231,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-15",
-          "heat": 22,
+          "heat": 21,
           "peakHeat": 51,
           "trending": true,
           "links": [
@@ -2177,7 +2252,7 @@
           "sourceType": "independent test",
           "source": "Hacker News",
           "date": "2026-12-16",
-          "heat": 29,
+          "heat": 27,
           "peakHeat": 51,
           "trending": true,
           "links": [
@@ -2198,15 +2273,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-17",
-          "heat": 44,
+          "heat": 42,
           "peakHeat": 51,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50935626",
-              "score": 156,
-              "comments": 435
+              "score": 164,
+              "comments": 457
             }
           ]
         },
@@ -2219,21 +2294,21 @@
           "sourceType": "independent test",
           "source": "Show HN · Hacker News",
           "date": "2026-12-17",
-          "heat": 46,
+          "heat": 44,
           "peakHeat": 51,
           "trending": true,
           "links": [
             {
               "source": "Show HN",
               "url": "https://news.ycombinator.com/item?id=50941287",
-              "score": 56,
-              "comments": 22
+              "score": 59,
+              "comments": 26
             },
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50941287",
-              "score": 56,
-              "comments": 22
+              "score": 59,
+              "comments": 26
             }
           ]
         },
@@ -2246,15 +2321,15 @@
           "sourceType": "community reaction",
           "source": "Lemmy: technology",
           "date": "2026-12-18",
-          "heat": 50,
+          "heat": 49,
           "peakHeat": 51,
           "trending": true,
           "links": [
             {
               "source": "Lemmy: technology",
               "url": "https://lemmy.zip/post/77070734",
-              "score": 349,
-              "comments": 141
+              "score": 413,
+              "comments": 173
             }
           ]
         },
@@ -2267,7 +2342,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-14",
-          "heat": 19,
+          "heat": 18,
           "peakHeat": 50,
           "trending": false,
           "links": [
@@ -2309,7 +2384,7 @@
           "sourceType": "community reaction",
           "source": "DEV Community",
           "date": "2026-12-17",
-          "heat": 34,
+          "heat": 33,
           "peakHeat": 50,
           "trending": true,
           "links": [
@@ -2357,7 +2432,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-15",
-          "heat": 20,
+          "heat": 19,
           "peakHeat": 49,
           "trending": true,
           "links": [
@@ -2378,7 +2453,7 @@
           "sourceType": "community reaction",
           "source": "Lemmy: technology",
           "date": "2026-12-15",
-          "heat": 25,
+          "heat": 24,
           "peakHeat": 49,
           "trending": true,
           "links": [
@@ -2399,7 +2474,7 @@
           "sourceType": "community reaction",
           "source": "DEV Community",
           "date": "2026-12-16",
-          "heat": 27,
+          "heat": 26,
           "peakHeat": 49,
           "trending": true,
           "links": [
@@ -2420,7 +2495,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-15",
-          "heat": 21,
+          "heat": 20,
           "peakHeat": 48,
           "trending": true,
           "links": [
@@ -2441,7 +2516,7 @@
           "sourceType": "community reaction",
           "source": "Show HN · Hacker News · GitHub",
           "date": "2026-12-15",
-          "heat": 27,
+          "heat": 26,
           "peakHeat": 48,
           "trending": false,
           "links": [
@@ -2460,8 +2535,8 @@
             {
               "source": "GitHub",
               "url": "https://github.com/lymvista/DeskDive",
-              "score": 2947,
-              "comments": 64
+              "score": 3116,
+              "comments": 72
             }
           ]
         },
@@ -2474,7 +2549,7 @@
           "sourceType": "community reaction",
           "source": "Show HN · Hacker News",
           "date": "2026-12-16",
-          "heat": 25,
+          "heat": 24,
           "peakHeat": 48,
           "trending": false,
           "links": [
@@ -2501,7 +2576,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-16",
-          "heat": 27,
+          "heat": 25,
           "peakHeat": 48,
           "trending": true,
           "links": [
@@ -2522,7 +2597,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-16",
-          "heat": 30,
+          "heat": 28,
           "peakHeat": 48,
           "trending": true,
           "links": [
@@ -2543,15 +2618,15 @@
           "sourceType": "community reaction",
           "source": "Lemmy: technology",
           "date": "2026-12-18",
-          "heat": 48,
+          "heat": 47,
           "peakHeat": 48,
           "trending": true,
           "links": [
             {
               "source": "Lemmy: technology",
               "url": "https://lemmy.world/post/55847040",
-              "score": 220,
-              "comments": 93
+              "score": 263,
+              "comments": 108
             }
           ]
         },
@@ -2564,78 +2639,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-18",
-          "heat": 48,
+          "heat": 47,
           "peakHeat": 48,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50947359",
-              "score": 207,
-              "comments": 95
-            }
-          ]
-        },
-        {
-          "id": "2026-12-15-clipy-recorder-codex-screen-recorder-screen-record-9orhew",
-          "title": "clipy-recorder/codex-screen-recorder: Screen recorder for OpenAI Codex: show Codex your screen and talk it through, or let it watch any video. One-command…",
-          "summary": "Screen recorder for OpenAI Codex: show Codex your screen and talk it through, or let it watch any video. One-command setup. Open source, powered by Clipy. 435…",
-          "url": "https://github.com/clipy-recorder/codex-screen-recorder",
-          "category": "Tools",
-          "sourceType": "community reaction",
-          "source": "GitHub",
-          "date": "2026-12-15",
-          "heat": 18,
-          "peakHeat": 47,
-          "trending": false,
-          "links": [
-            {
-              "source": "GitHub",
-              "url": "https://github.com/clipy-recorder/codex-screen-recorder",
-              "score": 435,
-              "comments": 0
-            }
-          ]
-        },
-        {
-          "id": "2026-12-15-the-third-cup-my-ai-fixed-the-test-by-skipping-it-a4upak",
-          "title": "The Third Cup: My AI Fixed the Test by Skipping It",
-          "summary": "Sometimes the easiest way to make a warning disappear is to turn off the warning—not fix the...",
-          "url": "https://dev.to/thethirdcup/the-third-cup-my-ai-fixed-the-test-by-skipping-it-51o5",
-          "category": "News",
-          "sourceType": "community reaction",
-          "source": "DEV Community",
-          "date": "2026-12-15",
-          "heat": 19,
-          "peakHeat": 47,
-          "trending": false,
-          "links": [
-            {
-              "source": "DEV Community",
-              "url": "https://dev.to/thethirdcup/the-third-cup-my-ai-fixed-the-test-by-skipping-it-51o5",
-              "score": 69,
-              "comments": 83
-            }
-          ]
-        },
-        {
-          "id": "2026-12-14-ask-hn-how-do-you-deal-with-ai-anxiety-k2pqxp",
-          "title": "Ask HN: How do you deal with AI anxiety?",
-          "summary": "The last couple of years have been exhausting for me as I've been split between trying to convince myself that a big part of the AI hype is partly manufactured…",
-          "url": "https://news.ycombinator.com/item?id=50890747",
-          "category": "News",
-          "sourceType": "community reaction",
-          "source": "Hacker News",
-          "date": "2026-12-14",
-          "heat": 18,
-          "peakHeat": 47,
-          "trending": false,
-          "links": [
-            {
-              "source": "Hacker News",
-              "url": "https://news.ycombinator.com/item?id=50890747",
-              "score": 669,
-              "comments": 750
+              "score": 236,
+              "comments": 111
             }
           ]
         }

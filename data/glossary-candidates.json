@@ -1,8 +1,16 @@
 {
-  "updated": "2026-12-18T15:56:41.544Z",
+  "updated": "2026-12-18T19:12:23.043Z",
   "terms": [
     {
       "term": "ADK",
+      "count": 2,
+      "example": {
+        "title": "Gemini Decision 2 vs Gemini Decision 1: Same Price, Sharper Answers",
+        "url": "https://dev.to/gde/gemini-decision-2-vs-gemini-decision-1-same-price-sharper-answers-124j"
+      }
+    },
+    {
+      "term": "UI",
       "count": 2,
       "example": {
         "title": "Gemini Decision 2 vs Gemini Decision 1: Same Price, Sharper Answers",
