@@ -1,6 +1,14 @@
 {
-  "updated": "2026-12-19T07:15:51.777Z",
+  "updated": "2026-12-19T09:55:32.870Z",
   "terms": [
+    {
+      "term": "RTX",
+      "count": 3,
+      "example": {
+        "title": "107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B) (chonk.cpp)",
+        "url": "https://github.com/V3sr/chonk.cpp"
+      }
+    },
     {
       "term": "ADK",
       "count": 2,
@@ -10,11 +18,11 @@
       }
     },
     {
-      "term": "RTX",
+      "term": "ML",
       "count": 2,
       "example": {
-        "title": "107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B) (chonk.cpp)",
-        "url": "https://github.com/V3sr/chonk.cpp"
+        "title": "We built an ML engineer agent that topped OpenAI's MLE-bench",
+        "url": "https://www.impulselabs.ai/"
       }
     }
   ]
