@@ -1,26 +1,26 @@
 {
-  "ranAt": "2026-12-19T13:10:46.766Z",
+  "ranAt": "2026-12-19T15:52:46.176Z",
   "sources": [
     {
       "id": "hackernews",
       "name": "Hacker News",
       "status": "ok",
-      "count": 18,
-      "fetched": 67
+      "count": 19,
+      "fetched": 66
     },
     {
       "id": "show-hn",
       "name": "Show HN",
       "status": "ok",
       "count": 22,
-      "fetched": 71
+      "fetched": 68
     },
     {
       "id": "devto",
       "name": "DEV Community",
       "status": "ok",
-      "count": 24,
-      "fetched": 24
+      "count": 25,
+      "fetched": 25
     },
     {
       "id": "github",
@@ -39,14 +39,14 @@
       "name": "Lemmy: programmer_humor",
       "status": "ok",
       "count": 2,
-      "fetched": 14
+      "fetched": 15
     },
     {
       "id": "lemmy-tech",
       "name": "Lemmy: technology",
       "status": "ok",
-      "count": 14,
-      "fetched": 21
+      "count": 15,
+      "fetched": 22
     },
     {
       "id": "lemmy-localllama",
@@ -93,9 +93,8 @@
     {
       "id": "nvidia",
       "name": "NVIDIA Blog",
-      "status": "ok",
-      "count": 2,
-      "fetched": 2
+      "status": "failed",
+      "reason": "HTTP 403 (blocked or rate-limited) from blogs.nvidia.com"
     },
     {
       "id": "aws-ml",
@@ -132,7 +131,7 @@
     "requests": 1,
     "reason": "GitHub Models replied \"OK\" instead of an AI answer: it may not be switched on for this account or repository"
   },
-  "glossaryCandidates": 3,
+  "glossaryCandidates": 2,
   "tracker": {
     "status": "ok",
     "rows": 13,
@@ -141,5 +140,5 @@
     "unchecked": []
   },
   "itemCount": 150,
-  "durationSeconds": 14
+  "durationSeconds": 13
 }
