@@ -1,19 +1,19 @@
 {
-  "ranAt": "2026-12-19T15:52:46.176Z",
+  "ranAt": "2026-12-19T18:59:59.175Z",
   "sources": [
     {
       "id": "hackernews",
       "name": "Hacker News",
       "status": "ok",
-      "count": 19,
-      "fetched": 66
+      "count": 24,
+      "fetched": 76
     },
     {
       "id": "show-hn",
       "name": "Show HN",
       "status": "ok",
-      "count": 22,
-      "fetched": 68
+      "count": 20,
+      "fetched": 66
     },
     {
       "id": "devto",
@@ -45,8 +45,8 @@
       "id": "lemmy-tech",
       "name": "Lemmy: technology",
       "status": "ok",
-      "count": 15,
-      "fetched": 22
+      "count": 14,
+      "fetched": 25
     },
     {
       "id": "lemmy-localllama",
@@ -93,8 +93,9 @@
     {
       "id": "nvidia",
       "name": "NVIDIA Blog",
-      "status": "failed",
-      "reason": "HTTP 403 (blocked or rate-limited) from blogs.nvidia.com"
+      "status": "ok",
+      "count": 2,
+      "fetched": 2
     },
     {
       "id": "aws-ml",
@@ -140,5 +141,5 @@
     "unchecked": []
   },
   "itemCount": 150,
-  "durationSeconds": 13
+  "durationSeconds": 87
 }

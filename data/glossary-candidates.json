@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-19T15:52:46.176Z",
+  "updated": "2026-12-19T18:59:59.175Z",
   "terms": [
     {
       "term": "RTX",
-      "count": 3,
+      "count": 4,
       "example": {
         "title": "107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B) (chonk.cpp)",
         "url": "https://github.com/V3sr/chonk.cpp"
