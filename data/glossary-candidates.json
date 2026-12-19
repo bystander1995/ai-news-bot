@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T09:55:32.870Z",
+  "updated": "2026-12-19T13:10:46.766Z",
   "terms": [
     {
       "term": "RTX",
@@ -21,8 +21,8 @@
       "term": "ML",
       "count": 2,
       "example": {
-        "title": "We built an ML engineer agent that topped OpenAI's MLE-bench",
-        "url": "https://www.impulselabs.ai/"
+        "title": "ML News – Hacker News for machine learning related content",
+        "url": "https://mlnews.fyi/"
       }
     }
   ]
