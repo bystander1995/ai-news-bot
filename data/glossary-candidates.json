@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T21:51:34.691Z",
+  "updated": "2026-12-20T01:20:47.516Z",
   "terms": [
     {
       "term": "RTX",
@@ -7,6 +7,14 @@
       "example": {
         "title": "107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B) (chonk.cpp)",
         "url": "https://github.com/V3sr/chonk.cpp"
+      }
+    },
+    {
+      "term": "GGUF",
+      "count": 2,
+      "example": {
+        "title": "Muse Glimmer 1.5",
+        "url": "https://dev.meta.ai/models/muse-glimmer"
       }
     },
     {
