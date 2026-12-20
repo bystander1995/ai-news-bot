@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T13:14:33.188Z",
+  "updated": "2026-12-20T15:56:12.357Z",
   "terms": [
     {
       "term": "GGUF",
@@ -15,6 +15,14 @@
       "example": {
         "title": "ML News – Hacker News for machine learning related content",
         "url": "https://mlnews.fyi/"
+      }
+    },
+    {
+      "term": "REST",
+      "count": 2,
+      "example": {
+        "title": "pretrain-index: Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450…",
+        "url": "https://github.com/Sudhendra/pretrain-index"
       }
     },
     {
