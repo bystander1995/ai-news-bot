@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T19:07:45.978Z",
+  "updated": "2026-12-20T22:02:13.437Z",
   "terms": [
     {
       "term": "GGUF",
@@ -31,6 +31,14 @@
       "example": {
         "title": "107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B) (chonk.cpp)",
         "url": "https://github.com/V3sr/chonk.cpp"
+      }
+    },
+    {
+      "term": "VRAM",
+      "count": 2,
+      "example": {
+        "title": "speculative : add experimental one-pass SoloSpec for Muse Glimmer by n-belokopytov · Pull Request #35316 · ggml-org/llama.cpp",
+        "url": "https://github.com/ggml-org/llama.cpp/pull/35316"
       }
     }
   ]
