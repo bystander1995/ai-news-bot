@@ -1,14 +1,6 @@
 {
-  "updated": "2026-12-20T09:54:55.665Z",
+  "updated": "2026-12-20T13:14:33.188Z",
   "terms": [
-    {
-      "term": "RTX",
-      "count": 3,
-      "example": {
-        "title": "107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B) (chonk.cpp)",
-        "url": "https://github.com/V3sr/chonk.cpp"
-      }
-    },
     {
       "term": "GGUF",
       "count": 2,
@@ -23,6 +15,14 @@
       "example": {
         "title": "ML News – Hacker News for machine learning related content",
         "url": "https://mlnews.fyi/"
+      }
+    },
+    {
+      "term": "RTX",
+      "count": 2,
+      "example": {
+        "title": "107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B) (chonk.cpp)",
+        "url": "https://github.com/V3sr/chonk.cpp"
       }
     }
   ]

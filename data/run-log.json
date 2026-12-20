@@ -1,33 +1,33 @@
 {
-  "ranAt": "2026-12-20T09:54:55.665Z",
+  "ranAt": "2026-12-20T13:14:33.188Z",
   "sources": [
     {
       "id": "hackernews",
       "name": "Hacker News",
       "status": "ok",
-      "count": 20,
-      "fetched": 61
+      "count": 21,
+      "fetched": 62
     },
     {
       "id": "show-hn",
       "name": "Show HN",
       "status": "ok",
       "count": 17,
-      "fetched": 59
+      "fetched": 60
     },
     {
       "id": "devto",
       "name": "DEV Community",
       "status": "ok",
-      "count": 25,
-      "fetched": 25
+      "count": 23,
+      "fetched": 23
     },
     {
       "id": "github",
       "name": "GitHub",
       "status": "ok",
-      "count": 14,
-      "fetched": 14
+      "count": 15,
+      "fetched": 15
     },
     {
       "id": "reddit",
@@ -39,14 +39,14 @@
       "name": "Lemmy: programmer_humor",
       "status": "ok",
       "count": 2,
-      "fetched": 15
+      "fetched": 16
     },
     {
       "id": "lemmy-tech",
       "name": "Lemmy: technology",
       "status": "ok",
-      "count": 10,
-      "fetched": 23
+      "count": 12,
+      "fetched": 24
     },
     {
       "id": "lemmy-localllama",
@@ -141,5 +141,5 @@
     "unchecked": []
   },
   "itemCount": 150,
-  "durationSeconds": 11
+  "durationSeconds": 20
 }
