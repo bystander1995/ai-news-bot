@@ -1,33 +1,33 @@
 {
-  "ranAt": "2026-12-20T22:02:13.437Z",
+  "ranAt": "2026-12-21T01:49:41.729Z",
   "sources": [
     {
       "id": "hackernews",
       "name": "Hacker News",
       "status": "ok",
-      "count": 22,
-      "fetched": 71
+      "count": 24,
+      "fetched": 75
     },
     {
       "id": "show-hn",
       "name": "Show HN",
       "status": "ok",
-      "count": 15,
-      "fetched": 52
+      "count": 14,
+      "fetched": 49
     },
     {
       "id": "devto",
       "name": "DEV Community",
       "status": "ok",
-      "count": 22,
-      "fetched": 22
+      "count": 21,
+      "fetched": 21
     },
     {
       "id": "github",
       "name": "GitHub",
       "status": "ok",
-      "count": 14,
-      "fetched": 14
+      "count": 15,
+      "fetched": 15
     },
     {
       "id": "reddit",
@@ -39,28 +39,28 @@
       "name": "Lemmy: programmer_humor",
       "status": "ok",
       "count": 2,
-      "fetched": 12
+      "fetched": 13
     },
     {
       "id": "lemmy-tech",
       "name": "Lemmy: technology",
       "status": "ok",
-      "count": 14,
-      "fetched": 20
+      "count": 13,
+      "fetched": 21
     },
     {
       "id": "lemmy-localllama",
       "name": "Lemmy: LocalLLaMA",
       "status": "ok",
-      "count": 2,
-      "fetched": 2
+      "count": 1,
+      "fetched": 1
     },
     {
       "id": "openai",
       "name": "OpenAI",
       "status": "ok",
-      "count": 20,
-      "fetched": 20
+      "count": 19,
+      "fetched": 19
     },
     {
       "id": "deepmind",
@@ -106,8 +106,8 @@
       "id": "simonwillison",
       "name": "Simon Willison",
       "status": "ok",
-      "count": 1,
-      "fetched": 1
+      "count": 0,
+      "fetched": 0
     },
     {
       "id": "anthropic",
@@ -141,5 +141,5 @@
     "unchecked": []
   },
   "itemCount": 150,
-  "durationSeconds": 30
+  "durationSeconds": 13
 }
