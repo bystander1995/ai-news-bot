@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T01:49:41.729Z",
+  "updated": "2026-12-21T04:17:29.234Z",
   "terms": [
     {
       "term": "GGUF",
@@ -13,8 +13,8 @@
       "term": "ML",
       "count": 2,
       "example": {
-        "title": "ML News – Hacker News for machine learning related content",
-        "url": "https://mlnews.fyi/"
+        "title": "Anthropic designed Rattle to prevent ML research",
+        "url": "https://twitter.com/macintogdev/status/2134722652149358923"
       }
     },
     {

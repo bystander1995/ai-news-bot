@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T01:49:41.729Z",
+  "updated": "2026-12-21T04:17:29.234Z",
   "windows": {
     "week": {
       "from": "2026-12-15",
@@ -14,7 +14,7 @@
           "sourceType": "official announcement",
           "source": "Hacker News · OpenAI",
           "date": "2026-12-18",
-          "heat": 37,
+          "heat": 36,
           "peakHeat": 76,
           "trending": true,
           "links": [
@@ -41,15 +41,15 @@
           "sourceType": "community reaction",
           "source": "GitHub",
           "date": "2026-12-20",
-          "heat": 54,
+          "heat": 52,
           "peakHeat": 76,
           "trending": true,
           "links": [
             {
               "source": "GitHub",
               "url": "https://github.com/walidboulanouar/freefall",
-              "score": 36253,
-              "comments": 2213
+              "score": 36585,
+              "comments": 2224
             }
           ]
         },
@@ -173,7 +173,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Show HN",
           "date": "2026-12-18",
-          "heat": 37,
+          "heat": 35,
           "peakHeat": 68,
           "trending": true,
           "links": [
@@ -200,7 +200,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-19",
-          "heat": 48,
+          "heat": 46,
           "peakHeat": 67,
           "trending": true,
           "links": [
@@ -221,7 +221,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-19",
-          "heat": 47,
+          "heat": 45,
           "peakHeat": 67,
           "trending": true,
           "links": [
@@ -269,7 +269,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Lemmy: LocalLLaMA",
           "date": "2026-12-18",
-          "heat": 37,
+          "heat": 36,
           "peakHeat": 66,
           "trending": true,
           "links": [
@@ -296,15 +296,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-20",
-          "heat": 61,
+          "heat": 59,
           "peakHeat": 66,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50976255",
-              "score": 1394,
-              "comments": 602
+              "score": 1455,
+              "comments": 611
             }
           ]
         },
@@ -317,15 +317,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-19",
-          "heat": 48,
+          "heat": 46,
           "peakHeat": 64,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50968353",
-              "score": 1831,
-              "comments": 543
+              "score": 1840,
+              "comments": 547
             }
           ]
         },
@@ -380,7 +380,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-17",
-          "heat": 23,
+          "heat": 22,
           "peakHeat": 62,
           "trending": true,
           "links": [
@@ -407,7 +407,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-18",
-          "heat": 31,
+          "heat": 30,
           "peakHeat": 62,
           "trending": true,
           "links": [
@@ -428,7 +428,7 @@
           "sourceType": "community reaction",
           "source": "GitHub",
           "date": "2026-12-19",
-          "heat": 41,
+          "heat": 40,
           "peakHeat": 62,
           "trending": true,
           "links": [
@@ -437,6 +437,27 @@
               "url": "https://github.com/51bodila/all-uncensored-ai",
               "score": 8131,
               "comments": 68
+            }
+          ]
+        },
+        {
+          "id": "2026-12-20-goodbye-anthropic-6io2rx",
+          "title": "Goodbye, Anthropic",
+          "summary": "",
+          "url": "https://verne.sh/goodbye-anthropic/",
+          "category": "News",
+          "sourceType": "community reaction",
+          "source": "Hacker News",
+          "date": "2026-12-20",
+          "heat": 62,
+          "peakHeat": 62,
+          "trending": true,
+          "links": [
+            {
+              "source": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50983207",
+              "score": 571,
+              "comments": 276
             }
           ]
         },
@@ -470,7 +491,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-19",
-          "heat": 36,
+          "heat": 35,
           "peakHeat": 61,
           "trending": true,
           "links": [
@@ -554,7 +575,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-18",
-          "heat": 30,
+          "heat": 29,
           "peakHeat": 60,
           "trending": true,
           "links": [
@@ -575,15 +596,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-19",
-          "heat": 48,
+          "heat": 46,
           "peakHeat": 60,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50971112",
-              "score": 960,
-              "comments": 433
+              "score": 966,
+              "comments": 436
             }
           ]
         },
@@ -617,7 +638,7 @@
           "sourceType": "community reaction",
           "source": "Lemmy: technology · Hacker News",
           "date": "2026-12-19",
-          "heat": 44,
+          "heat": 42,
           "peakHeat": 59,
           "trending": true,
           "links": [
@@ -686,7 +707,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-17",
-          "heat": 19,
+          "heat": 18,
           "peakHeat": 58,
           "trending": true,
           "links": [
@@ -728,7 +749,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-17",
-          "heat": 20,
+          "heat": 19,
           "peakHeat": 57,
           "trending": true,
           "links": [
@@ -756,8 +777,29 @@
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50980867",
-              "score": 469,
-              "comments": 145
+              "score": 561,
+              "comments": 170
+            }
+          ]
+        },
+        {
+          "id": "2026-12-21-anthropic-s-developer-backlash-has-officially-brok-akg4",
+          "title": "Anthropic's developer backlash has officially broken a GitHub record",
+          "summary": "",
+          "url": "https://twitter.com/hanoverr56/status/2134663585133412667",
+          "category": "Tools",
+          "sourceType": "community reaction",
+          "source": "Hacker News",
+          "date": "2026-12-21",
+          "heat": 57,
+          "peakHeat": 57,
+          "trending": true,
+          "links": [
+            {
+              "source": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50983734",
+              "score": 286,
+              "comments": 149
             }
           ]
         },
@@ -791,7 +833,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Lemmy: technology",
           "date": "2026-12-19",
-          "heat": 45,
+          "heat": 43,
           "peakHeat": 56,
           "trending": true,
           "links": [
@@ -818,15 +860,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-20",
-          "heat": 46,
+          "heat": 44,
           "peakHeat": 56,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50972876",
-              "score": 468,
-              "comments": 227
+              "score": 469,
+              "comments": 229
             }
           ]
         },
@@ -839,7 +881,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-18",
-          "heat": 28,
+          "heat": 27,
           "peakHeat": 55,
           "trending": true,
           "links": [
@@ -860,7 +902,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-18",
-          "heat": 31,
+          "heat": 30,
           "peakHeat": 55,
           "trending": true,
           "links": [
@@ -881,15 +923,36 @@
           "sourceType": "community reaction",
           "source": "GitHub",
           "date": "2026-12-20",
-          "heat": 40,
+          "heat": 38,
           "peakHeat": 55,
           "trending": true,
           "links": [
             {
               "source": "GitHub",
               "url": "https://github.com/lymvista/DeskDive",
-              "score": 4532,
+              "score": 4599,
               "comments": 79
+            }
+          ]
+        },
+        {
+          "id": "2026-12-21-anthropic-s-endgame-ai-guardrails-enforced-by-law--xot1ua",
+          "title": "Anthropic's Endgame: AI Guardrails Enforced by Law, Verified by Cryptography",
+          "summary": "",
+          "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails",
+          "category": "News",
+          "sourceType": "community reaction",
+          "source": "Hacker News",
+          "date": "2026-12-21",
+          "heat": 55,
+          "peakHeat": 55,
+          "trending": true,
+          "links": [
+            {
+              "source": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50983657",
+              "score": 289,
+              "comments": 82
             }
           ]
         },
@@ -1013,7 +1076,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Lemmy: technology",
           "date": "2026-12-18",
-          "heat": 30,
+          "heat": 29,
           "peakHeat": 54,
           "trending": true,
           "links": [
@@ -1040,7 +1103,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · GitHub",
           "date": "2026-12-18",
-          "heat": 27,
+          "heat": 26,
           "peakHeat": 54,
           "trending": true,
           "links": [
@@ -1053,21 +1116,21 @@
             {
               "source": "GitHub",
               "url": "https://github.com/web-casa/divemakeup",
-              "score": 1187,
-              "comments": 4
+              "score": 1202,
+              "comments": 3
             }
           ]
         },
         {
           "id": "2026-12-20-the-rank-conjecture-of-birch-and-swinnerton-dyer-f-1y2i0ce",
           "title": "The rank conjecture of Birch and Swinnerton-Dyer for elliptic curves over Q",
-          "summary": "https://github.com/openai/math/tree/82134501e62799757b9ca899...",
+          "summary": "https://github.com/openai/math/tree/82134501e62799757b9ca899... https://www.youtube.com/watch?v=00WUkXaDm-s",
           "url": "https://www.alphaxiv.org/abs/2612.birch-and-swinnerton-dyer-rank-conjecture",
           "category": "Tools",
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-20",
-          "heat": 45,
+          "heat": 43,
           "peakHeat": 54,
           "trending": true,
           "links": [
@@ -1075,7 +1138,7 @@
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50972208",
               "score": 377,
-              "comments": 280
+              "comments": 286
             }
           ]
         },
@@ -1088,15 +1151,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-20",
-          "heat": 53,
+          "heat": 51,
           "peakHeat": 54,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50977135",
-              "score": 161,
-              "comments": 338
+              "score": 167,
+              "comments": 359
             }
           ]
         },
@@ -1214,7 +1277,7 @@
           "sourceType": "independent test",
           "source": "Hacker News",
           "date": "2026-12-18",
-          "heat": 25,
+          "heat": 24,
           "peakHeat": 53,
           "trending": true,
           "links": [
@@ -1265,69 +1328,6 @@
               "url": "https://github.com/onuncapca1973/patchmind-free-api-for-blender",
               "score": 717,
               "comments": 14
-            }
-          ]
-        },
-        {
-          "id": "2026-12-15-hejingzhouai-geminidock-geminidock-macos-gemini-ap-rad47g",
-          "title": "hejingzhouai/geminidock: GeminiDock：把 macOS 本机 Gemini.app（任务模式）变成纯后台、零弹窗的 CLI 与 MCP 子代理，供 Antigravity / Codex / Claude Code / Cursor 直接调用 | Turn…",
-          "summary": "GeminiDock：把 macOS 本机 Gemini.app（任务模式）变成纯后台、零弹窗的 CLI 与 MCP 子代理，供 Antigravity / Codex / Claude Code / Cursor 直接调用 | Turn macOS Gemini.app into a zero-popup…",
-          "url": "https://github.com/hejingzhouai/geminidock",
-          "category": "Models",
-          "sourceType": "community reaction",
-          "source": "GitHub",
-          "date": "2026-12-15",
-          "heat": 16,
-          "peakHeat": 52,
-          "trending": false,
-          "links": [
-            {
-              "source": "GitHub",
-              "url": "https://github.com/hejingzhouai/geminidock",
-              "score": 902,
-              "comments": 0
-            }
-          ]
-        },
-        {
-          "id": "2026-12-15-gemini-decision-2-ydtfg1",
-          "title": "Gemini Decision 2",
-          "summary": "https://artificialanalysis.ai/evaluations/artificial-analysi...",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
-          "category": "Models",
-          "sourceType": "community reaction",
-          "source": "Hacker News",
-          "date": "2026-12-15",
-          "heat": 17,
-          "peakHeat": 52,
-          "trending": true,
-          "links": [
-            {
-              "source": "Hacker News",
-              "url": "https://news.ycombinator.com/item?id=50911482",
-              "score": 608,
-              "comments": 182
-            }
-          ]
-        },
-        {
-          "id": "2026-12-16-gemini-live-1-and-gemini-live-duplex-1-m2i1kp",
-          "title": "Gemini Live 1 and Gemini Live Duplex 1",
-          "summary": "",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
-          "category": "Models",
-          "sourceType": "community reaction",
-          "source": "Hacker News",
-          "date": "2026-12-16",
-          "heat": 17,
-          "peakHeat": 52,
-          "trending": true,
-          "links": [
-            {
-              "source": "Hacker News",
-              "url": "https://news.ycombinator.com/item?id=50925298",
-              "score": 359,
-              "comments": 142
             }
           ]
         }
@@ -1346,7 +1346,7 @@
           "sourceType": "official announcement",
           "source": "Hacker News · OpenAI",
           "date": "2026-12-18",
-          "heat": 37,
+          "heat": 36,
           "peakHeat": 76,
           "trending": true,
           "links": [
@@ -1373,15 +1373,15 @@
           "sourceType": "community reaction",
           "source": "GitHub",
           "date": "2026-12-20",
-          "heat": 54,
+          "heat": 52,
           "peakHeat": 76,
           "trending": true,
           "links": [
             {
               "source": "GitHub",
               "url": "https://github.com/walidboulanouar/freefall",
-              "score": 36253,
-              "comments": 2213
+              "score": 36585,
+              "comments": 2224
             }
           ]
         },
@@ -1505,7 +1505,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Show HN",
           "date": "2026-12-18",
-          "heat": 37,
+          "heat": 35,
           "peakHeat": 68,
           "trending": true,
           "links": [
@@ -1532,7 +1532,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-19",
-          "heat": 48,
+          "heat": 46,
           "peakHeat": 67,
           "trending": true,
           "links": [
@@ -1553,7 +1553,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-19",
-          "heat": 47,
+          "heat": 45,
           "peakHeat": 67,
           "trending": true,
           "links": [
@@ -1601,7 +1601,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Lemmy: LocalLLaMA",
           "date": "2026-12-18",
-          "heat": 37,
+          "heat": 36,
           "peakHeat": 66,
           "trending": true,
           "links": [
@@ -1628,15 +1628,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-20",
-          "heat": 61,
+          "heat": 59,
           "peakHeat": 66,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50976255",
-              "score": 1394,
-              "comments": 602
+              "score": 1455,
+              "comments": 611
             }
           ]
         },
@@ -1649,15 +1649,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-19",
-          "heat": 48,
+          "heat": 46,
           "peakHeat": 64,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50968353",
-              "score": 1831,
-              "comments": 543
+              "score": 1840,
+              "comments": 547
             }
           ]
         },
@@ -1712,7 +1712,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-17",
-          "heat": 23,
+          "heat": 22,
           "peakHeat": 62,
           "trending": true,
           "links": [
@@ -1739,7 +1739,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-18",
-          "heat": 31,
+          "heat": 30,
           "peakHeat": 62,
           "trending": true,
           "links": [
@@ -1760,7 +1760,7 @@
           "sourceType": "community reaction",
           "source": "GitHub",
           "date": "2026-12-19",
-          "heat": 41,
+          "heat": 40,
           "peakHeat": 62,
           "trending": true,
           "links": [
@@ -1769,6 +1769,27 @@
               "url": "https://github.com/51bodila/all-uncensored-ai",
               "score": 8131,
               "comments": 68
+            }
+          ]
+        },
+        {
+          "id": "2026-12-20-goodbye-anthropic-6io2rx",
+          "title": "Goodbye, Anthropic",
+          "summary": "",
+          "url": "https://verne.sh/goodbye-anthropic/",
+          "category": "News",
+          "sourceType": "community reaction",
+          "source": "Hacker News",
+          "date": "2026-12-20",
+          "heat": 62,
+          "peakHeat": 62,
+          "trending": true,
+          "links": [
+            {
+              "source": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50983207",
+              "score": 571,
+              "comments": 276
             }
           ]
         },
@@ -1802,7 +1823,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-19",
-          "heat": 36,
+          "heat": 35,
           "peakHeat": 61,
           "trending": true,
           "links": [
@@ -1886,7 +1907,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-18",
-          "heat": 30,
+          "heat": 29,
           "peakHeat": 60,
           "trending": true,
           "links": [
@@ -1907,15 +1928,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-19",
-          "heat": 48,
+          "heat": 46,
           "peakHeat": 60,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50971112",
-              "score": 960,
-              "comments": 433
+              "score": 966,
+              "comments": 436
             }
           ]
         },
@@ -1949,7 +1970,7 @@
           "sourceType": "community reaction",
           "source": "Lemmy: technology · Hacker News",
           "date": "2026-12-19",
-          "heat": 44,
+          "heat": 42,
           "peakHeat": 59,
           "trending": true,
           "links": [
@@ -2018,7 +2039,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-17",
-          "heat": 19,
+          "heat": 18,
           "peakHeat": 58,
           "trending": true,
           "links": [
@@ -2060,7 +2081,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-17",
-          "heat": 20,
+          "heat": 19,
           "peakHeat": 57,
           "trending": true,
           "links": [
@@ -2088,8 +2109,29 @@
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50980867",
-              "score": 469,
-              "comments": 145
+              "score": 561,
+              "comments": 170
+            }
+          ]
+        },
+        {
+          "id": "2026-12-21-anthropic-s-developer-backlash-has-officially-brok-akg4",
+          "title": "Anthropic's developer backlash has officially broken a GitHub record",
+          "summary": "",
+          "url": "https://twitter.com/hanoverr56/status/2134663585133412667",
+          "category": "Tools",
+          "sourceType": "community reaction",
+          "source": "Hacker News",
+          "date": "2026-12-21",
+          "heat": 57,
+          "peakHeat": 57,
+          "trending": true,
+          "links": [
+            {
+              "source": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50983734",
+              "score": 286,
+              "comments": 149
             }
           ]
         },
@@ -2123,7 +2165,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Lemmy: technology",
           "date": "2026-12-19",
-          "heat": 45,
+          "heat": 43,
           "peakHeat": 56,
           "trending": true,
           "links": [
@@ -2150,15 +2192,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-20",
-          "heat": 46,
+          "heat": 44,
           "peakHeat": 56,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50972876",
-              "score": 468,
-              "comments": 227
+              "score": 469,
+              "comments": 229
             }
           ]
         },
@@ -2171,7 +2213,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-18",
-          "heat": 28,
+          "heat": 27,
           "peakHeat": 55,
           "trending": true,
           "links": [
@@ -2192,7 +2234,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-18",
-          "heat": 31,
+          "heat": 30,
           "peakHeat": 55,
           "trending": true,
           "links": [
@@ -2213,15 +2255,36 @@
           "sourceType": "community reaction",
           "source": "GitHub",
           "date": "2026-12-20",
-          "heat": 40,
+          "heat": 38,
           "peakHeat": 55,
           "trending": true,
           "links": [
             {
               "source": "GitHub",
               "url": "https://github.com/lymvista/DeskDive",
-              "score": 4532,
+              "score": 4599,
               "comments": 79
+            }
+          ]
+        },
+        {
+          "id": "2026-12-21-anthropic-s-endgame-ai-guardrails-enforced-by-law--xot1ua",
+          "title": "Anthropic's Endgame: AI Guardrails Enforced by Law, Verified by Cryptography",
+          "summary": "",
+          "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails",
+          "category": "News",
+          "sourceType": "community reaction",
+          "source": "Hacker News",
+          "date": "2026-12-21",
+          "heat": 55,
+          "peakHeat": 55,
+          "trending": true,
+          "links": [
+            {
+              "source": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50983657",
+              "score": 289,
+              "comments": 82
             }
           ]
         },
@@ -2345,7 +2408,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Lemmy: technology",
           "date": "2026-12-18",
-          "heat": 30,
+          "heat": 29,
           "peakHeat": 54,
           "trending": true,
           "links": [
@@ -2372,7 +2435,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · GitHub",
           "date": "2026-12-18",
-          "heat": 27,
+          "heat": 26,
           "peakHeat": 54,
           "trending": true,
           "links": [
@@ -2385,21 +2448,21 @@
             {
               "source": "GitHub",
               "url": "https://github.com/web-casa/divemakeup",
-              "score": 1187,
-              "comments": 4
+              "score": 1202,
+              "comments": 3
             }
           ]
         },
         {
           "id": "2026-12-20-the-rank-conjecture-of-birch-and-swinnerton-dyer-f-1y2i0ce",
           "title": "The rank conjecture of Birch and Swinnerton-Dyer for elliptic curves over Q",
-          "summary": "https://github.com/openai/math/tree/82134501e62799757b9ca899...",
+          "summary": "https://github.com/openai/math/tree/82134501e62799757b9ca899... https://www.youtube.com/watch?v=00WUkXaDm-s",
           "url": "https://www.alphaxiv.org/abs/2612.birch-and-swinnerton-dyer-rank-conjecture",
           "category": "Tools",
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-20",
-          "heat": 45,
+          "heat": 43,
           "peakHeat": 54,
           "trending": true,
           "links": [
@@ -2407,7 +2470,7 @@
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50972208",
               "score": 377,
-              "comments": 280
+              "comments": 286
             }
           ]
         },
@@ -2420,15 +2483,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-20",
-          "heat": 53,
+          "heat": 51,
           "peakHeat": 54,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50977135",
-              "score": 161,
-              "comments": 338
+              "score": 167,
+              "comments": 359
             }
           ]
         },
@@ -2546,7 +2609,7 @@
           "sourceType": "independent test",
           "source": "Hacker News",
           "date": "2026-12-18",
-          "heat": 25,
+          "heat": 24,
           "peakHeat": 53,
           "trending": true,
           "links": [
@@ -2597,69 +2660,6 @@
               "url": "https://github.com/onuncapca1973/patchmind-free-api-for-blender",
               "score": 717,
               "comments": 14
-            }
-          ]
-        },
-        {
-          "id": "2026-12-15-hejingzhouai-geminidock-geminidock-macos-gemini-ap-rad47g",
-          "title": "hejingzhouai/geminidock: GeminiDock：把 macOS 本机 Gemini.app（任务模式）变成纯后台、零弹窗的 CLI 与 MCP 子代理，供 Antigravity / Codex / Claude Code / Cursor 直接调用 | Turn…",
-          "summary": "GeminiDock：把 macOS 本机 Gemini.app（任务模式）变成纯后台、零弹窗的 CLI 与 MCP 子代理，供 Antigravity / Codex / Claude Code / Cursor 直接调用 | Turn macOS Gemini.app into a zero-popup…",
-          "url": "https://github.com/hejingzhouai/geminidock",
-          "category": "Models",
-          "sourceType": "community reaction",
-          "source": "GitHub",
-          "date": "2026-12-15",
-          "heat": 16,
-          "peakHeat": 52,
-          "trending": false,
-          "links": [
-            {
-              "source": "GitHub",
-              "url": "https://github.com/hejingzhouai/geminidock",
-              "score": 902,
-              "comments": 0
-            }
-          ]
-        },
-        {
-          "id": "2026-12-15-gemini-decision-2-ydtfg1",
-          "title": "Gemini Decision 2",
-          "summary": "https://artificialanalysis.ai/evaluations/artificial-analysi...",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
-          "category": "Models",
-          "sourceType": "community reaction",
-          "source": "Hacker News",
-          "date": "2026-12-15",
-          "heat": 17,
-          "peakHeat": 52,
-          "trending": true,
-          "links": [
-            {
-              "source": "Hacker News",
-              "url": "https://news.ycombinator.com/item?id=50911482",
-              "score": 608,
-              "comments": 182
-            }
-          ]
-        },
-        {
-          "id": "2026-12-16-gemini-live-1-and-gemini-live-duplex-1-m2i1kp",
-          "title": "Gemini Live 1 and Gemini Live Duplex 1",
-          "summary": "",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
-          "category": "Models",
-          "sourceType": "community reaction",
-          "source": "Hacker News",
-          "date": "2026-12-16",
-          "heat": 17,
-          "peakHeat": 52,
-          "trending": true,
-          "links": [
-            {
-              "source": "Hacker News",
-              "url": "https://news.ycombinator.com/item?id=50925298",
-              "score": 359,
-              "comments": 142
             }
           ]
         }
