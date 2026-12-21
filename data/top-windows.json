@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T04:17:29.234Z",
+  "updated": "2026-12-21T07:48:03.226Z",
   "windows": {
     "week": {
       "from": "2026-12-15",
@@ -14,7 +14,7 @@
           "sourceType": "official announcement",
           "source": "Hacker News · OpenAI",
           "date": "2026-12-18",
-          "heat": 36,
+          "heat": 34,
           "peakHeat": 76,
           "trending": true,
           "links": [
@@ -41,15 +41,15 @@
           "sourceType": "community reaction",
           "source": "GitHub",
           "date": "2026-12-20",
-          "heat": 52,
+          "heat": 50,
           "peakHeat": 76,
           "trending": true,
           "links": [
             {
               "source": "GitHub",
               "url": "https://github.com/walidboulanouar/freefall",
-              "score": 36585,
-              "comments": 2224
+              "score": 37014,
+              "comments": 2237
             }
           ]
         },
@@ -173,7 +173,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Show HN",
           "date": "2026-12-18",
-          "heat": 35,
+          "heat": 34,
           "peakHeat": 68,
           "trending": true,
           "links": [
@@ -200,7 +200,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-19",
-          "heat": 46,
+          "heat": 44,
           "peakHeat": 67,
           "trending": true,
           "links": [
@@ -221,7 +221,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-19",
-          "heat": 45,
+          "heat": 43,
           "peakHeat": 67,
           "trending": true,
           "links": [
@@ -269,7 +269,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Lemmy: LocalLLaMA",
           "date": "2026-12-18",
-          "heat": 36,
+          "heat": 34,
           "peakHeat": 66,
           "trending": true,
           "links": [
@@ -296,15 +296,36 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-20",
-          "heat": 59,
+          "heat": 57,
           "peakHeat": 66,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50976255",
-              "score": 1455,
-              "comments": 611
+              "score": 1529,
+              "comments": 617
+            }
+          ]
+        },
+        {
+          "id": "2026-12-20-goodbye-anthropic-6io2rx",
+          "title": "Goodbye, Anthropic",
+          "summary": "",
+          "url": "https://verne.sh/goodbye-anthropic/",
+          "category": "News",
+          "sourceType": "community reaction",
+          "source": "Hacker News",
+          "date": "2026-12-20",
+          "heat": 65,
+          "peakHeat": 65,
+          "trending": true,
+          "links": [
+            {
+              "source": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50983207",
+              "score": 1194,
+              "comments": 580
             }
           ]
         },
@@ -317,7 +338,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-19",
-          "heat": 46,
+          "heat": 44,
           "peakHeat": 64,
           "trending": true,
           "links": [
@@ -380,7 +401,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-17",
-          "heat": 22,
+          "heat": 21,
           "peakHeat": 62,
           "trending": true,
           "links": [
@@ -407,7 +428,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-18",
-          "heat": 30,
+          "heat": 29,
           "peakHeat": 62,
           "trending": true,
           "links": [
@@ -428,7 +449,7 @@
           "sourceType": "community reaction",
           "source": "GitHub",
           "date": "2026-12-19",
-          "heat": 40,
+          "heat": 38,
           "peakHeat": 62,
           "trending": true,
           "links": [
@@ -441,23 +462,29 @@
           ]
         },
         {
-          "id": "2026-12-20-goodbye-anthropic-6io2rx",
-          "title": "Goodbye, Anthropic",
+          "id": "2026-12-21-openai-halts-ai-experiment-after-agents-begin-purs-1lwrnp",
+          "title": "OpenAI halts AI experiment after agents begin pursuing own goals",
           "summary": "",
-          "url": "https://verne.sh/goodbye-anthropic/",
+          "url": "https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/",
           "category": "News",
           "sourceType": "community reaction",
-          "source": "Hacker News",
-          "date": "2026-12-20",
+          "source": "Hacker News · Lemmy: technology",
+          "date": "2026-12-21",
           "heat": 62,
           "peakHeat": 62,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
-              "url": "https://news.ycombinator.com/item?id=50983207",
-              "score": 571,
-              "comments": 276
+              "url": "https://news.ycombinator.com/item?id=50984133",
+              "score": 169,
+              "comments": 102
+            },
+            {
+              "source": "Lemmy: technology",
+              "url": "https://lemmy.world/post/55986084",
+              "score": 10,
+              "comments": 7
             }
           ]
         },
@@ -491,7 +518,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-19",
-          "heat": 35,
+          "heat": 33,
           "peakHeat": 61,
           "trending": true,
           "links": [
@@ -575,7 +602,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-18",
-          "heat": 29,
+          "heat": 28,
           "peakHeat": 60,
           "trending": true,
           "links": [
@@ -596,15 +623,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-19",
-          "heat": 46,
+          "heat": 44,
           "peakHeat": 60,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50971112",
-              "score": 966,
-              "comments": 436
+              "score": 972,
+              "comments": 438
             }
           ]
         },
@@ -617,7 +644,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-17",
-          "heat": 21,
+          "heat": 20,
           "peakHeat": 59,
           "trending": true,
           "links": [
@@ -638,7 +665,7 @@
           "sourceType": "community reaction",
           "source": "Lemmy: technology · Hacker News",
           "date": "2026-12-19",
-          "heat": 42,
+          "heat": 40,
           "peakHeat": 59,
           "trending": true,
           "links": [
@@ -652,7 +679,7 @@
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50969502",
               "score": 75,
-              "comments": 30
+              "comments": 31
             }
           ]
         },
@@ -707,7 +734,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-17",
-          "heat": 18,
+          "heat": 17,
           "peakHeat": 58,
           "trending": true,
           "links": [
@@ -716,6 +743,27 @@
               "url": "https://news.ycombinator.com/item?id=50933107",
               "score": 746,
               "comments": 348
+            }
+          ]
+        },
+        {
+          "id": "2026-12-21-anthropic-s-endgame-ai-guardrails-enforced-by-law--xot1ua",
+          "title": "Anthropic's Endgame: AI Guardrails Enforced by Law, Verified by Cryptography",
+          "summary": "",
+          "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails",
+          "category": "News",
+          "sourceType": "community reaction",
+          "source": "Hacker News",
+          "date": "2026-12-21",
+          "heat": 58,
+          "peakHeat": 58,
+          "trending": true,
+          "links": [
+            {
+              "source": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50983657",
+              "score": 546,
+              "comments": 199
             }
           ]
         },
@@ -749,7 +797,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-17",
-          "heat": 19,
+          "heat": 18,
           "peakHeat": 57,
           "trending": true,
           "links": [
@@ -770,15 +818,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-20",
-          "heat": 57,
+          "heat": 55,
           "peakHeat": 57,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50980867",
-              "score": 561,
-              "comments": 170
+              "score": 675,
+              "comments": 174
             }
           ]
         },
@@ -798,8 +846,8 @@
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50983734",
-              "score": 286,
-              "comments": 149
+              "score": 465,
+              "comments": 205
             }
           ]
         },
@@ -833,7 +881,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Lemmy: technology",
           "date": "2026-12-19",
-          "heat": 43,
+          "heat": 41,
           "peakHeat": 56,
           "trending": true,
           "links": [
@@ -846,8 +894,8 @@
             {
               "source": "Lemmy: technology",
               "url": "https://feddit.online/c/technology@lemmy.world/p/2211362/openai-and-anthropic-prioritized-winning-over-safety-former-employees-say",
-              "score": 92,
-              "comments": 2
+              "score": 97,
+              "comments": 3
             }
           ]
         },
@@ -860,15 +908,36 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-20",
-          "heat": 44,
+          "heat": 42,
           "peakHeat": 56,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50972876",
-              "score": 469,
-              "comments": 229
+              "score": 470,
+              "comments": 231
+            }
+          ]
+        },
+        {
+          "id": "2026-12-21-anthropic-to-block-claude-from-being-used-to-pretr-1cyuz8y",
+          "title": "Anthropic to block Claude from being used to pretrain new AI models",
+          "summary": "",
+          "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
+          "category": "Models",
+          "sourceType": "community reaction",
+          "source": "Hacker News",
+          "date": "2026-12-21",
+          "heat": 56,
+          "peakHeat": 56,
+          "trending": true,
+          "links": [
+            {
+              "source": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50984048",
+              "score": 453,
+              "comments": 89
             }
           ]
         },
@@ -881,7 +950,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-18",
-          "heat": 27,
+          "heat": 25,
           "peakHeat": 55,
           "trending": true,
           "links": [
@@ -902,7 +971,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-18",
-          "heat": 30,
+          "heat": 28,
           "peakHeat": 55,
           "trending": true,
           "links": [
@@ -923,36 +992,15 @@
           "sourceType": "community reaction",
           "source": "GitHub",
           "date": "2026-12-20",
-          "heat": 38,
+          "heat": 37,
           "peakHeat": 55,
           "trending": true,
           "links": [
             {
               "source": "GitHub",
               "url": "https://github.com/lymvista/DeskDive",
-              "score": 4599,
-              "comments": 79
-            }
-          ]
-        },
-        {
-          "id": "2026-12-21-anthropic-s-endgame-ai-guardrails-enforced-by-law--xot1ua",
-          "title": "Anthropic's Endgame: AI Guardrails Enforced by Law, Verified by Cryptography",
-          "summary": "",
-          "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails",
-          "category": "News",
-          "sourceType": "community reaction",
-          "source": "Hacker News",
-          "date": "2026-12-21",
-          "heat": 55,
-          "peakHeat": 55,
-          "trending": true,
-          "links": [
-            {
-              "source": "Hacker News",
-              "url": "https://news.ycombinator.com/item?id=50983657",
-              "score": 289,
-              "comments": 82
+              "score": 4657,
+              "comments": 86
             }
           ]
         },
@@ -1049,7 +1097,7 @@
           "sourceType": "community reaction",
           "source": "Show HN · Hacker News",
           "date": "2026-12-17",
-          "heat": 21,
+          "heat": 20,
           "peakHeat": 54,
           "trending": true,
           "links": [
@@ -1076,7 +1124,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Lemmy: technology",
           "date": "2026-12-18",
-          "heat": 29,
+          "heat": 27,
           "peakHeat": 54,
           "trending": true,
           "links": [
@@ -1103,7 +1151,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · GitHub",
           "date": "2026-12-18",
-          "heat": 26,
+          "heat": 25,
           "peakHeat": 54,
           "trending": true,
           "links": [
@@ -1116,8 +1164,8 @@
             {
               "source": "GitHub",
               "url": "https://github.com/web-casa/divemakeup",
-              "score": 1202,
-              "comments": 3
+              "score": 1219,
+              "comments": 5
             }
           ]
         },
@@ -1130,15 +1178,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-20",
-          "heat": 43,
+          "heat": 41,
           "peakHeat": 54,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50972208",
-              "score": 377,
-              "comments": 286
+              "score": 380,
+              "comments": 289
             }
           ]
         },
@@ -1151,15 +1199,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-20",
-          "heat": 51,
+          "heat": 49,
           "peakHeat": 54,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50977135",
-              "score": 167,
-              "comments": 359
+              "score": 173,
+              "comments": 378
             }
           ]
         },
@@ -1256,7 +1304,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-17",
-          "heat": 19,
+          "heat": 18,
           "peakHeat": 53,
           "trending": true,
           "links": [
@@ -1277,7 +1325,7 @@
           "sourceType": "independent test",
           "source": "Hacker News",
           "date": "2026-12-18",
-          "heat": 24,
+          "heat": 23,
           "peakHeat": 53,
           "trending": true,
           "links": [
@@ -1286,48 +1334,6 @@
               "url": "https://news.ycombinator.com/item?id=50948647",
               "score": 540,
               "comments": 189
-            }
-          ]
-        },
-        {
-          "id": "2026-12-15-o2eg-prompt-and-agent-engineering-a-practical-guid-16yg1nk",
-          "title": "O2eg/prompt-and-agent-engineering: A practical guide to prompt engineering and agentic software development, from writing and evaluating prompts to…",
-          "summary": "A practical guide to prompt engineering and agentic software development, from writing and evaluating prompts to guiding coding agents with specs, project…",
-          "url": "https://github.com/O2eg/prompt-and-agent-engineering",
-          "category": "Tips",
-          "sourceType": "community reaction",
-          "source": "GitHub",
-          "date": "2026-12-15",
-          "heat": 16,
-          "peakHeat": 52,
-          "trending": false,
-          "links": [
-            {
-              "source": "GitHub",
-              "url": "https://github.com/O2eg/prompt-and-agent-engineering",
-              "score": 999,
-              "comments": 0
-            }
-          ]
-        },
-        {
-          "id": "2026-12-15-onuncapca1973-patchmind-free-api-for-blender-free--v1tww8",
-          "title": "onuncapca1973/patchmind-free-api-for-blender: Free AI for Blender that edits only what you select: draw a region, pick faces or click an object to retexture,…",
-          "summary": "Free AI for Blender that edits only what you select: draw a region, pick faces or click an object to retexture, restyle, sculpt or swap it. No API key needed.…",
-          "url": "https://github.com/onuncapca1973/patchmind-free-api-for-blender",
-          "category": "Tools",
-          "sourceType": "community reaction",
-          "source": "GitHub",
-          "date": "2026-12-15",
-          "heat": 17,
-          "peakHeat": 52,
-          "trending": false,
-          "links": [
-            {
-              "source": "GitHub",
-              "url": "https://github.com/onuncapca1973/patchmind-free-api-for-blender",
-              "score": 717,
-              "comments": 14
             }
           ]
         }
@@ -1346,7 +1352,7 @@
           "sourceType": "official announcement",
           "source": "Hacker News · OpenAI",
           "date": "2026-12-18",
-          "heat": 36,
+          "heat": 34,
           "peakHeat": 76,
           "trending": true,
           "links": [
@@ -1373,15 +1379,15 @@
           "sourceType": "community reaction",
           "source": "GitHub",
           "date": "2026-12-20",
-          "heat": 52,
+          "heat": 50,
           "peakHeat": 76,
           "trending": true,
           "links": [
             {
               "source": "GitHub",
               "url": "https://github.com/walidboulanouar/freefall",
-              "score": 36585,
-              "comments": 2224
+              "score": 37014,
+              "comments": 2237
             }
           ]
         },
@@ -1505,7 +1511,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Show HN",
           "date": "2026-12-18",
-          "heat": 35,
+          "heat": 34,
           "peakHeat": 68,
           "trending": true,
           "links": [
@@ -1532,7 +1538,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-19",
-          "heat": 46,
+          "heat": 44,
           "peakHeat": 67,
           "trending": true,
           "links": [
@@ -1553,7 +1559,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-19",
-          "heat": 45,
+          "heat": 43,
           "peakHeat": 67,
           "trending": true,
           "links": [
@@ -1601,7 +1607,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Lemmy: LocalLLaMA",
           "date": "2026-12-18",
-          "heat": 36,
+          "heat": 34,
           "peakHeat": 66,
           "trending": true,
           "links": [
@@ -1628,15 +1634,36 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-20",
-          "heat": 59,
+          "heat": 57,
           "peakHeat": 66,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50976255",
-              "score": 1455,
-              "comments": 611
+              "score": 1529,
+              "comments": 617
+            }
+          ]
+        },
+        {
+          "id": "2026-12-20-goodbye-anthropic-6io2rx",
+          "title": "Goodbye, Anthropic",
+          "summary": "",
+          "url": "https://verne.sh/goodbye-anthropic/",
+          "category": "News",
+          "sourceType": "community reaction",
+          "source": "Hacker News",
+          "date": "2026-12-20",
+          "heat": 65,
+          "peakHeat": 65,
+          "trending": true,
+          "links": [
+            {
+              "source": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50983207",
+              "score": 1194,
+              "comments": 580
             }
           ]
         },
@@ -1649,7 +1676,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-19",
-          "heat": 46,
+          "heat": 44,
           "peakHeat": 64,
           "trending": true,
           "links": [
@@ -1712,7 +1739,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-17",
-          "heat": 22,
+          "heat": 21,
           "peakHeat": 62,
           "trending": true,
           "links": [
@@ -1739,7 +1766,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-18",
-          "heat": 30,
+          "heat": 29,
           "peakHeat": 62,
           "trending": true,
           "links": [
@@ -1760,7 +1787,7 @@
           "sourceType": "community reaction",
           "source": "GitHub",
           "date": "2026-12-19",
-          "heat": 40,
+          "heat": 38,
           "peakHeat": 62,
           "trending": true,
           "links": [
@@ -1773,23 +1800,29 @@
           ]
         },
         {
-          "id": "2026-12-20-goodbye-anthropic-6io2rx",
-          "title": "Goodbye, Anthropic",
+          "id": "2026-12-21-openai-halts-ai-experiment-after-agents-begin-purs-1lwrnp",
+          "title": "OpenAI halts AI experiment after agents begin pursuing own goals",
           "summary": "",
-          "url": "https://verne.sh/goodbye-anthropic/",
+          "url": "https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/",
           "category": "News",
           "sourceType": "community reaction",
-          "source": "Hacker News",
-          "date": "2026-12-20",
+          "source": "Hacker News · Lemmy: technology",
+          "date": "2026-12-21",
           "heat": 62,
           "peakHeat": 62,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
-              "url": "https://news.ycombinator.com/item?id=50983207",
-              "score": 571,
-              "comments": 276
+              "url": "https://news.ycombinator.com/item?id=50984133",
+              "score": 169,
+              "comments": 102
+            },
+            {
+              "source": "Lemmy: technology",
+              "url": "https://lemmy.world/post/55986084",
+              "score": 10,
+              "comments": 7
             }
           ]
         },
@@ -1823,7 +1856,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-19",
-          "heat": 35,
+          "heat": 33,
           "peakHeat": 61,
           "trending": true,
           "links": [
@@ -1907,7 +1940,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-18",
-          "heat": 29,
+          "heat": 28,
           "peakHeat": 60,
           "trending": true,
           "links": [
@@ -1928,15 +1961,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-19",
-          "heat": 46,
+          "heat": 44,
           "peakHeat": 60,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50971112",
-              "score": 966,
-              "comments": 436
+              "score": 972,
+              "comments": 438
             }
           ]
         },
@@ -1949,7 +1982,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-17",
-          "heat": 21,
+          "heat": 20,
           "peakHeat": 59,
           "trending": true,
           "links": [
@@ -1970,7 +2003,7 @@
           "sourceType": "community reaction",
           "source": "Lemmy: technology · Hacker News",
           "date": "2026-12-19",
-          "heat": 42,
+          "heat": 40,
           "peakHeat": 59,
           "trending": true,
           "links": [
@@ -1984,7 +2017,7 @@
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50969502",
               "score": 75,
-              "comments": 30
+              "comments": 31
             }
           ]
         },
@@ -2039,7 +2072,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-17",
-          "heat": 18,
+          "heat": 17,
           "peakHeat": 58,
           "trending": true,
           "links": [
@@ -2048,6 +2081,27 @@
               "url": "https://news.ycombinator.com/item?id=50933107",
               "score": 746,
               "comments": 348
+            }
+          ]
+        },
+        {
+          "id": "2026-12-21-anthropic-s-endgame-ai-guardrails-enforced-by-law--xot1ua",
+          "title": "Anthropic's Endgame: AI Guardrails Enforced by Law, Verified by Cryptography",
+          "summary": "",
+          "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails",
+          "category": "News",
+          "sourceType": "community reaction",
+          "source": "Hacker News",
+          "date": "2026-12-21",
+          "heat": 58,
+          "peakHeat": 58,
+          "trending": true,
+          "links": [
+            {
+              "source": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50983657",
+              "score": 546,
+              "comments": 199
             }
           ]
         },
@@ -2081,7 +2135,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-17",
-          "heat": 19,
+          "heat": 18,
           "peakHeat": 57,
           "trending": true,
           "links": [
@@ -2102,15 +2156,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-20",
-          "heat": 57,
+          "heat": 55,
           "peakHeat": 57,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50980867",
-              "score": 561,
-              "comments": 170
+              "score": 675,
+              "comments": 174
             }
           ]
         },
@@ -2130,8 +2184,8 @@
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50983734",
-              "score": 286,
-              "comments": 149
+              "score": 465,
+              "comments": 205
             }
           ]
         },
@@ -2165,7 +2219,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Lemmy: technology",
           "date": "2026-12-19",
-          "heat": 43,
+          "heat": 41,
           "peakHeat": 56,
           "trending": true,
           "links": [
@@ -2178,8 +2232,8 @@
             {
               "source": "Lemmy: technology",
               "url": "https://feddit.online/c/technology@lemmy.world/p/2211362/openai-and-anthropic-prioritized-winning-over-safety-former-employees-say",
-              "score": 92,
-              "comments": 2
+              "score": 97,
+              "comments": 3
             }
           ]
         },
@@ -2192,15 +2246,36 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-20",
-          "heat": 44,
+          "heat": 42,
           "peakHeat": 56,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50972876",
-              "score": 469,
-              "comments": 229
+              "score": 470,
+              "comments": 231
+            }
+          ]
+        },
+        {
+          "id": "2026-12-21-anthropic-to-block-claude-from-being-used-to-pretr-1cyuz8y",
+          "title": "Anthropic to block Claude from being used to pretrain new AI models",
+          "summary": "",
+          "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
+          "category": "Models",
+          "sourceType": "community reaction",
+          "source": "Hacker News",
+          "date": "2026-12-21",
+          "heat": 56,
+          "peakHeat": 56,
+          "trending": true,
+          "links": [
+            {
+              "source": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50984048",
+              "score": 453,
+              "comments": 89
             }
           ]
         },
@@ -2213,7 +2288,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-18",
-          "heat": 27,
+          "heat": 25,
           "peakHeat": 55,
           "trending": true,
           "links": [
@@ -2234,7 +2309,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-18",
-          "heat": 30,
+          "heat": 28,
           "peakHeat": 55,
           "trending": true,
           "links": [
@@ -2255,36 +2330,15 @@
           "sourceType": "community reaction",
           "source": "GitHub",
           "date": "2026-12-20",
-          "heat": 38,
+          "heat": 37,
           "peakHeat": 55,
           "trending": true,
           "links": [
             {
               "source": "GitHub",
               "url": "https://github.com/lymvista/DeskDive",
-              "score": 4599,
-              "comments": 79
-            }
-          ]
-        },
-        {
-          "id": "2026-12-21-anthropic-s-endgame-ai-guardrails-enforced-by-law--xot1ua",
-          "title": "Anthropic's Endgame: AI Guardrails Enforced by Law, Verified by Cryptography",
-          "summary": "",
-          "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails",
-          "category": "News",
-          "sourceType": "community reaction",
-          "source": "Hacker News",
-          "date": "2026-12-21",
-          "heat": 55,
-          "peakHeat": 55,
-          "trending": true,
-          "links": [
-            {
-              "source": "Hacker News",
-              "url": "https://news.ycombinator.com/item?id=50983657",
-              "score": 289,
-              "comments": 82
+              "score": 4657,
+              "comments": 86
             }
           ]
         },
@@ -2381,7 +2435,7 @@
           "sourceType": "community reaction",
           "source": "Show HN · Hacker News",
           "date": "2026-12-17",
-          "heat": 21,
+          "heat": 20,
           "peakHeat": 54,
           "trending": true,
           "links": [
@@ -2408,7 +2462,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Lemmy: technology",
           "date": "2026-12-18",
-          "heat": 29,
+          "heat": 27,
           "peakHeat": 54,
           "trending": true,
           "links": [
@@ -2435,7 +2489,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · GitHub",
           "date": "2026-12-18",
-          "heat": 26,
+          "heat": 25,
           "peakHeat": 54,
           "trending": true,
           "links": [
@@ -2448,8 +2502,8 @@
             {
               "source": "GitHub",
               "url": "https://github.com/web-casa/divemakeup",
-              "score": 1202,
-              "comments": 3
+              "score": 1219,
+              "comments": 5
             }
           ]
         },
@@ -2462,15 +2516,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-20",
-          "heat": 43,
+          "heat": 41,
           "peakHeat": 54,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50972208",
-              "score": 377,
-              "comments": 286
+              "score": 380,
+              "comments": 289
             }
           ]
         },
@@ -2483,15 +2537,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-20",
-          "heat": 51,
+          "heat": 49,
           "peakHeat": 54,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=50977135",
-              "score": 167,
-              "comments": 359
+              "score": 173,
+              "comments": 378
             }
           ]
         },
@@ -2588,7 +2642,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-17",
-          "heat": 19,
+          "heat": 18,
           "peakHeat": 53,
           "trending": true,
           "links": [
@@ -2609,7 +2663,7 @@
           "sourceType": "independent test",
           "source": "Hacker News",
           "date": "2026-12-18",
-          "heat": 24,
+          "heat": 23,
           "peakHeat": 53,
           "trending": true,
           "links": [
@@ -2618,48 +2672,6 @@
               "url": "https://news.ycombinator.com/item?id=50948647",
               "score": 540,
               "comments": 189
-            }
-          ]
-        },
-        {
-          "id": "2026-12-15-o2eg-prompt-and-agent-engineering-a-practical-guid-16yg1nk",
-          "title": "O2eg/prompt-and-agent-engineering: A practical guide to prompt engineering and agentic software development, from writing and evaluating prompts to…",
-          "summary": "A practical guide to prompt engineering and agentic software development, from writing and evaluating prompts to guiding coding agents with specs, project…",
-          "url": "https://github.com/O2eg/prompt-and-agent-engineering",
-          "category": "Tips",
-          "sourceType": "community reaction",
-          "source": "GitHub",
-          "date": "2026-12-15",
-          "heat": 16,
-          "peakHeat": 52,
-          "trending": false,
-          "links": [
-            {
-              "source": "GitHub",
-              "url": "https://github.com/O2eg/prompt-and-agent-engineering",
-              "score": 999,
-              "comments": 0
-            }
-          ]
-        },
-        {
-          "id": "2026-12-15-onuncapca1973-patchmind-free-api-for-blender-free--v1tww8",
-          "title": "onuncapca1973/patchmind-free-api-for-blender: Free AI for Blender that edits only what you select: draw a region, pick faces or click an object to retexture,…",
-          "summary": "Free AI for Blender that edits only what you select: draw a region, pick faces or click an object to retexture, restyle, sculpt or swap it. No API key needed.…",
-          "url": "https://github.com/onuncapca1973/patchmind-free-api-for-blender",
-          "category": "Tools",
-          "sourceType": "community reaction",
-          "source": "GitHub",
-          "date": "2026-12-15",
-          "heat": 17,
-          "peakHeat": 52,
-          "trending": false,
-          "links": [
-            {
-              "source": "GitHub",
-              "url": "https://github.com/onuncapca1973/patchmind-free-api-for-blender",
-              "score": 717,
-              "comments": 14
             }
           ]
         }
