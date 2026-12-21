@@ -1,33 +1,33 @@
 {
-  "ranAt": "2026-12-21T16:07:03.091Z",
+  "ranAt": "2026-12-21T19:12:46.902Z",
   "sources": [
     {
       "id": "hackernews",
       "name": "Hacker News",
       "status": "ok",
-      "count": 23,
-      "fetched": 65
+      "count": 26,
+      "fetched": 76
     },
     {
       "id": "show-hn",
       "name": "Show HN",
       "status": "ok",
       "count": 11,
-      "fetched": 46
+      "fetched": 41
     },
     {
       "id": "devto",
       "name": "DEV Community",
       "status": "ok",
-      "count": 19,
-      "fetched": 19
+      "count": 20,
+      "fetched": 20
     },
     {
       "id": "github",
       "name": "GitHub",
       "status": "ok",
-      "count": 15,
-      "fetched": 15
+      "count": 16,
+      "fetched": 16
     },
     {
       "id": "reddit",
@@ -39,14 +39,14 @@
       "name": "Lemmy: programmer_humor",
       "status": "ok",
       "count": 2,
-      "fetched": 14
+      "fetched": 13
     },
     {
       "id": "lemmy-tech",
       "name": "Lemmy: technology",
       "status": "ok",
-      "count": 9,
-      "fetched": 16
+      "count": 10,
+      "fetched": 18
     },
     {
       "id": "lemmy-localllama",
@@ -59,8 +59,8 @@
       "id": "openai",
       "name": "OpenAI",
       "status": "ok",
-      "count": 20,
-      "fetched": 20
+      "count": 19,
+      "fetched": 19
     },
     {
       "id": "deepmind",
@@ -80,22 +80,22 @@
       "id": "huggingface",
       "name": "Hugging Face",
       "status": "ok",
-      "count": 12,
-      "fetched": 12
+      "count": 13,
+      "fetched": 13
     },
     {
       "id": "microsoft-research",
       "name": "Microsoft Research",
       "status": "ok",
-      "count": 1,
-      "fetched": 1
+      "count": 0,
+      "fetched": 0
     },
     {
       "id": "nvidia",
       "name": "NVIDIA Blog",
       "status": "ok",
-      "count": 2,
-      "fetched": 2
+      "count": 1,
+      "fetched": 1
     },
     {
       "id": "aws-ml",
@@ -132,7 +132,7 @@
     "requests": 1,
     "reason": "GitHub Models replied \"OK\" instead of an AI answer: it may not be switched on for this account or repository"
   },
-  "glossaryCandidates": 4,
+  "glossaryCandidates": 5,
   "tracker": {
     "status": "ok",
     "rows": 13,
@@ -141,5 +141,5 @@
     "unchecked": []
   },
   "itemCount": 150,
-  "durationSeconds": 17
+  "durationSeconds": 13
 }
