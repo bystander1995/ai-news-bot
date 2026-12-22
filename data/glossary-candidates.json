@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T16:08:16.231Z",
+  "updated": "2026-12-22T19:16:57.117Z",
   "terms": [
     {
       "term": "RTX",
@@ -7,14 +7,6 @@
       "example": {
         "title": "Open-source AI engine squeezes DeepSeek’s massive 552-billion-parameter AI onto a 12GB RTX 3060 by streaming 80% of it from an SSD — claims 6 tokens per second with just 32GB of RAM.",
         "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/open-source-ai-engine-squeezes-deepseeks-massive-552-billion-parameter-ai-onto-a-12gb-rtx-3060-by-streaming-80-percent-of-it-from-an-ssd-claims-6-tokens-per-second-with-just-32gb-of-ram"
-      }
-    },
-    {
-      "term": "ML",
-      "count": 3,
-      "example": {
-        "title": "Anthropic designed Rattle to prevent ML research",
-        "url": "https://twitter.com/macintogdev/status/2134722652149358923"
       }
     },
     {
