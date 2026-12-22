@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-22T01:29:52.118Z",
+  "updated": "2026-12-22T04:11:04.131Z",
   "terms": [
     {
       "term": "RTX",
-      "count": 5,
+      "count": 4,
       "example": {
         "title": "Open-source AI engine squeezes DeepSeek’s massive 552-billion-parameter AI onto a 12GB RTX 3060 by streaming 80% of it from an SSD — claims 6 tokens per second with just 32GB of RAM.",
         "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/open-source-ai-engine-squeezes-deepseeks-massive-552-billion-parameter-ai-onto-a-12gb-rtx-3060-by-streaming-80-percent-of-it-from-an-ssd-claims-6-tokens-per-second-with-just-32gb-of-ram"
@@ -18,27 +18,19 @@
       }
     },
     {
+      "term": "REST",
+      "count": 3,
+      "example": {
+        "title": "rustyard: Free, open-source app store and package manager for Rust apps. Includes an MCP…",
+        "url": "https://github.com/rustyardorg/rustyard"
+      }
+    },
+    {
       "term": "GGUF",
       "count": 2,
       "example": {
         "title": "The Same Strands Agent on Gemma 4, Twice as Fast on an 8 GB RTX 3050",
         "url": "https://dev.to/gde/the-same-strands-agent-on-gemma-4-twice-as-fast-on-an-8-gb-rtx-3050-4cjc"
-      }
-    },
-    {
-      "term": "GTX",
-      "count": 2,
-      "example": {
-        "title": "The Same Strands Agent on Gemma 4, Twice as Fast on an 8 GB RTX 3050",
-        "url": "https://dev.to/gde/the-same-strands-agent-on-gemma-4-twice-as-fast-on-an-8-gb-rtx-3050-4cjc"
-      }
-    },
-    {
-      "term": "REST",
-      "count": 2,
-      "example": {
-        "title": "pretrain-index: Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450…",
-        "url": "https://github.com/Sudhendra/pretrain-index"
       }
     }
   ]
