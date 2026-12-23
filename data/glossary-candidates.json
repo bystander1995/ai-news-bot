@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T16:08:06.072Z",
+  "updated": "2026-12-23T19:17:22.336Z",
   "terms": [
     {
       "term": "REST",
@@ -10,27 +10,19 @@
       }
     },
     {
-      "term": "RTX",
-      "count": 3,
-      "example": {
-        "title": "SparkDiffusion: Unified acceleration for video and streaming audio-visual generation.…",
-        "url": "https://github.com/AlibabaResearch/SparkDiffusion"
-      }
-    },
-    {
-      "term": "CPU",
-      "count": 2,
-      "example": {
-        "title": "Chotu-TTS: One-megabyte streaming text-to-speech (TTS). Runs ~100x real time on a single…",
-        "url": "https://github.com/zhu-j-faceonlive/Chotu-TTS"
-      }
-    },
-    {
       "term": "IDE",
       "count": 2,
       "example": {
         "title": "orca: orca: run a fleet of bots with your own subscription — Claude Code, Codex, Grok…",
         "url": "https://github.com/khang99kl/orca"
+      }
+    },
+    {
+      "term": "RTX",
+      "count": 2,
+      "example": {
+        "title": "SparkDiffusion: Unified acceleration for video and streaming audio-visual generation.…",
+        "url": "https://github.com/AlibabaResearch/SparkDiffusion"
       }
     }
   ]
