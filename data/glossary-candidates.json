@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T10:09:37.861Z",
+  "updated": "2026-12-23T13:26:29.660Z",
   "terms": [
     {
       "term": "CPU",
@@ -7,6 +7,14 @@
       "example": {
         "title": "Chotu-TTS: One-megabyte streaming text-to-speech (TTS). Runs ~100x real time on a single…",
         "url": "https://github.com/zhu-j-faceonlive/Chotu-TTS"
+      }
+    },
+    {
+      "term": "REST",
+      "count": 3,
+      "example": {
+        "title": "pretrain-index: Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450…",
+        "url": "https://github.com/Sudhendra/pretrain-index"
       }
     },
     {
@@ -23,22 +31,6 @@
       "example": {
         "title": "orca: orca: run a fleet of bots with your own subscription — Claude Code, Codex, Grok…",
         "url": "https://github.com/khang99kl/orca"
-      }
-    },
-    {
-      "term": "REST",
-      "count": 2,
-      "example": {
-        "title": "rustyard: Free, open-source app store and package manager for Rust apps. Includes an MCP…",
-        "url": "https://github.com/rustyardorg/rustyard"
-      }
-    },
-    {
-      "term": "VS",
-      "count": 2,
-      "example": {
-        "title": "ReptClip got a browser extension. No more Ctrl+C & Ctrl+V. 🦎",
-        "url": "https://dev.to/reptclip/reptclip-got-a-browser-extension-no-more-ctrlc-ctrlv-57ib"
       }
     }
   ]

@@ -1,19 +1,19 @@
 {
-  "ranAt": "2026-12-23T10:09:37.861Z",
+  "ranAt": "2026-12-23T13:26:29.660Z",
   "sources": [
     {
       "id": "hackernews",
       "name": "Hacker News",
       "status": "ok",
       "count": 43,
-      "fetched": 131
+      "fetched": 125
     },
     {
       "id": "show-hn",
       "name": "Show HN",
       "status": "ok",
-      "count": 14,
-      "fetched": 67
+      "count": 17,
+      "fetched": 69
     },
     {
       "id": "devto",
@@ -38,15 +38,15 @@
       "id": "lemmy-humor",
       "name": "Lemmy: programmer_humor",
       "status": "ok",
-      "count": 0,
+      "count": 1,
       "fetched": 18
     },
     {
       "id": "lemmy-tech",
       "name": "Lemmy: technology",
       "status": "ok",
-      "count": 12,
-      "fetched": 20
+      "count": 10,
+      "fetched": 18
     },
     {
       "id": "lemmy-localllama",
@@ -80,8 +80,8 @@
       "id": "huggingface",
       "name": "Hugging Face",
       "status": "ok",
-      "count": 8,
-      "fetched": 8
+      "count": 7,
+      "fetched": 7
     },
     {
       "id": "microsoft-research",
@@ -132,7 +132,7 @@
     "requests": 1,
     "reason": "GitHub Models replied \"OK\" instead of an AI answer: it may not be switched on for this account or repository"
   },
-  "glossaryCandidates": 5,
+  "glossaryCandidates": 4,
   "tracker": {
     "status": "ok",
     "rows": 13,
@@ -141,5 +141,5 @@
     "unchecked": []
   },
   "itemCount": 150,
-  "durationSeconds": 14
+  "durationSeconds": 11
 }
