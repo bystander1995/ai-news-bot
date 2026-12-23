@@ -1,6 +1,14 @@
 {
-  "updated": "2026-12-23T01:30:12.479Z",
+  "updated": "2026-12-23T04:13:12.393Z",
   "terms": [
+    {
+      "term": "REST",
+      "count": 3,
+      "example": {
+        "title": "rustyard: Free, open-source app store and package manager for Rust apps. Includes an MCP…",
+        "url": "https://github.com/rustyardorg/rustyard"
+      }
+    },
     {
       "term": "RTX",
       "count": 3,
@@ -13,8 +21,8 @@
       "term": "CPU",
       "count": 2,
       "example": {
-        "title": "Chotu-TTS: One-megabyte streaming text-to-speech (TTS). Runs ~100x real time on a single…",
-        "url": "https://github.com/zhu-j-faceonlive/Chotu-TTS"
+        "title": "One llama.cpp Commit Makes Gemma 4 E2B Read Prompts 2.59x Faster on an Intel Iris Xe",
+        "url": "https://dev.to/gde/one-llamacpp-commit-makes-gemma-4-e2b-read-prompts-259x-faster-on-an-intel-iris-xe-15g7"
       }
     },
     {
@@ -23,14 +31,6 @@
       "example": {
         "title": "orca: orca: run a fleet of bots with your own subscription — Claude Code, Codex, Grok…",
         "url": "https://github.com/khang99kl/orca"
-      }
-    },
-    {
-      "term": "REST",
-      "count": 2,
-      "example": {
-        "title": "rustyard: Free, open-source app store and package manager for Rust apps. Includes an MCP…",
-        "url": "https://github.com/rustyardorg/rustyard"
       }
     },
     {
