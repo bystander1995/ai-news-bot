@@ -1,14 +1,6 @@
 {
-  "updated": "2026-12-23T13:26:29.660Z",
+  "updated": "2026-12-23T16:08:06.072Z",
   "terms": [
-    {
-      "term": "CPU",
-      "count": 3,
-      "example": {
-        "title": "Chotu-TTS: One-megabyte streaming text-to-speech (TTS). Runs ~100x real time on a single…",
-        "url": "https://github.com/zhu-j-faceonlive/Chotu-TTS"
-      }
-    },
     {
       "term": "REST",
       "count": 3,
@@ -23,6 +15,14 @@
       "example": {
         "title": "SparkDiffusion: Unified acceleration for video and streaming audio-visual generation.…",
         "url": "https://github.com/AlibabaResearch/SparkDiffusion"
+      }
+    },
+    {
+      "term": "CPU",
+      "count": 2,
+      "example": {
+        "title": "Chotu-TTS: One-megabyte streaming text-to-speech (TTS). Runs ~100x real time on a single…",
+        "url": "https://github.com/zhu-j-faceonlive/Chotu-TTS"
       }
     },
     {
