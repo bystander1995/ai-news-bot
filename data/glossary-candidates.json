@@ -1,6 +1,14 @@
 {
-  "updated": "2026-12-23T04:13:12.393Z",
+  "updated": "2026-12-23T07:35:12.653Z",
   "terms": [
+    {
+      "term": "CPU",
+      "count": 3,
+      "example": {
+        "title": "Chotu-TTS: One-megabyte streaming text-to-speech (TTS). Runs ~100x real time on a single…",
+        "url": "https://github.com/zhu-j-faceonlive/Chotu-TTS"
+      }
+    },
     {
       "term": "REST",
       "count": 3,
@@ -11,26 +19,10 @@
     },
     {
       "term": "RTX",
-      "count": 3,
+      "count": 2,
       "example": {
         "title": "Open-source AI engine squeezes DeepSeek’s massive 552-billion-parameter AI onto a 12GB RTX 3060 by streaming 80% of it from an SSD — claims 6 tokens per second with just 32GB of RAM.",
         "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/open-source-ai-engine-squeezes-deepseeks-massive-552-billion-parameter-ai-onto-a-12gb-rtx-3060-by-streaming-80-percent-of-it-from-an-ssd-claims-6-tokens-per-second-with-just-32gb-of-ram"
-      }
-    },
-    {
-      "term": "CPU",
-      "count": 2,
-      "example": {
-        "title": "One llama.cpp Commit Makes Gemma 4 E2B Read Prompts 2.59x Faster on an Intel Iris Xe",
-        "url": "https://dev.to/gde/one-llamacpp-commit-makes-gemma-4-e2b-read-prompts-259x-faster-on-an-intel-iris-xe-15g7"
-      }
-    },
-    {
-      "term": "IDE",
-      "count": 2,
-      "example": {
-        "title": "orca: orca: run a fleet of bots with your own subscription — Claude Code, Codex, Grok…",
-        "url": "https://github.com/khang99kl/orca"
       }
     },
     {
