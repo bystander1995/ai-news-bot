@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T13:26:26.922Z",
+  "updated": "2026-12-24T16:07:13.578Z",
   "terms": [
     {
       "term": "RAM",
@@ -15,14 +15,6 @@
       "example": {
         "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
         "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html"
-      }
-    },
-    {
-      "term": "REST",
-      "count": 2,
-      "example": {
-        "title": "pretrain-index: Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450…",
-        "url": "https://github.com/Sudhendra/pretrain-index"
       }
     },
     {
