@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-24T01:29:48.343Z",
+  "updated": "2026-12-24T04:13:34.779Z",
   "terms": [
     {
-      "term": "REST",
-      "count": 3,
+      "term": "JSON",
+      "count": 2,
       "example": {
-        "title": "pretrain-index: Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450…",
-        "url": "https://github.com/Sudhendra/pretrain-index"
+        "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
+        "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html"
       }
     },
     {
@@ -15,6 +15,14 @@
       "example": {
         "title": "inferrax: Independent Rust + Metal 4.1 LLM inference and serving engine for Apple Silicon…",
         "url": "https://github.com/erfanzar/inferrax"
+      }
+    },
+    {
+      "term": "REST",
+      "count": 2,
+      "example": {
+        "title": "pretrain-index: Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450…",
+        "url": "https://github.com/Sudhendra/pretrain-index"
       }
     },
     {
