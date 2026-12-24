@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T21:57:30.571Z",
+  "updated": "2026-12-24T01:29:48.343Z",
   "terms": [
     {
       "term": "REST",
@@ -10,11 +10,11 @@
       }
     },
     {
-      "term": "IDE",
+      "term": "RAM",
       "count": 2,
       "example": {
-        "title": "orca: orca: run a fleet of bots with your own subscription — Claude Code, Codex, Grok…",
-        "url": "https://github.com/khang99kl/orca"
+        "title": "inferrax: Independent Rust + Metal 4.1 LLM inference and serving engine for Apple Silicon…",
+        "url": "https://github.com/erfanzar/inferrax"
       }
     },
     {
