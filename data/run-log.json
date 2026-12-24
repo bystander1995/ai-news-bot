@@ -1,19 +1,19 @@
 {
-  "ranAt": "2026-12-24T19:11:46.351Z",
+  "ranAt": "2026-12-24T21:56:47.011Z",
   "sources": [
     {
       "id": "hackernews",
       "name": "Hacker News",
       "status": "ok",
-      "count": 35,
-      "fetched": 101
+      "count": 36,
+      "fetched": 109
     },
     {
       "id": "show-hn",
       "name": "Show HN",
       "status": "ok",
       "count": 23,
-      "fetched": 68
+      "fetched": 69
     },
     {
       "id": "devto",
@@ -45,15 +45,15 @@
       "id": "lemmy-tech",
       "name": "Lemmy: technology",
       "status": "ok",
-      "count": 10,
-      "fetched": 21
+      "count": 9,
+      "fetched": 19
     },
     {
       "id": "lemmy-localllama",
       "name": "Lemmy: LocalLLaMA",
       "status": "ok",
-      "count": 2,
-      "fetched": 2
+      "count": 1,
+      "fetched": 1
     },
     {
       "id": "openai",
@@ -80,8 +80,8 @@
       "id": "huggingface",
       "name": "Hugging Face",
       "status": "ok",
-      "count": 4,
-      "fetched": 4
+      "count": 3,
+      "fetched": 3
     },
     {
       "id": "microsoft-research",
@@ -141,5 +141,5 @@
     "unchecked": []
   },
   "itemCount": 150,
-  "durationSeconds": 13
+  "durationSeconds": 14
 }
