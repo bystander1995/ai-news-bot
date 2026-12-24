@@ -1,26 +1,26 @@
 {
-  "ranAt": "2026-12-24T04:13:34.779Z",
+  "ranAt": "2026-12-24T07:34:29.422Z",
   "sources": [
     {
       "id": "hackernews",
       "name": "Hacker News",
       "status": "ok",
-      "count": 50,
-      "fetched": 139
+      "count": 44,
+      "fetched": 123
     },
     {
       "id": "show-hn",
       "name": "Show HN",
       "status": "ok",
       "count": 20,
-      "fetched": 69
+      "fetched": 66
     },
     {
       "id": "devto",
       "name": "DEV Community",
       "status": "ok",
-      "count": 22,
-      "fetched": 22
+      "count": 19,
+      "fetched": 19
     },
     {
       "id": "github",
@@ -141,5 +141,5 @@
     "unchecked": []
   },
   "itemCount": 150,
-  "durationSeconds": 14
+  "durationSeconds": 13
 }
