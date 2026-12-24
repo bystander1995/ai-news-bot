@@ -1,20 +1,20 @@
 {
-  "updated": "2026-12-24T07:34:29.422Z",
+  "updated": "2026-12-24T10:09:48.813Z",
   "terms": [
+    {
+      "term": "RAM",
+      "count": 3,
+      "example": {
+        "title": "inferrax: Independent Rust + Metal 4.1 LLM inference and serving engine for Apple Silicon…",
+        "url": "https://github.com/erfanzar/inferrax"
+      }
+    },
     {
       "term": "JSON",
       "count": 2,
       "example": {
         "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
         "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html"
-      }
-    },
-    {
-      "term": "RAM",
-      "count": 2,
-      "example": {
-        "title": "inferrax: Independent Rust + Metal 4.1 LLM inference and serving engine for Apple Silicon…",
-        "url": "https://github.com/erfanzar/inferrax"
       }
     },
     {
