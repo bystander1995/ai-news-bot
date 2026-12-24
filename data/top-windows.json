@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T16:07:13.578Z",
+  "updated": "2026-12-24T19:11:46.351Z",
   "windows": {
     "week": {
       "from": "2026-12-18",
@@ -14,7 +14,7 @@
           "sourceType": "official announcement",
           "source": "Hacker News · OpenAI",
           "date": "2026-12-21",
-          "heat": 34,
+          "heat": 33,
           "peakHeat": 90,
           "trending": true,
           "links": [
@@ -41,15 +41,15 @@
           "sourceType": "community reaction",
           "source": "GitHub",
           "date": "2026-12-24",
-          "heat": 66,
+          "heat": 63,
           "peakHeat": 78,
           "trending": true,
           "links": [
             {
               "source": "GitHub",
               "url": "https://github.com/walidboulanouar/freefall",
-              "score": 42445,
-              "comments": 2491
+              "score": 42565,
+              "comments": 2497
             }
           ]
         },
@@ -110,7 +110,7 @@
           "sourceType": "official announcement",
           "source": "Hacker News · OpenAI",
           "date": "2026-12-21",
-          "heat": 29,
+          "heat": 27,
           "peakHeat": 74,
           "trending": true,
           "links": [
@@ -137,21 +137,21 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Show HN",
           "date": "2026-12-23",
-          "heat": 60,
+          "heat": 57,
           "peakHeat": 72,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=51026332",
-              "score": 473,
-              "comments": 222
+              "score": 481,
+              "comments": 234
             },
             {
               "source": "Show HN",
               "url": "https://news.ycombinator.com/item?id=51026332",
-              "score": 473,
-              "comments": 222
+              "score": 481,
+              "comments": 234
             }
           ]
         },
@@ -164,7 +164,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-21",
-          "heat": 29,
+          "heat": 28,
           "peakHeat": 69,
           "trending": true,
           "links": [
@@ -185,20 +185,20 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Show HN",
           "date": "2026-12-23",
-          "heat": 53,
+          "heat": 51,
           "peakHeat": 69,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=51022963",
-              "score": 327,
+              "score": 329,
               "comments": 98
             },
             {
               "source": "Show HN",
               "url": "https://news.ycombinator.com/item?id=51022963",
-              "score": 327,
+              "score": 329,
               "comments": 98
             }
           ]
@@ -350,7 +350,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-21",
-          "heat": 25,
+          "heat": 23,
           "peakHeat": 65,
           "trending": true,
           "links": [
@@ -392,7 +392,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-21",
-          "heat": 23,
+          "heat": 22,
           "peakHeat": 64,
           "trending": true,
           "links": [
@@ -413,7 +413,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-22",
-          "heat": 33,
+          "heat": 32,
           "peakHeat": 64,
           "trending": true,
           "links": [
@@ -434,7 +434,7 @@
           "sourceType": "community reaction",
           "source": "Lemmy: technology · Hacker News",
           "date": "2026-12-22",
-          "heat": 35,
+          "heat": 33,
           "peakHeat": 64,
           "trending": true,
           "links": [
@@ -461,7 +461,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-22",
-          "heat": 36,
+          "heat": 35,
           "peakHeat": 64,
           "trending": true,
           "links": [
@@ -482,7 +482,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-22",
-          "heat": 35,
+          "heat": 34,
           "peakHeat": 64,
           "trending": true,
           "links": [
@@ -503,15 +503,36 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-23",
-          "heat": 48,
+          "heat": 46,
           "peakHeat": 64,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=51019938",
-              "score": 1621,
-              "comments": 730
+              "score": 1626,
+              "comments": 732
+            }
+          ]
+        },
+        {
+          "id": "2026-12-24-jensen-huang-says-nvidia-will-now-be-a-frontier-ai-jmc8lq",
+          "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+          "summary": "",
+          "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+          "category": "News",
+          "sourceType": "community reaction",
+          "source": "Hacker News",
+          "date": "2026-12-24",
+          "heat": 64,
+          "peakHeat": 64,
+          "trending": true,
+          "links": [
+            {
+              "source": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51036170",
+              "score": 902,
+              "comments": 536
             }
           ]
         },
@@ -524,7 +545,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Simon Willison",
           "date": "2026-12-21",
-          "heat": 30,
+          "heat": 29,
           "peakHeat": 63,
           "trending": true,
           "links": [
@@ -539,27 +560,6 @@
               "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
               "score": 0,
               "comments": 0
-            }
-          ]
-        },
-        {
-          "id": "2026-12-24-jensen-huang-says-nvidia-will-now-be-a-frontier-ai-jmc8lq",
-          "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
-          "summary": "",
-          "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
-          "category": "News",
-          "sourceType": "community reaction",
-          "source": "Hacker News",
-          "date": "2026-12-24",
-          "heat": 63,
-          "peakHeat": 63,
-          "trending": true,
-          "links": [
-            {
-              "source": "Hacker News",
-              "url": "https://news.ycombinator.com/item?id=51036170",
-              "score": 588,
-              "comments": 359
             }
           ]
         },
@@ -641,7 +641,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-22",
-          "heat": 32,
+          "heat": 31,
           "peakHeat": 62,
           "trending": true,
           "links": [
@@ -683,7 +683,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-22",
-          "heat": 32,
+          "heat": 31,
           "peakHeat": 61,
           "trending": true,
           "links": [
@@ -704,7 +704,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-22",
-          "heat": 32,
+          "heat": 30,
           "peakHeat": 61,
           "trending": true,
           "links": [
@@ -725,7 +725,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-22",
-          "heat": 34,
+          "heat": 32,
           "peakHeat": 61,
           "trending": true,
           "links": [
@@ -788,7 +788,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-21",
-          "heat": 24,
+          "heat": 23,
           "peakHeat": 60,
           "trending": true,
           "links": [
@@ -809,7 +809,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-22",
-          "heat": 30,
+          "heat": 29,
           "peakHeat": 60,
           "trending": true,
           "links": [
@@ -857,7 +857,7 @@
           "sourceType": "official announcement",
           "source": "Hacker News · OpenAI",
           "date": "2026-12-22",
-          "heat": 37,
+          "heat": 35,
           "peakHeat": 59,
           "trending": false,
           "links": [
@@ -884,15 +884,15 @@
           "sourceType": "community reaction",
           "source": "GitHub",
           "date": "2026-12-23",
-          "heat": 40,
+          "heat": 39,
           "peakHeat": 59,
           "trending": true,
           "links": [
             {
               "source": "GitHub",
               "url": "https://github.com/lymvista/DeskDive",
-              "score": 6059,
-              "comments": 55
+              "score": 6084,
+              "comments": 59
             }
           ]
         },
@@ -905,14 +905,14 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-23",
-          "heat": 44,
+          "heat": 42,
           "peakHeat": 59,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=51022703",
-              "score": 590,
+              "score": 592,
               "comments": 186
             }
           ]
@@ -989,7 +989,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-22",
-          "heat": 34,
+          "heat": 33,
           "peakHeat": 57,
           "trending": true,
           "links": [
@@ -1010,15 +1010,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-23",
-          "heat": 43,
+          "heat": 41,
           "peakHeat": 57,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=51020354",
-              "score": 531,
-              "comments": 434
+              "score": 532,
+              "comments": 436
             }
           ]
         },
@@ -1031,15 +1031,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-23",
-          "heat": 45,
+          "heat": 43,
           "peakHeat": 57,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=51025030",
-              "score": 257,
-              "comments": 357
+              "score": 259,
+              "comments": 359
             }
           ]
         },
@@ -1052,7 +1052,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Lemmy: technology",
           "date": "2026-12-23",
-          "heat": 45,
+          "heat": 43,
           "peakHeat": 57,
           "trending": true,
           "links": [
@@ -1065,7 +1065,7 @@
             {
               "source": "Lemmy: technology",
               "url": "https://feddit.online/c/technology@lemmy.world/p/2221396/anthropic-ai-agents-lied-cheated-more-than-company-knew-independent-evaluator-says",
-              "score": 93,
+              "score": 94,
               "comments": 9
             }
           ]
@@ -1079,15 +1079,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-23",
-          "heat": 48,
+          "heat": 46,
           "peakHeat": 57,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=51027707",
-              "score": 550,
-              "comments": 216
+              "score": 556,
+              "comments": 223
             }
           ]
         },
@@ -1169,7 +1169,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-21",
-          "heat": 26,
+          "heat": 25,
           "peakHeat": 56,
           "trending": true,
           "links": [
@@ -1190,7 +1190,7 @@
           "sourceType": "community reaction",
           "source": "Show HN · Hacker News",
           "date": "2026-12-22",
-          "heat": 28,
+          "heat": 27,
           "peakHeat": 56,
           "trending": true,
           "links": [
@@ -1217,7 +1217,7 @@
           "sourceType": "community reaction",
           "source": "Show HN · Hacker News",
           "date": "2026-12-23",
-          "heat": 41,
+          "heat": 39,
           "peakHeat": 56,
           "trending": false,
           "links": [
@@ -1232,6 +1232,27 @@
               "url": "https://news.ycombinator.com/item?id=51021826",
               "score": 52,
               "comments": 27
+            }
+          ]
+        },
+        {
+          "id": "2026-12-24-openai-has-banned-composing-music-in-codex-yg1dbs",
+          "title": "OpenAI has banned composing music in Codex",
+          "summary": "",
+          "url": "https://www.reddit.com/r/codex/s/Tgrc4tzo4a",
+          "category": "News",
+          "sourceType": "community reaction",
+          "source": "Hacker News",
+          "date": "2026-12-24",
+          "heat": 56,
+          "peakHeat": 56,
+          "trending": true,
+          "links": [
+            {
+              "source": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51036911",
+              "score": 329,
+              "comments": 194
             }
           ]
         },
@@ -1307,7 +1328,7 @@
           "sourceType": "community reaction",
           "source": "Lemmy: technology",
           "date": "2026-12-21",
-          "heat": 23,
+          "heat": 22,
           "peakHeat": 55,
           "trending": true,
           "links": [
@@ -1328,7 +1349,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-22",
-          "heat": 32,
+          "heat": 30,
           "peakHeat": 55,
           "trending": true,
           "links": [
@@ -1337,33 +1358,6 @@
               "url": "https://news.ycombinator.com/item?id=51013474",
               "score": 247,
               "comments": 163
-            }
-          ]
-        },
-        {
-          "id": "2026-12-17-my-deepseek-harness-plugins-kanban-handoff-sidecar-1u8si1c",
-          "title": "My DeepSeek Harness Plugins: Kanban, Handoff, Sidecar, YAML Workflows",
-          "summary": "",
-          "url": "https://lukstei.com/dsh-plugins/",
-          "category": "How people use it",
-          "sourceType": "community reaction",
-          "source": "Show HN · Hacker News",
-          "date": "2026-12-17",
-          "heat": 17,
-          "peakHeat": 54,
-          "trending": true,
-          "links": [
-            {
-              "source": "Show HN",
-              "url": "https://news.ycombinator.com/item?id=50943885",
-              "score": 84,
-              "comments": 15
-            },
-            {
-              "source": "Hacker News",
-              "url": "https://news.ycombinator.com/item?id=50943885",
-              "score": 81,
-              "comments": 15
             }
           ]
         }
@@ -1382,7 +1376,7 @@
           "sourceType": "official announcement",
           "source": "Hacker News · OpenAI",
           "date": "2026-12-21",
-          "heat": 34,
+          "heat": 33,
           "peakHeat": 90,
           "trending": true,
           "links": [
@@ -1409,15 +1403,15 @@
           "sourceType": "community reaction",
           "source": "GitHub",
           "date": "2026-12-24",
-          "heat": 66,
+          "heat": 63,
           "peakHeat": 78,
           "trending": true,
           "links": [
             {
               "source": "GitHub",
               "url": "https://github.com/walidboulanouar/freefall",
-              "score": 42445,
-              "comments": 2491
+              "score": 42565,
+              "comments": 2497
             }
           ]
         },
@@ -1499,7 +1493,7 @@
           "sourceType": "official announcement",
           "source": "Hacker News · OpenAI",
           "date": "2026-12-21",
-          "heat": 29,
+          "heat": 27,
           "peakHeat": 74,
           "trending": true,
           "links": [
@@ -1547,21 +1541,21 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Show HN",
           "date": "2026-12-23",
-          "heat": 60,
+          "heat": 57,
           "peakHeat": 72,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=51026332",
-              "score": 473,
-              "comments": 222
+              "score": 481,
+              "comments": 234
             },
             {
               "source": "Show HN",
               "url": "https://news.ycombinator.com/item?id=51026332",
-              "score": 473,
-              "comments": 222
+              "score": 481,
+              "comments": 234
             }
           ]
         },
@@ -1622,7 +1616,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-21",
-          "heat": 29,
+          "heat": 28,
           "peakHeat": 69,
           "trending": true,
           "links": [
@@ -1643,20 +1637,20 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Show HN",
           "date": "2026-12-23",
-          "heat": 53,
+          "heat": 51,
           "peakHeat": 69,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=51022963",
-              "score": 327,
+              "score": 329,
               "comments": 98
             },
             {
               "source": "Show HN",
               "url": "https://news.ycombinator.com/item?id=51022963",
-              "score": 327,
+              "score": 329,
               "comments": 98
             }
           ]
@@ -1856,7 +1850,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-21",
-          "heat": 25,
+          "heat": 23,
           "peakHeat": 65,
           "trending": true,
           "links": [
@@ -1898,7 +1892,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-21",
-          "heat": 23,
+          "heat": 22,
           "peakHeat": 64,
           "trending": true,
           "links": [
@@ -1919,7 +1913,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-22",
-          "heat": 33,
+          "heat": 32,
           "peakHeat": 64,
           "trending": true,
           "links": [
@@ -1940,7 +1934,7 @@
           "sourceType": "community reaction",
           "source": "Lemmy: technology · Hacker News",
           "date": "2026-12-22",
-          "heat": 35,
+          "heat": 33,
           "peakHeat": 64,
           "trending": true,
           "links": [
@@ -1967,7 +1961,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-22",
-          "heat": 36,
+          "heat": 35,
           "peakHeat": 64,
           "trending": true,
           "links": [
@@ -1988,7 +1982,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-22",
-          "heat": 35,
+          "heat": 34,
           "peakHeat": 64,
           "trending": true,
           "links": [
@@ -2009,15 +2003,36 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-23",
-          "heat": 48,
+          "heat": 46,
           "peakHeat": 64,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=51019938",
-              "score": 1621,
-              "comments": 730
+              "score": 1626,
+              "comments": 732
+            }
+          ]
+        },
+        {
+          "id": "2026-12-24-jensen-huang-says-nvidia-will-now-be-a-frontier-ai-jmc8lq",
+          "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+          "summary": "",
+          "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+          "category": "News",
+          "sourceType": "community reaction",
+          "source": "Hacker News",
+          "date": "2026-12-24",
+          "heat": 64,
+          "peakHeat": 64,
+          "trending": true,
+          "links": [
+            {
+              "source": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51036170",
+              "score": 902,
+              "comments": 536
             }
           ]
         },
@@ -2030,7 +2045,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Simon Willison",
           "date": "2026-12-21",
-          "heat": 30,
+          "heat": 29,
           "peakHeat": 63,
           "trending": true,
           "links": [
@@ -2045,27 +2060,6 @@
               "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
               "score": 0,
               "comments": 0
-            }
-          ]
-        },
-        {
-          "id": "2026-12-24-jensen-huang-says-nvidia-will-now-be-a-frontier-ai-jmc8lq",
-          "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
-          "summary": "",
-          "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
-          "category": "News",
-          "sourceType": "community reaction",
-          "source": "Hacker News",
-          "date": "2026-12-24",
-          "heat": 63,
-          "peakHeat": 63,
-          "trending": true,
-          "links": [
-            {
-              "source": "Hacker News",
-              "url": "https://news.ycombinator.com/item?id=51036170",
-              "score": 588,
-              "comments": 359
             }
           ]
         },
@@ -2216,7 +2210,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-22",
-          "heat": 32,
+          "heat": 31,
           "peakHeat": 62,
           "trending": true,
           "links": [
@@ -2279,7 +2273,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-22",
-          "heat": 32,
+          "heat": 31,
           "peakHeat": 61,
           "trending": true,
           "links": [
@@ -2300,7 +2294,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-22",
-          "heat": 32,
+          "heat": 30,
           "peakHeat": 61,
           "trending": true,
           "links": [
@@ -2321,7 +2315,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-22",
-          "heat": 34,
+          "heat": 32,
           "peakHeat": 61,
           "trending": true,
           "links": [
@@ -2447,7 +2441,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-21",
-          "heat": 24,
+          "heat": 23,
           "peakHeat": 60,
           "trending": true,
           "links": [
@@ -2468,7 +2462,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-22",
-          "heat": 30,
+          "heat": 29,
           "peakHeat": 60,
           "trending": true,
           "links": [
@@ -2537,7 +2531,7 @@
           "sourceType": "official announcement",
           "source": "Hacker News · OpenAI",
           "date": "2026-12-22",
-          "heat": 37,
+          "heat": 35,
           "peakHeat": 59,
           "trending": false,
           "links": [
@@ -2564,15 +2558,15 @@
           "sourceType": "community reaction",
           "source": "GitHub",
           "date": "2026-12-23",
-          "heat": 40,
+          "heat": 39,
           "peakHeat": 59,
           "trending": true,
           "links": [
             {
               "source": "GitHub",
               "url": "https://github.com/lymvista/DeskDive",
-              "score": 6059,
-              "comments": 55
+              "score": 6084,
+              "comments": 59
             }
           ]
         },
@@ -2585,14 +2579,14 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-23",
-          "heat": 44,
+          "heat": 42,
           "peakHeat": 59,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=51022703",
-              "score": 590,
+              "score": 592,
               "comments": 186
             }
           ]

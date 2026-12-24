@@ -1,19 +1,19 @@
 {
-  "ranAt": "2026-12-24T16:07:13.578Z",
+  "ranAt": "2026-12-24T19:11:46.351Z",
   "sources": [
     {
       "id": "hackernews",
       "name": "Hacker News",
       "status": "ok",
-      "count": 36,
-      "fetched": 102
+      "count": 35,
+      "fetched": 101
     },
     {
       "id": "show-hn",
       "name": "Show HN",
       "status": "ok",
-      "count": 20,
-      "fetched": 67
+      "count": 23,
+      "fetched": 68
     },
     {
       "id": "devto",
@@ -39,14 +39,14 @@
       "name": "Lemmy: programmer_humor",
       "status": "ok",
       "count": 1,
-      "fetched": 20
+      "fetched": 19
     },
     {
       "id": "lemmy-tech",
       "name": "Lemmy: technology",
       "status": "ok",
-      "count": 8,
-      "fetched": 20
+      "count": 10,
+      "fetched": 21
     },
     {
       "id": "lemmy-localllama",
@@ -59,8 +59,8 @@
       "id": "openai",
       "name": "OpenAI",
       "status": "ok",
-      "count": 18,
-      "fetched": 18
+      "count": 17,
+      "fetched": 17
     },
     {
       "id": "deepmind",
@@ -80,8 +80,8 @@
       "id": "huggingface",
       "name": "Hugging Face",
       "status": "ok",
-      "count": 5,
-      "fetched": 5
+      "count": 4,
+      "fetched": 4
     },
     {
       "id": "microsoft-research",
@@ -94,8 +94,8 @@
       "id": "nvidia",
       "name": "NVIDIA Blog",
       "status": "ok",
-      "count": 1,
-      "fetched": 1
+      "count": 0,
+      "fetched": 0
     },
     {
       "id": "aws-ml",
@@ -132,7 +132,7 @@
     "requests": 1,
     "reason": "GitHub Models replied \"OK\" instead of an AI answer: it may not be switched on for this account or repository"
   },
-  "glossaryCandidates": 3,
+  "glossaryCandidates": 4,
   "tracker": {
     "status": "ok",
     "rows": 13,
@@ -141,5 +141,5 @@
     "unchecked": []
   },
   "itemCount": 150,
-  "durationSeconds": 19
+  "durationSeconds": 13
 }

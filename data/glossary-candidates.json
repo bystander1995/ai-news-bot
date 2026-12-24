@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-24T16:07:13.578Z",
+  "updated": "2026-12-24T19:11:46.351Z",
   "terms": [
     {
       "term": "RAM",
-      "count": 3,
+      "count": 4,
       "example": {
-        "title": "inferrax: Independent Rust + Metal 4.1 LLM inference and serving engine for Apple Silicon…",
-        "url": "https://github.com/erfanzar/inferrax"
+        "title": "Ask HN: Is leasing Apple Studio M5 Ultra 256GB RAM the best AI subscription?",
+        "url": "https://news.ycombinator.com/item?id=51039208"
       }
     },
     {
@@ -23,6 +23,14 @@
       "example": {
         "title": "SparkDiffusion: Unified acceleration for video and streaming audio-visual generation.…",
         "url": "https://github.com/AlibabaResearch/SparkDiffusion"
+      }
+    },
+    {
+      "term": "VS",
+      "count": 2,
+      "example": {
+        "title": "My account got suspended, because of my own tool 😢",
+        "url": "https://dev.to/thethirdcup/my-account-got-suspended-because-of-my-own-tool-18j7"
       }
     }
   ]
