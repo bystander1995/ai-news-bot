@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T15:59:10.604Z",
+  "updated": "2026-12-25T19:08:24.800Z",
   "terms": [
     {
       "term": "JSON",
@@ -10,11 +10,11 @@
       }
     },
     {
-      "term": "RAM",
-      "count": 3,
+      "term": "IDE",
+      "count": 2,
       "example": {
-        "title": "Ask HN: Is leasing Apple Studio M5 Ultra 256GB RAM the best AI subscription?",
-        "url": "https://news.ycombinator.com/item?id=51039208"
+        "title": "Kiri – macOS text editor with SSH, GB files, and live Markdown preview",
+        "url": "https://github.com/ErikHellman/kiri/"
       }
     },
     {
@@ -23,6 +23,14 @@
       "example": {
         "title": "Ask HN: Will \"AI Safety and Guardrails\" ultimately lead us to a dystopia?",
         "url": "https://news.ycombinator.com/item?id=51020354"
+      }
+    },
+    {
+      "term": "RAM",
+      "count": 2,
+      "example": {
+        "title": "Ask HN: Is leasing Apple Studio M5 Ultra 256GB RAM the best AI subscription?",
+        "url": "https://news.ycombinator.com/item?id=51039208"
       }
     }
   ]
