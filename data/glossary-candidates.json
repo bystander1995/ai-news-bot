@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T13:16:51.164Z",
+  "updated": "2026-12-25T15:59:10.604Z",
   "terms": [
     {
       "term": "JSON",
@@ -23,14 +23,6 @@
       "example": {
         "title": "Ask HN: Will \"AI Safety and Guardrails\" ultimately lead us to a dystopia?",
         "url": "https://news.ycombinator.com/item?id=51020354"
-      }
-    },
-    {
-      "term": "VS",
-      "count": 2,
-      "example": {
-        "title": "My account got suspended, because of my own tool 😢",
-        "url": "https://dev.to/thethirdcup/my-account-got-suspended-because-of-my-own-tool-18j7"
       }
     }
   ]
