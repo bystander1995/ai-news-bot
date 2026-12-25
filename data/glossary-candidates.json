@@ -1,20 +1,20 @@
 {
-  "updated": "2026-12-25T07:34:50.588Z",
+  "updated": "2026-12-25T10:06:27.245Z",
   "terms": [
+    {
+      "term": "JSON",
+      "count": 3,
+      "example": {
+        "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
+        "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html"
+      }
+    },
     {
       "term": "RAM",
       "count": 3,
       "example": {
         "title": "Ask HN: Is leasing Apple Studio M5 Ultra 256GB RAM the best AI subscription?",
         "url": "https://news.ycombinator.com/item?id=51039208"
-      }
-    },
-    {
-      "term": "JSON",
-      "count": 2,
-      "example": {
-        "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
-        "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html"
       }
     },
     {
