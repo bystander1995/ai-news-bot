@@ -1,26 +1,26 @@
 {
-  "ranAt": "2026-12-25T04:16:01.175Z",
+  "ranAt": "2026-12-25T07:34:50.588Z",
   "sources": [
     {
       "id": "hackernews",
       "name": "Hacker News",
       "status": "ok",
-      "count": 25,
-      "fetched": 92
+      "count": 18,
+      "fetched": 86
     },
     {
       "id": "show-hn",
       "name": "Show HN",
       "status": "ok",
       "count": 20,
-      "fetched": 69
+      "fetched": 67
     },
     {
       "id": "devto",
       "name": "DEV Community",
       "status": "ok",
-      "count": 19,
-      "fetched": 19
+      "count": 18,
+      "fetched": 18
     },
     {
       "id": "github",
@@ -46,7 +46,7 @@
       "name": "Lemmy: technology",
       "status": "ok",
       "count": 9,
-      "fetched": 18
+      "fetched": 21
     },
     {
       "id": "lemmy-localllama",
@@ -141,5 +141,5 @@
     "unchecked": []
   },
   "itemCount": 150,
-  "durationSeconds": 14
+  "durationSeconds": 20
 }
