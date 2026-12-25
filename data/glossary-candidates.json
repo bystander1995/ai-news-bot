@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T19:08:24.800Z",
+  "updated": "2026-12-25T21:53:55.915Z",
   "terms": [
     {
       "term": "JSON",
@@ -10,19 +10,19 @@
       }
     },
     {
+      "term": "OS",
+      "count": 3,
+      "example": {
+        "title": "t3os: An OS for your agents. Pretty sloppy. Early alpha. Be careful.",
+        "url": "https://github.com/pingdotgg/t3os"
+      }
+    },
+    {
       "term": "IDE",
       "count": 2,
       "example": {
         "title": "Kiri – macOS text editor with SSH, GB files, and live Markdown preview",
         "url": "https://github.com/ErikHellman/kiri/"
-      }
-    },
-    {
-      "term": "OS",
-      "count": 2,
-      "example": {
-        "title": "Ask HN: Will \"AI Safety and Guardrails\" ultimately lead us to a dystopia?",
-        "url": "https://news.ycombinator.com/item?id=51020354"
       }
     },
     {

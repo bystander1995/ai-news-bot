@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T19:08:24.800Z",
+  "updated": "2026-12-25T21:53:55.915Z",
   "windows": {
     "week": {
       "from": "2026-12-19",
@@ -41,7 +41,7 @@
           "sourceType": "community reaction",
           "source": "GitHub",
           "date": "2026-12-24",
-          "heat": 45,
+          "heat": 43,
           "peakHeat": 78,
           "trending": true,
           "links": [
@@ -110,7 +110,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Show HN",
           "date": "2026-12-23",
-          "heat": 41,
+          "heat": 39,
           "peakHeat": 72,
           "trending": true,
           "links": [
@@ -137,7 +137,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-21",
-          "heat": 20,
+          "heat": 19,
           "peakHeat": 69,
           "trending": true,
           "links": [
@@ -158,7 +158,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Show HN",
           "date": "2026-12-23",
-          "heat": 36,
+          "heat": 35,
           "peakHeat": 69,
           "trending": true,
           "links": [
@@ -172,7 +172,7 @@
               "source": "Show HN",
               "url": "https://news.ycombinator.com/item?id=51022963",
               "score": 336,
-              "comments": 108
+              "comments": 109
             }
           ]
         },
@@ -359,7 +359,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-22",
-          "heat": 23,
+          "heat": 22,
           "peakHeat": 64,
           "trending": true,
           "links": [
@@ -407,7 +407,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-22",
-          "heat": 25,
+          "heat": 24,
           "peakHeat": 64,
           "trending": true,
           "links": [
@@ -428,7 +428,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-22",
-          "heat": 24,
+          "heat": 23,
           "peakHeat": 64,
           "trending": true,
           "links": [
@@ -449,7 +449,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-23",
-          "heat": 32,
+          "heat": 31,
           "peakHeat": 64,
           "trending": true,
           "links": [
@@ -470,14 +470,14 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-24",
-          "heat": 47,
+          "heat": 45,
           "peakHeat": 64,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=51036170",
-              "score": 1262,
+              "score": 1267,
               "comments": 748
             }
           ]
@@ -491,7 +491,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Simon Willison",
           "date": "2026-12-21",
-          "heat": 21,
+          "heat": 20,
           "peakHeat": 63,
           "trending": true,
           "links": [
@@ -566,7 +566,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-22",
-          "heat": 22,
+          "heat": 21,
           "peakHeat": 62,
           "trending": true,
           "links": [
@@ -608,7 +608,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-22",
-          "heat": 22,
+          "heat": 21,
           "peakHeat": 61,
           "trending": true,
           "links": [
@@ -650,7 +650,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-22",
-          "heat": 23,
+          "heat": 22,
           "peakHeat": 61,
           "trending": true,
           "links": [
@@ -671,21 +671,21 @@
           "sourceType": "community reaction",
           "source": "Show HN · Hacker News",
           "date": "2026-12-25",
-          "heat": 58,
+          "heat": 57,
           "peakHeat": 61,
           "trending": true,
           "links": [
             {
               "source": "Show HN",
               "url": "https://news.ycombinator.com/item?id=51048456",
-              "score": 62,
-              "comments": 45
+              "score": 69,
+              "comments": 49
             },
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=51048456",
-              "score": 62,
-              "comments": 45
+              "score": 69,
+              "comments": 49
             }
           ]
         },
@@ -753,6 +753,33 @@
           ]
         },
         {
+          "id": "2026-12-25-kiri-macos-text-editor-with-ssh-gb-files-and-live--nc79ma",
+          "title": "Kiri – macOS text editor with SSH, GB files, and live Markdown preview",
+          "summary": "I wanted a text editor that was lightweight and could support my need for doing small edits in all my various projects. This is not a replacement for an IDE,…",
+          "url": "https://github.com/ErikHellman/kiri/",
+          "category": "How people use it",
+          "sourceType": "community reaction",
+          "source": "Hacker News · Show HN",
+          "date": "2026-12-25",
+          "heat": 60,
+          "peakHeat": 60,
+          "trending": true,
+          "links": [
+            {
+              "source": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51051509",
+              "score": 49,
+              "comments": 43
+            },
+            {
+              "source": "Show HN",
+              "url": "https://news.ycombinator.com/item?id=51051509",
+              "score": 49,
+              "comments": 43
+            }
+          ]
+        },
+        {
           "id": "2026-12-19-young-people-fear-ai-is-taking-their-jobs-mounting-7aqg0n",
           "title": "Young people fear AI is taking their jobs. Mounting evidence suggests they're right",
           "summary": "",
@@ -788,7 +815,7 @@
           "sourceType": "official announcement",
           "source": "Hacker News · OpenAI",
           "date": "2026-12-22",
-          "heat": 25,
+          "heat": 24,
           "peakHeat": 59,
           "trending": false,
           "links": [
@@ -815,7 +842,7 @@
           "sourceType": "community reaction",
           "source": "GitHub",
           "date": "2026-12-23",
-          "heat": 27,
+          "heat": 26,
           "peakHeat": 59,
           "trending": true,
           "links": [
@@ -836,7 +863,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-23",
-          "heat": 30,
+          "heat": 29,
           "peakHeat": 59,
           "trending": true,
           "links": [
@@ -845,33 +872,6 @@
               "url": "https://news.ycombinator.com/item?id=51022703",
               "score": 593,
               "comments": 187
-            }
-          ]
-        },
-        {
-          "id": "2026-12-25-kiri-macos-text-editor-with-ssh-gb-files-and-live--nc79ma",
-          "title": "Kiri – macOS text editor with SSH, GB files, and live Markdown preview",
-          "summary": "I wanted a text editor that was lightweight and could support my need for doing small edits in all my various projects. This is not a replacement for an IDE,…",
-          "url": "https://github.com/ErikHellman/kiri/",
-          "category": "How people use it",
-          "sourceType": "community reaction",
-          "source": "Hacker News · Show HN",
-          "date": "2026-12-25",
-          "heat": 59,
-          "peakHeat": 59,
-          "trending": true,
-          "links": [
-            {
-              "source": "Hacker News",
-              "url": "https://news.ycombinator.com/item?id=51051509",
-              "score": 33,
-              "comments": 32
-            },
-            {
-              "source": "Show HN",
-              "url": "https://news.ycombinator.com/item?id=51051509",
-              "score": 33,
-              "comments": 32
             }
           ]
         },
@@ -905,15 +905,15 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-24",
-          "heat": 46,
+          "heat": 44,
           "peakHeat": 58,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=51042083",
-              "score": 509,
-              "comments": 229
+              "score": 515,
+              "comments": 231
             }
           ]
         },
@@ -968,7 +968,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-22",
-          "heat": 23,
+          "heat": 22,
           "peakHeat": 57,
           "trending": true,
           "links": [
@@ -989,7 +989,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-23",
-          "heat": 29,
+          "heat": 28,
           "peakHeat": 57,
           "trending": true,
           "links": [
@@ -1010,7 +1010,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-23",
-          "heat": 31,
+          "heat": 29,
           "peakHeat": 57,
           "trending": true,
           "links": [
@@ -1031,7 +1031,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Lemmy: technology",
           "date": "2026-12-23",
-          "heat": 31,
+          "heat": 30,
           "peakHeat": 57,
           "trending": true,
           "links": [
@@ -1058,7 +1058,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-23",
-          "heat": 33,
+          "heat": 31,
           "peakHeat": 57,
           "trending": true,
           "links": [
@@ -1196,7 +1196,7 @@
           "sourceType": "community reaction",
           "source": "Show HN · Hacker News",
           "date": "2026-12-23",
-          "heat": 28,
+          "heat": 27,
           "peakHeat": 56,
           "trending": false,
           "links": [
@@ -1223,7 +1223,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-24",
-          "heat": 40,
+          "heat": 39,
           "peakHeat": 56,
           "trending": true,
           "links": [
@@ -1231,7 +1231,7 @@
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=51036911",
               "score": 351,
-              "comments": 219
+              "comments": 220
             }
           ]
         },
@@ -1307,7 +1307,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-22",
-          "heat": 22,
+          "heat": 21,
           "peakHeat": 55,
           "trending": true,
           "links": [
@@ -1335,14 +1335,14 @@
             {
               "source": "Lemmy: technology",
               "url": "https://lemmy.world/post/56181061",
-              "score": 44,
-              "comments": 27
+              "score": 58,
+              "comments": 33
             },
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=51050975",
-              "score": 38,
-              "comments": 20
+              "score": 49,
+              "comments": 32
             }
           ]
         },
@@ -1409,7 +1409,7 @@
           "sourceType": "community reaction",
           "source": "GitHub",
           "date": "2026-12-24",
-          "heat": 45,
+          "heat": 43,
           "peakHeat": 78,
           "trending": true,
           "links": [
@@ -1547,7 +1547,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Show HN",
           "date": "2026-12-23",
-          "heat": 41,
+          "heat": 39,
           "peakHeat": 72,
           "trending": true,
           "links": [
@@ -1622,7 +1622,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-21",
-          "heat": 20,
+          "heat": 19,
           "peakHeat": 69,
           "trending": true,
           "links": [
@@ -1643,7 +1643,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Show HN",
           "date": "2026-12-23",
-          "heat": 36,
+          "heat": 35,
           "peakHeat": 69,
           "trending": true,
           "links": [
@@ -1657,7 +1657,7 @@
               "source": "Show HN",
               "url": "https://news.ycombinator.com/item?id=51022963",
               "score": 336,
-              "comments": 108
+              "comments": 109
             }
           ]
         },
@@ -1919,7 +1919,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-22",
-          "heat": 23,
+          "heat": 22,
           "peakHeat": 64,
           "trending": true,
           "links": [
@@ -1967,7 +1967,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-22",
-          "heat": 25,
+          "heat": 24,
           "peakHeat": 64,
           "trending": true,
           "links": [
@@ -1988,7 +1988,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-22",
-          "heat": 24,
+          "heat": 23,
           "peakHeat": 64,
           "trending": true,
           "links": [
@@ -2009,7 +2009,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-23",
-          "heat": 32,
+          "heat": 31,
           "peakHeat": 64,
           "trending": true,
           "links": [
@@ -2030,14 +2030,14 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-24",
-          "heat": 47,
+          "heat": 45,
           "peakHeat": 64,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=51036170",
-              "score": 1262,
+              "score": 1267,
               "comments": 748
             }
           ]
@@ -2051,7 +2051,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Simon Willison",
           "date": "2026-12-21",
-          "heat": 21,
+          "heat": 20,
           "peakHeat": 63,
           "trending": true,
           "links": [
@@ -2216,7 +2216,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-22",
-          "heat": 22,
+          "heat": 21,
           "peakHeat": 62,
           "trending": true,
           "links": [
@@ -2279,7 +2279,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-22",
-          "heat": 22,
+          "heat": 21,
           "peakHeat": 61,
           "trending": true,
           "links": [
@@ -2321,7 +2321,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-22",
-          "heat": 23,
+          "heat": 22,
           "peakHeat": 61,
           "trending": true,
           "links": [
@@ -2342,21 +2342,21 @@
           "sourceType": "community reaction",
           "source": "Show HN · Hacker News",
           "date": "2026-12-25",
-          "heat": 58,
+          "heat": 57,
           "peakHeat": 61,
           "trending": true,
           "links": [
             {
               "source": "Show HN",
               "url": "https://news.ycombinator.com/item?id=51048456",
-              "score": 62,
-              "comments": 45
+              "score": 69,
+              "comments": 49
             },
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=51048456",
-              "score": 62,
-              "comments": 45
+              "score": 69,
+              "comments": 49
             }
           ]
         },
@@ -2508,6 +2508,33 @@
           ]
         },
         {
+          "id": "2026-12-25-kiri-macos-text-editor-with-ssh-gb-files-and-live--nc79ma",
+          "title": "Kiri – macOS text editor with SSH, GB files, and live Markdown preview",
+          "summary": "I wanted a text editor that was lightweight and could support my need for doing small edits in all my various projects. This is not a replacement for an IDE,…",
+          "url": "https://github.com/ErikHellman/kiri/",
+          "category": "How people use it",
+          "sourceType": "community reaction",
+          "source": "Hacker News · Show HN",
+          "date": "2026-12-25",
+          "heat": 60,
+          "peakHeat": 60,
+          "trending": true,
+          "links": [
+            {
+              "source": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51051509",
+              "score": 49,
+              "comments": 43
+            },
+            {
+              "source": "Show HN",
+              "url": "https://news.ycombinator.com/item?id=51051509",
+              "score": 49,
+              "comments": 43
+            }
+          ]
+        },
+        {
           "id": "2026-12-17-claude-conjectures-181yunu",
           "title": "Claude Conjectures",
           "summary": "",
@@ -2564,7 +2591,7 @@
           "sourceType": "official announcement",
           "source": "Hacker News · OpenAI",
           "date": "2026-12-22",
-          "heat": 25,
+          "heat": 24,
           "peakHeat": 59,
           "trending": false,
           "links": [
@@ -2591,7 +2618,7 @@
           "sourceType": "community reaction",
           "source": "GitHub",
           "date": "2026-12-23",
-          "heat": 27,
+          "heat": 26,
           "peakHeat": 59,
           "trending": true,
           "links": [
@@ -2612,7 +2639,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-23",
-          "heat": 30,
+          "heat": 29,
           "peakHeat": 59,
           "trending": true,
           "links": [
@@ -2621,33 +2648,6 @@
               "url": "https://news.ycombinator.com/item?id=51022703",
               "score": 593,
               "comments": 187
-            }
-          ]
-        },
-        {
-          "id": "2026-12-25-kiri-macos-text-editor-with-ssh-gb-files-and-live--nc79ma",
-          "title": "Kiri – macOS text editor with SSH, GB files, and live Markdown preview",
-          "summary": "I wanted a text editor that was lightweight and could support my need for doing small edits in all my various projects. This is not a replacement for an IDE,…",
-          "url": "https://github.com/ErikHellman/kiri/",
-          "category": "How people use it",
-          "sourceType": "community reaction",
-          "source": "Hacker News · Show HN",
-          "date": "2026-12-25",
-          "heat": 59,
-          "peakHeat": 59,
-          "trending": true,
-          "links": [
-            {
-              "source": "Hacker News",
-              "url": "https://news.ycombinator.com/item?id=51051509",
-              "score": 33,
-              "comments": 32
-            },
-            {
-              "source": "Show HN",
-              "url": "https://news.ycombinator.com/item?id=51051509",
-              "score": 33,
-              "comments": 32
             }
           ]
         },
