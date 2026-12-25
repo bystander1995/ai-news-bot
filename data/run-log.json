@@ -1,33 +1,33 @@
 {
-  "ranAt": "2026-12-24T21:56:47.011Z",
+  "ranAt": "2026-12-25T01:30:04.126Z",
   "sources": [
     {
       "id": "hackernews",
       "name": "Hacker News",
       "status": "ok",
-      "count": 36,
-      "fetched": 109
+      "count": 30,
+      "fetched": 100
     },
     {
       "id": "show-hn",
       "name": "Show HN",
       "status": "ok",
-      "count": 23,
-      "fetched": 69
+      "count": 21,
+      "fetched": 68
     },
     {
       "id": "devto",
       "name": "DEV Community",
       "status": "ok",
-      "count": 17,
-      "fetched": 17
+      "count": 19,
+      "fetched": 19
     },
     {
       "id": "github",
       "name": "GitHub",
       "status": "ok",
-      "count": 16,
-      "fetched": 16
+      "count": 15,
+      "fetched": 15
     },
     {
       "id": "reddit",
@@ -45,8 +45,8 @@
       "id": "lemmy-tech",
       "name": "Lemmy: technology",
       "status": "ok",
-      "count": 9,
-      "fetched": 19
+      "count": 8,
+      "fetched": 17
     },
     {
       "id": "lemmy-localllama",
@@ -59,8 +59,8 @@
       "id": "openai",
       "name": "OpenAI",
       "status": "ok",
-      "count": 17,
-      "fetched": 17
+      "count": 13,
+      "fetched": 13
     },
     {
       "id": "deepmind",
@@ -80,8 +80,8 @@
       "id": "huggingface",
       "name": "Hugging Face",
       "status": "ok",
-      "count": 3,
-      "fetched": 3
+      "count": 2,
+      "fetched": 2
     },
     {
       "id": "microsoft-research",
@@ -132,7 +132,7 @@
     "requests": 1,
     "reason": "GitHub Models replied \"OK\" instead of an AI answer: it may not be switched on for this account or repository"
   },
-  "glossaryCandidates": 4,
+  "glossaryCandidates": 3,
   "tracker": {
     "status": "ok",
     "rows": 13,
@@ -141,5 +141,5 @@
     "unchecked": []
   },
   "itemCount": 150,
-  "durationSeconds": 14
+  "durationSeconds": 32
 }

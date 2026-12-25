@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-24T21:56:47.011Z",
+  "updated": "2026-12-25T01:30:04.126Z",
   "terms": [
     {
       "term": "RAM",
-      "count": 4,
+      "count": 3,
       "example": {
         "title": "Ask HN: Is leasing Apple Studio M5 Ultra 256GB RAM the best AI subscription?",
         "url": "https://news.ycombinator.com/item?id=51039208"
@@ -15,14 +15,6 @@
       "example": {
         "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
         "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html"
-      }
-    },
-    {
-      "term": "RTX",
-      "count": 2,
-      "example": {
-        "title": "SparkDiffusion: Unified acceleration for video and streaming audio-visual generation.…",
-        "url": "https://github.com/AlibabaResearch/SparkDiffusion"
       }
     },
     {
