@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T19:05:27.770Z",
+  "updated": "2026-12-26T21:53:35.928Z",
   "windows": {
     "week": {
       "from": "2026-12-20",
@@ -41,7 +41,7 @@
           "sourceType": "community reaction",
           "source": "GitHub",
           "date": "2026-12-24",
-          "heat": 32,
+          "heat": 30,
           "peakHeat": 78,
           "trending": true,
           "links": [
@@ -110,7 +110,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Show HN",
           "date": "2026-12-23",
-          "heat": 29,
+          "heat": 28,
           "peakHeat": 72,
           "trending": true,
           "links": [
@@ -125,6 +125,33 @@
               "url": "https://news.ycombinator.com/item?id=51026332",
               "score": 493,
               "comments": 247
+            }
+          ]
+        },
+        {
+          "id": "2026-12-26-frontier-ai-arrives-in-laptop-sized-open-models-ap-1v0vgrb",
+          "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+          "summary": "cross-posted from: https://feddit.online/c/tech@feddit.online/p/2228735/frontier-ai-performance-arrives-in-laptop-sized-open-models-approximately-11-months-lat",
+          "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+          "category": "News",
+          "sourceType": "community reaction",
+          "source": "Hacker News · Lemmy: technology",
+          "date": "2026-12-26",
+          "heat": 72,
+          "peakHeat": 72,
+          "trending": true,
+          "links": [
+            {
+              "source": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51062875",
+              "score": 587,
+              "comments": 241
+            },
+            {
+              "source": "Lemmy: technology",
+              "url": "https://feddit.online/c/technology@lemmy.world/p/2228736/frontier-ai-performance-arrives-in-laptop-sized-open-models-approximately-11-months-lat",
+              "score": 0,
+              "comments": 0
             }
           ]
         },
@@ -158,7 +185,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Show HN",
           "date": "2026-12-23",
-          "heat": 26,
+          "heat": 24,
           "peakHeat": 69,
           "trending": true,
           "links": [
@@ -359,7 +386,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-23",
-          "heat": 23,
+          "heat": 22,
           "peakHeat": 64,
           "trending": true,
           "links": [
@@ -380,7 +407,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-24",
-          "heat": 33,
+          "heat": 32,
           "peakHeat": 64,
           "trending": true,
           "links": [
@@ -539,7 +566,7 @@
           "sourceType": "community reaction",
           "source": "Show HN · Hacker News",
           "date": "2026-12-25",
-          "heat": 43,
+          "heat": 42,
           "peakHeat": 61,
           "trending": true,
           "links": [
@@ -629,21 +656,21 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Show HN",
           "date": "2026-12-25",
-          "heat": 46,
+          "heat": 44,
           "peakHeat": 60,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=51051509",
-              "score": 60,
-              "comments": 59
+              "score": 61,
+              "comments": 60
             },
             {
               "source": "Show HN",
               "url": "https://news.ycombinator.com/item?id=51051509",
-              "score": 60,
-              "comments": 59
+              "score": 61,
+              "comments": 60
             }
           ]
         },
@@ -656,7 +683,7 @@
           "sourceType": "official announcement",
           "source": "Hacker News · OpenAI",
           "date": "2026-12-22",
-          "heat": 18,
+          "heat": 17,
           "peakHeat": 59,
           "trending": false,
           "links": [
@@ -704,7 +731,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-23",
-          "heat": 21,
+          "heat": 20,
           "peakHeat": 59,
           "trending": true,
           "links": [
@@ -746,7 +773,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-24",
-          "heat": 33,
+          "heat": 31,
           "peakHeat": 58,
           "trending": true,
           "links": [
@@ -755,27 +782,6 @@
               "url": "https://news.ycombinator.com/item?id=51042083",
               "score": 520,
               "comments": 231
-            }
-          ]
-        },
-        {
-          "id": "2026-12-26-frontier-ai-arrives-in-laptop-sized-open-models-ap-1v0vgrb",
-          "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
-          "summary": "",
-          "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
-          "category": "News",
-          "sourceType": "community reaction",
-          "source": "Hacker News",
-          "date": "2026-12-26",
-          "heat": 58,
-          "peakHeat": 58,
-          "trending": true,
-          "links": [
-            {
-              "source": "Hacker News",
-              "url": "https://news.ycombinator.com/item?id=51062875",
-              "score": 342,
-              "comments": 131
             }
           ]
         },
@@ -851,7 +857,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-23",
-          "heat": 21,
+          "heat": 20,
           "peakHeat": 57,
           "trending": true,
           "links": [
@@ -872,7 +878,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-23",
-          "heat": 22,
+          "heat": 21,
           "peakHeat": 57,
           "trending": true,
           "links": [
@@ -893,7 +899,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Lemmy: technology",
           "date": "2026-12-23",
-          "heat": 22,
+          "heat": 21,
           "peakHeat": 57,
           "trending": true,
           "links": [
@@ -920,7 +926,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-23",
-          "heat": 23,
+          "heat": 22,
           "peakHeat": 57,
           "trending": true,
           "links": [
@@ -1031,7 +1037,7 @@
           "sourceType": "community reaction",
           "source": "Show HN · Hacker News",
           "date": "2026-12-23",
-          "heat": 20,
+          "heat": 19,
           "peakHeat": 56,
           "trending": false,
           "links": [
@@ -1058,7 +1064,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-24",
-          "heat": 28,
+          "heat": 27,
           "peakHeat": 56,
           "trending": true,
           "links": [
@@ -1079,15 +1085,15 @@
           "sourceType": "community reaction",
           "source": "GitHub",
           "date": "2026-12-26",
-          "heat": 49,
+          "heat": 47,
           "peakHeat": 56,
           "trending": true,
           "links": [
             {
               "source": "GitHub",
               "url": "https://github.com/Bndrwe/bob",
-              "score": 4256,
-              "comments": 73
+              "score": 4269,
+              "comments": 74
             }
           ]
         },
@@ -1163,7 +1169,7 @@
           "sourceType": "community reaction",
           "source": "Lemmy: technology · Hacker News",
           "date": "2026-12-25",
-          "heat": 43,
+          "heat": 41,
           "peakHeat": 55,
           "trending": true,
           "links": [
@@ -1337,20 +1343,20 @@
           "sourceType": "community reaction",
           "source": "Show HN · Hacker News",
           "date": "2026-12-25",
-          "heat": 44,
+          "heat": 42,
           "peakHeat": 54,
           "trending": true,
           "links": [
             {
               "source": "Show HN",
               "url": "https://news.ycombinator.com/item?id=51051890",
-              "score": 89,
+              "score": 91,
               "comments": 13
             },
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=51051890",
-              "score": 89,
+              "score": 91,
               "comments": 13
             }
           ]
@@ -1397,7 +1403,7 @@
           "sourceType": "community reaction",
           "source": "GitHub",
           "date": "2026-12-24",
-          "heat": 32,
+          "heat": 30,
           "peakHeat": 78,
           "trending": true,
           "links": [
@@ -1535,7 +1541,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Show HN",
           "date": "2026-12-23",
-          "heat": 29,
+          "heat": 28,
           "peakHeat": 72,
           "trending": true,
           "links": [
@@ -1550,6 +1556,33 @@
               "url": "https://news.ycombinator.com/item?id=51026332",
               "score": 493,
               "comments": 247
+            }
+          ]
+        },
+        {
+          "id": "2026-12-26-frontier-ai-arrives-in-laptop-sized-open-models-ap-1v0vgrb",
+          "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+          "summary": "cross-posted from: https://feddit.online/c/tech@feddit.online/p/2228735/frontier-ai-performance-arrives-in-laptop-sized-open-models-approximately-11-months-lat",
+          "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+          "category": "News",
+          "sourceType": "community reaction",
+          "source": "Hacker News · Lemmy: technology",
+          "date": "2026-12-26",
+          "heat": 72,
+          "peakHeat": 72,
+          "trending": true,
+          "links": [
+            {
+              "source": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51062875",
+              "score": 587,
+              "comments": 241
+            },
+            {
+              "source": "Lemmy: technology",
+              "url": "https://feddit.online/c/technology@lemmy.world/p/2228736/frontier-ai-performance-arrives-in-laptop-sized-open-models-approximately-11-months-lat",
+              "score": 0,
+              "comments": 0
             }
           ]
         },
@@ -1631,7 +1664,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Show HN",
           "date": "2026-12-23",
-          "heat": 26,
+          "heat": 24,
           "peakHeat": 69,
           "trending": true,
           "links": [
@@ -1997,7 +2030,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-23",
-          "heat": 23,
+          "heat": 22,
           "peakHeat": 64,
           "trending": true,
           "links": [
@@ -2018,7 +2051,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-24",
-          "heat": 33,
+          "heat": 32,
           "peakHeat": 64,
           "trending": true,
           "links": [
@@ -2330,7 +2363,7 @@
           "sourceType": "community reaction",
           "source": "Show HN · Hacker News",
           "date": "2026-12-25",
-          "heat": 43,
+          "heat": 42,
           "peakHeat": 61,
           "trending": true,
           "links": [
@@ -2504,21 +2537,21 @@
           "sourceType": "community reaction",
           "source": "Hacker News · Show HN",
           "date": "2026-12-25",
-          "heat": 46,
+          "heat": 44,
           "peakHeat": 60,
           "trending": true,
           "links": [
             {
               "source": "Hacker News",
               "url": "https://news.ycombinator.com/item?id=51051509",
-              "score": 60,
-              "comments": 59
+              "score": 61,
+              "comments": 60
             },
             {
               "source": "Show HN",
               "url": "https://news.ycombinator.com/item?id=51051509",
-              "score": 60,
-              "comments": 59
+              "score": 61,
+              "comments": 60
             }
           ]
         },
@@ -2579,7 +2612,7 @@
           "sourceType": "official announcement",
           "source": "Hacker News · OpenAI",
           "date": "2026-12-22",
-          "heat": 18,
+          "heat": 17,
           "peakHeat": 59,
           "trending": false,
           "links": [
@@ -2627,7 +2660,7 @@
           "sourceType": "community reaction",
           "source": "Hacker News",
           "date": "2026-12-23",
-          "heat": 21,
+          "heat": 20,
           "peakHeat": 59,
           "trending": true,
           "links": [
@@ -2699,27 +2732,6 @@
               "url": "https://news.ycombinator.com/item?id=50933107",
               "score": 746,
               "comments": 348
-            }
-          ]
-        },
-        {
-          "id": "2026-12-21-anthropic-s-endgame-ai-guardrails-enforced-by-law--xot1ua",
-          "title": "Anthropic's Endgame: AI Guardrails Enforced by Law, Verified by Cryptography",
-          "summary": "",
-          "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails",
-          "category": "News",
-          "sourceType": "community reaction",
-          "source": "Hacker News",
-          "date": "2026-12-21",
-          "heat": 20,
-          "peakHeat": 58,
-          "trending": true,
-          "links": [
-            {
-              "source": "Hacker News",
-              "url": "https://news.ycombinator.com/item?id=50983657",
-              "score": 600,
-              "comments": 218
             }
           ]
         }
