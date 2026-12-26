@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T15:53:18.686Z",
+  "updated": "2026-12-26T19:05:27.770Z",
   "terms": [
     {
       "term": "OS",
@@ -23,6 +23,14 @@
       "example": {
         "title": "We're Using StoreString on the Wire Here",
         "url": "https://dev.to/gde/were-using-storestring-on-the-wire-here-1051"
+      }
+    },
+    {
+      "term": "RAM",
+      "count": 2,
+      "example": {
+        "title": "inferrax: Independent Rust + Metal 4.1 LLM inference and serving engine for Apple Silicon…",
+        "url": "https://github.com/erfanzar/inferrax"
       }
     }
   ]

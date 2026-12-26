@@ -1,26 +1,26 @@
 {
-  "ranAt": "2026-12-26T15:53:18.686Z",
+  "ranAt": "2026-12-26T19:05:27.770Z",
   "sources": [
     {
       "id": "hackernews",
       "name": "Hacker News",
       "status": "ok",
-      "count": 27,
-      "fetched": 103
+      "count": 30,
+      "fetched": 110
     },
     {
       "id": "show-hn",
       "name": "Show HN",
       "status": "ok",
       "count": 20,
-      "fetched": 52
+      "fetched": 53
     },
     {
       "id": "devto",
       "name": "DEV Community",
       "status": "ok",
-      "count": 20,
-      "fetched": 20
+      "count": 18,
+      "fetched": 18
     },
     {
       "id": "github",
@@ -46,14 +46,14 @@
       "name": "Lemmy: technology",
       "status": "ok",
       "count": 8,
-      "fetched": 14
+      "fetched": 12
     },
     {
       "id": "lemmy-localllama",
       "name": "Lemmy: LocalLLaMA",
       "status": "ok",
-      "count": 3,
-      "fetched": 3
+      "count": 1,
+      "fetched": 1
     },
     {
       "id": "openai",
@@ -132,7 +132,7 @@
     "requests": 1,
     "reason": "GitHub Models replied \"OK\" instead of an AI answer: it may not be switched on for this account or repository"
   },
-  "glossaryCandidates": 3,
+  "glossaryCandidates": 4,
   "tracker": {
     "status": "ok",
     "rows": 13,
@@ -141,5 +141,5 @@
     "unchecked": []
   },
   "itemCount": 150,
-  "durationSeconds": 12
+  "durationSeconds": 15
 }
