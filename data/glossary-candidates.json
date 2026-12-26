@@ -1,14 +1,6 @@
 {
-  "updated": "2026-12-26T01:27:04.911Z",
+  "updated": "2026-12-26T04:05:56.095Z",
   "terms": [
-    {
-      "term": "JSON",
-      "count": 3,
-      "example": {
-        "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
-        "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html"
-      }
-    },
     {
       "term": "OS",
       "count": 3,
@@ -23,6 +15,14 @@
       "example": {
         "title": "Kiri – macOS text editor with SSH, GB files, and live Markdown preview",
         "url": "https://github.com/ErikHellman/kiri/"
+      }
+    },
+    {
+      "term": "JSON",
+      "count": 2,
+      "example": {
+        "title": "We're Using StoreString on the Wire Here",
+        "url": "https://dev.to/gde/were-using-storestring-on-the-wire-here-1051"
       }
     },
     {
